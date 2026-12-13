@@ -1,0 +1,2 @@
+{"timePerByte": 0.002499999999999997, "iterations": 99, "columns": 3145, "converged": true, "pricingAllOptimal": true, "case": "two_h100_boxes_b50", "boundTimePerByte": 0.0025, "colgenOverBound": 0.9999999999999988, "seconds": 668.4}
+{"timePerByte": 0.0028571428571428667, "iterations": 64, "columns": 1899, "converged": true, "pricingAllOptimal": true, "case": "h100_box_plus_7gpu_box_b50", "boundTimePerByte": 0.0028571428571428567, "colgenOverBound": 1.0000000000000036, "seconds": 378.9}

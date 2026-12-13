@@ -1,0 +1,20 @@
+{"part": "closed_form", "n": 2, "semantics": "none", "collective": "allreduce", "timePerByte": 1.0, "expected": 1.0}
+{"part": "closed_form", "n": 2, "semantics": "h100", "collective": "allreduce", "timePerByte": 1.0, "expected": 1.0}
+{"part": "closed_form", "n": 2, "semantics": "self_excluding", "collective": "allreduce", "timePerByte": 1.0, "expected": 1.0}
+{"part": "closed_form", "n": 3, "semantics": "none", "collective": "allreduce", "timePerByte": 1.3333333333333333, "expected": 1.3333333333333333}
+{"part": "closed_form", "n": 3, "semantics": "h100", "collective": "allreduce", "timePerByte": 1.3333333333333333, "expected": 1.3333333333333333}
+{"part": "closed_form", "n": 3, "semantics": "self_excluding", "collective": "allreduce", "timePerByte": 1.0, "expected": 1.0}
+{"part": "closed_form", "n": 4, "semantics": "none", "collective": "allreduce", "timePerByte": 1.5, "expected": 1.5}
+{"part": "closed_form", "n": 4, "semantics": "h100", "collective": "allreduce", "timePerByte": 1.2499999999999998, "expected": 1.25}
+{"part": "closed_form", "n": 4, "semantics": "self_excluding", "collective": "allreduce", "timePerByte": 1.0, "expected": 1.0}
+{"part": "closed_form", "n": 8, "semantics": "none", "collective": "allreduce", "timePerByte": 1.75, "expected": 1.75}
+{"part": "closed_form", "n": 8, "semantics": "h100", "collective": "allreduce", "timePerByte": 1.1250000000000002, "expected": 1.125}
+{"part": "closed_form", "n": 8, "semantics": "self_excluding", "collective": "allreduce", "timePerByte": 1.0, "expected": 1.0}
+{"part": "closed_form", "n": 8, "semantics": "none", "collective": "allgather", "timePerByte": 0.8750000000000002, "expected": 0.875}
+{"part": "closed_form", "n": 8, "semantics": "h100", "collective": "allgather", "timePerByte": 0.875, "expected": 0.875}
+{"part": "closed_form", "n": 8, "semantics": "none", "collective": "reducescatter", "timePerByte": 0.8750000000000002, "expected": 0.875}
+{"part": "closed_form", "n": 8, "semantics": "h100", "collective": "reducescatter", "timePerByte": 0.875, "expected": 0.875}
+{"part": "all_team_sizes", "n": 4, "timePerByte": 1.2499999999999998, "twoShot": 1.25, "allocations": {"MC_team3": 0.2, "LR_team3": 0.2}}
+{"part": "all_team_sizes", "n": 5, "timePerByte": 1.2000000000000002, "twoShot": 1.2, "allocations": {"MC_team4": 0.166667, "LR_team4": 0.166667}}
+{"part": "all_team_sizes", "n": 6, "timePerByte": 1.1666666666666667, "twoShot": 1.1666666666666667, "allocations": {"MC_team5": 0.142857, "LR_team5": 0.142857}}
+{"part": "all_team_sizes", "n": 8, "timePerByte": 1.1250000000000002, "twoShot": 1.125, "allocations": {"MC_team7": 0.111111, "LR_team7": 0.111111}}

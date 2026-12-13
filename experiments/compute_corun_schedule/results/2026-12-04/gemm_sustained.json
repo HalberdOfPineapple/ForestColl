@@ -1,0 +1,1 @@
+{"note": "8 ranks, 25 consecutive batches of 40 GEMM 8192^3 kernels, ms per kernel on rank 0, run 2026-12-04 23:57 UTC with nothing else on the GPUs", "msPerKernel": [3.419, 1.49, 1.522, 1.533, 1.6, 1.614, 1.547, 1.536, 1.548, 1.547, 1.547, 1.546, 1.578, 1.865, 1.936, 1.893, 1.706, 1.598, 1.573, 1.611, 1.578, 1.563, 1.554, 1.547, 1.546]}

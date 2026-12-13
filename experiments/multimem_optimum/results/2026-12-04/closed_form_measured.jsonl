@@ -1,0 +1,9 @@
+{"k": 2, "nicLine": 50.0, "programAlgBW": 285.1411761306665, "closedFormAlgBW": 283.1155165519709, "shareBroadcast": 0.04283182683158898, "shareReduction": 0.0}
+{"k": 2, "nicLine": 100.0, "programAlgBW": 313.30126262658376, "closedFormAlgBW": 313.3012626265838, "shareBroadcast": 0.15433849078891007, "shareReduction": 0.03840102581642219}
+{"k": 2, "nicLine": 200.0, "programAlgBW": 362.3679292932505, "closedFormAlgBW": 362.3679292932505, "shareBroadcast": 0.26884584100121733, "shareReduction": 0.16860696436428763}
+{"k": 4, "nicLine": 50.0, "programAlgBW": 245.33333333333334, "closedFormAlgBW": 245.33333333333334, "shareBroadcast": 0.0, "shareReduction": 0.0}
+{"k": 4, "nicLine": 100.0, "programAlgBW": 303.19477028379083, "closedFormAlgBW": 303.1947702837908, "shareBroadcast": 0.12614977381520712, "shareReduction": 0.0063477266769695105}
+{"k": 4, "nicLine": 200.0, "programAlgBW": 350.67864125153267, "closedFormAlgBW": 350.6786412515327, "shareBroadcast": 0.24447403570125803, "shareReduction": 0.1408938631764305}
+{"k": 8, "nicLine": 50.0, "programAlgBW": 210.28571428571428, "closedFormAlgBW": 210.28571428571428, "shareBroadcast": 0.0, "shareReduction": 0.0}
+{"k": 8, "nicLine": 100.0, "programAlgBW": 297.5951408823436, "closedFormAlgBW": 297.1648321462908, "shareBroadcast": 0.10381998732305092, "shareReduction": 0.0}
+{"k": 8, "nicLine": 200.0, "programAlgBW": 345.11231361261946, "closedFormAlgBW": 345.11231361261946, "shareBroadcast": 0.23228813305127813, "shareReduction": 0.127037312582502}

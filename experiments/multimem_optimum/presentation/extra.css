@@ -1,0 +1,26 @@
+h4{font-family:var(--body);font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:26px 0 6px}
+section.exp{border-top:2px solid var(--ink);padding-top:14px}
+ol,ul{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+table.setup{min-width:min(100%,560px)}
+table.setup td{text-align:left;white-space:normal;vertical-align:top}
+table.setup td:first-child{color:var(--muted);width:210px;white-space:nowrap}
+table.setup tr.cv td{background:var(--accent-soft);font-weight:600}
+table.setup tr.cv td:first-child{color:var(--accent)}
+table.terms td{white-space:normal;vertical-align:top}
+table.terms td:first-child{white-space:nowrap;font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:16px 0}
+.flow>div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:14px}
+.flow>div b{display:block;font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-bottom:3px}
+.flow.loop>div:last-child{border-left-color:var(--hier)}
+.flow.loop>div:last-child b{color:var(--hier)}
+pre.code{font-family:var(--mono);font-size:13px;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:10px 0}
+table.impl td{width:33%}
+table.impl td:first-child{white-space:normal;font-weight:400}
+table.mech{width:100%;table-layout:fixed;min-width:760px}
+table.mech td,table.mech th{white-space:normal;vertical-align:top;text-align:left}
+table.mech th:nth-child(1){width:27%}table.mech th:nth-child(2){width:31%}table.mech th:nth-child(3){width:13%}table.mech th:nth-child(4){width:29%}
+table.mech td:first-child{font-weight:600}
+table.wire{width:100%;min-width:720px}
+table.wire td,table.wire th{white-space:normal;vertical-align:top;text-align:left}
+table.wire td:first-child{font-weight:600;width:27%}table.wire td:nth-child(2){width:14%}table.wire td:nth-child(3){width:34%;font-family:var(--mono);font-size:13px}

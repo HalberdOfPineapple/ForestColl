@@ -1,0 +1,542 @@
+[
+ {
+  "workload": "communication_heavy",
+  "kernelsPerLayer": 1,
+  "bytes": 268435456,
+  "implementation": "nccl",
+  "freeSms": 0,
+  "mode": "overlap",
+  "measuredStepMs": 13.521690387278795,
+  "measuredAll": [
+   13.76,
+   13.29
+  ],
+  "predictedStepMs": 13.130160048604012,
+  "isBaseline": true,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.0
+ },
+ {
+  "workload": "communication_heavy",
+  "kernelsPerLayer": 1,
+  "bytes": 268435456,
+  "implementation": "nccl",
+  "freeSms": 8,
+  "mode": "overlap",
+  "measuredStepMs": 16.24357234686613,
+  "measuredAll": [
+   16.25,
+   16.24
+  ],
+  "predictedStepMs": 16.13263686498006,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.2012974621980756
+ },
+ {
+  "workload": "communication_heavy",
+  "kernelsPerLayer": 1,
+  "bytes": 268435456,
+  "implementation": "nccl",
+  "freeSms": 16,
+  "mode": "overlap",
+  "measuredStepMs": 15.678579453378916,
+  "measuredAll": [
+   15.66,
+   15.7
+  ],
+  "predictedStepMs": 16.01625258723895,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.1595132712200926
+ },
+ {
+  "workload": "communication_heavy",
+  "kernelsPerLayer": 1,
+  "bytes": 268435456,
+  "implementation": "nccl",
+  "freeSms": 32,
+  "mode": "overlap",
+  "measuredStepMs": 17.460356932133436,
+  "measuredAll": [
+   17.9,
+   17.02
+  ],
+  "predictedStepMs": 15.230707550048828,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.2912850710263368
+ },
+ {
+  "workload": "communication_heavy",
+  "kernelsPerLayer": 1,
+  "bytes": 268435456,
+  "implementation": "multimem",
+  "freeSms": 0,
+  "mode": "overlap",
+  "measuredStepMs": 12.949257157742977,
+  "measuredAll": [
+   12.48,
+   13.41
+  ],
+  "predictedStepMs": 12.099158391356468,
+  "isBaseline": false,
+  "isPredictedBest": true,
+  "isMeasuredBest": true,
+  "overBaseline": 0.9576655571056143
+ },
+ {
+  "workload": "communication_heavy",
+  "kernelsPerLayer": 1,
+  "bytes": 268435456,
+  "implementation": "multimem",
+  "freeSms": 8,
+  "mode": "overlap",
+  "measuredStepMs": 15.245550312101841,
+  "measuredAll": [
+   15.39,
+   15.1
+  ],
+  "predictedStepMs": 13.547935485839844,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.1274884925959296
+ },
+ {
+  "workload": "communication_heavy",
+  "kernelsPerLayer": 1,
+  "bytes": 268435456,
+  "implementation": "multimem",
+  "freeSms": 16,
+  "mode": "overlap",
+  "measuredStepMs": 14.913640916347504,
+  "measuredAll": [
+   14.57,
+   15.26
+  ],
+  "predictedStepMs": 14.343494415283203,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.1029420500840823
+ },
+ {
+  "workload": "communication_heavy",
+  "kernelsPerLayer": 1,
+  "bytes": 268435456,
+  "implementation": "multimem",
+  "freeSms": 32,
+  "mode": "overlap",
+  "measuredStepMs": 16.080574598163366,
+  "measuredAll": [
+   16.06,
+   16.1
+  ],
+  "predictedStepMs": 15.230707550048828,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.1892429228591102
+ },
+ {
+  "workload": "communication_heavy",
+  "kernelsPerLayer": 1,
+  "bytes": 268435456,
+  "implementation": "nccl",
+  "freeSms": 0,
+  "mode": "sequential",
+  "measuredStepMs": 18.16308032721281,
+  "measuredAll": [
+   18.04,
+   18.29
+  ],
+  "predictedStepMs": 17.837646760543187,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.3432551557533543
+ },
+ {
+  "workload": "communication_heavy",
+  "kernelsPerLayer": 1,
+  "bytes": 268435456,
+  "implementation": "multimem",
+  "freeSms": 0,
+  "mode": "sequential",
+  "measuredStepMs": 17.863262444734573,
+  "measuredAll": [
+   17.84,
+   17.88
+  ],
+  "predictedStepMs": 17.509631472826005,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.3210820491452997
+ },
+ {
+  "workload": "balanced",
+  "kernelsPerLayer": 4,
+  "bytes": 67108864,
+  "implementation": "nccl",
+  "freeSms": 0,
+  "mode": "overlap",
+  "measuredStepMs": 55.39624998345971,
+  "measuredAll": [
+   54.38,
+   56.41
+  ],
+  "predictedStepMs": 46.26878662109375,
+  "isBaseline": true,
+  "isPredictedBest": true,
+  "isMeasuredBest": true,
+  "overBaseline": 1.0
+ },
+ {
+  "workload": "balanced",
+  "kernelsPerLayer": 4,
+  "bytes": 67108864,
+  "implementation": "nccl",
+  "freeSms": 8,
+  "mode": "overlap",
+  "measuredStepMs": 59.359447564929724,
+  "measuredAll": [
+   59.75,
+   58.96
+  ],
+  "predictedStepMs": 54.191741943359375,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.0715427051949067
+ },
+ {
+  "workload": "balanced",
+  "kernelsPerLayer": 4,
+  "bytes": 67108864,
+  "implementation": "nccl",
+  "freeSms": 16,
+  "mode": "overlap",
+  "measuredStepMs": 59.8937370814383,
+  "measuredAll": [
+   60.47,
+   59.32
+  ],
+  "predictedStepMs": 57.37397766113281,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.0811875731538048
+ },
+ {
+  "workload": "balanced",
+  "kernelsPerLayer": 4,
+  "bytes": 67108864,
+  "implementation": "nccl",
+  "freeSms": 32,
+  "mode": "overlap",
+  "measuredStepMs": 65.23306714370847,
+  "measuredAll": [
+   64.57,
+   65.9
+  ],
+  "predictedStepMs": 60.922830200195314,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.1775718963501292
+ },
+ {
+  "workload": "balanced",
+  "kernelsPerLayer": 4,
+  "bytes": 67108864,
+  "implementation": "multimem",
+  "freeSms": 0,
+  "mode": "overlap",
+  "measuredStepMs": 56.210567243397236,
+  "measuredAll": [
+   55.88,
+   56.54
+  ],
+  "predictedStepMs": 46.26878662109375,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.0146998625390828
+ },
+ {
+  "workload": "balanced",
+  "kernelsPerLayer": 4,
+  "bytes": 67108864,
+  "implementation": "multimem",
+  "freeSms": 8,
+  "mode": "overlap",
+  "measuredStepMs": 59.66453533619642,
+  "measuredAll": [
+   60.15,
+   59.18
+  ],
+  "predictedStepMs": 54.191741943359375,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.077050077469344
+ },
+ {
+  "workload": "balanced",
+  "kernelsPerLayer": 4,
+  "bytes": 67108864,
+  "implementation": "multimem",
+  "freeSms": 16,
+  "mode": "overlap",
+  "measuredStepMs": 59.46529284119606,
+  "measuredAll": [
+   59.25,
+   59.68
+  ],
+  "predictedStepMs": 57.37397766113281,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.0734533990829938
+ },
+ {
+  "workload": "balanced",
+  "kernelsPerLayer": 4,
+  "bytes": 67108864,
+  "implementation": "multimem",
+  "freeSms": 32,
+  "mode": "overlap",
+  "measuredStepMs": 63.11342725530267,
+  "measuredAll": [
+   63.08,
+   63.15
+  ],
+  "predictedStepMs": 60.922830200195314,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.1393086585129348
+ },
+ {
+  "workload": "balanced",
+  "kernelsPerLayer": 4,
+  "bytes": 67108864,
+  "implementation": "nccl",
+  "freeSms": 0,
+  "mode": "sequential",
+  "measuredStepMs": 56.58215098083019,
+  "measuredAll": [
+   56.12,
+   57.04
+  ],
+  "predictedStepMs": 48.25305939416091,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.0214076042642701
+ },
+ {
+  "workload": "balanced",
+  "kernelsPerLayer": 4,
+  "bytes": 67108864,
+  "implementation": "multimem",
+  "freeSms": 0,
+  "mode": "sequential",
+  "measuredStepMs": 57.84403020516038,
+  "measuredAll": [
+   58.05,
+   57.64
+  ],
+  "predictedStepMs": 47.90028669635455,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.0441867495079817
+ },
+ {
+  "workload": "compute_heavy",
+  "kernelsPerLayer": 16,
+  "bytes": 16777216,
+  "implementation": "nccl",
+  "freeSms": 0,
+  "mode": "overlap",
+  "measuredStepMs": 215.5202366411686,
+  "measuredAll": [
+   215.66,
+   215.38
+  ],
+  "predictedStepMs": 185.075146484375,
+  "isBaseline": true,
+  "isPredictedBest": true,
+  "isMeasuredBest": false,
+  "overBaseline": 1.0
+ },
+ {
+  "workload": "compute_heavy",
+  "kernelsPerLayer": 16,
+  "bytes": 16777216,
+  "implementation": "nccl",
+  "freeSms": 8,
+  "mode": "overlap",
+  "measuredStepMs": 229.65577011927962,
+  "measuredAll": [
+   229.52,
+   229.79
+  ],
+  "predictedStepMs": 216.7669677734375,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.0655879637959291
+ },
+ {
+  "workload": "compute_heavy",
+  "kernelsPerLayer": 16,
+  "bytes": 16777216,
+  "implementation": "nccl",
+  "freeSms": 16,
+  "mode": "overlap",
+  "measuredStepMs": 239.83243759721518,
+  "measuredAll": [
+   240.02,
+   239.64
+  ],
+  "predictedStepMs": 229.49591064453125,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.112807044642055
+ },
+ {
+  "workload": "compute_heavy",
+  "kernelsPerLayer": 16,
+  "bytes": 16777216,
+  "implementation": "nccl",
+  "freeSms": 32,
+  "mode": "overlap",
+  "measuredStepMs": 259.6226530149579,
+  "measuredAll": [
+   259.85,
+   259.4
+  ],
+  "predictedStepMs": 243.69132080078126,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.204632367990658
+ },
+ {
+  "workload": "compute_heavy",
+  "kernelsPerLayer": 16,
+  "bytes": 16777216,
+  "implementation": "multimem",
+  "freeSms": 0,
+  "mode": "overlap",
+  "measuredStepMs": 214.0639559365809,
+  "measuredAll": [
+   214.51,
+   213.62
+  ],
+  "predictedStepMs": 185.075146484375,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": true,
+  "overBaseline": 0.9932429514402755
+ },
+ {
+  "workload": "compute_heavy",
+  "kernelsPerLayer": 16,
+  "bytes": 16777216,
+  "implementation": "multimem",
+  "freeSms": 8,
+  "mode": "overlap",
+  "measuredStepMs": 230.01426551491022,
+  "measuredAll": [
+   230.38,
+   229.65
+  ],
+  "predictedStepMs": 216.7669677734375,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.0672513593137591
+ },
+ {
+  "workload": "compute_heavy",
+  "kernelsPerLayer": 16,
+  "bytes": 16777216,
+  "implementation": "multimem",
+  "freeSms": 16,
+  "mode": "overlap",
+  "measuredStepMs": 240.6291365623474,
+  "measuredAll": [
+   240.8,
+   240.46
+  ],
+  "predictedStepMs": 229.49591064453125,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.116503676464424
+ },
+ {
+  "workload": "compute_heavy",
+  "kernelsPerLayer": 16,
+  "bytes": 16777216,
+  "implementation": "multimem",
+  "freeSms": 32,
+  "mode": "overlap",
+  "measuredStepMs": 257.63692427426577,
+  "measuredAll": [
+   256.19,
+   259.08
+  ],
+  "predictedStepMs": 243.69132080078126,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.1954187146853386
+ },
+ {
+  "workload": "compute_heavy",
+  "kernelsPerLayer": 16,
+  "bytes": 16777216,
+  "implementation": "nccl",
+  "freeSms": 0,
+  "mode": "sequential",
+  "measuredStepMs": 217.99269691109657,
+  "measuredAll": [
+   218.6,
+   217.38
+  ],
+  "predictedStepMs": 185.89166331092517,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 1.0114720562136563
+ },
+ {
+  "workload": "compute_heavy",
+  "kernelsPerLayer": 16,
+  "bytes": 16777216,
+  "implementation": "multimem",
+  "freeSms": 0,
+  "mode": "sequential",
+  "measuredStepMs": 215.46782040968537,
+  "measuredAll": [
+   216.13,
+   214.81
+  ],
+  "predictedStepMs": 185.61352456907431,
+  "isBaseline": false,
+  "isPredictedBest": false,
+  "isMeasuredBest": false,
+  "overBaseline": 0.9997567920660254
+ }
+]

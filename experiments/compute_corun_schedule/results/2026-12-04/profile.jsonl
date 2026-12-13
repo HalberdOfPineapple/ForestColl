@@ -1,0 +1,84 @@
+{"part": "compute_alone", "compute": "gemm_square", "freeSms": 0, "msPerKernel": 1.4623503684997559, "launch": "1"}
+{"part": "compute_alone", "compute": "gemm_square", "freeSms": 8, "msPerKernel": 1.664703941345215, "launch": "1"}
+{"part": "compute_alone", "compute": "gemm_square", "freeSms": 16, "msPerKernel": 1.8099447250366212, "launch": "1"}
+{"part": "compute_alone", "compute": "gemm_square", "freeSms": 32, "msPerKernel": 1.8963048934936524, "launch": "1"}
+{"part": "compute_alone", "compute": "gemm_tall", "freeSms": 0, "msPerKernel": 0.7009047985076904, "launch": "1"}
+{"part": "compute_alone", "compute": "gemm_tall", "freeSms": 8, "msPerKernel": 0.9728952407836914, "launch": "1"}
+{"part": "compute_alone", "compute": "gemm_tall", "freeSms": 16, "msPerKernel": 1.0831512451171874, "launch": "1"}
+{"part": "compute_alone", "compute": "gemm_tall", "freeSms": 32, "msPerKernel": 1.018175220489502, "launch": "1"}
+{"part": "compute_alone", "compute": "attention", "freeSms": 0, "msPerKernel": 0.3020807981491089, "launch": "1"}
+{"part": "compute_alone", "compute": "attention", "freeSms": 8, "msPerKernel": 0.30170559883117676, "launch": "1"}
+{"part": "compute_alone", "compute": "attention", "freeSms": 16, "msPerKernel": 0.335862398147583, "launch": "1"}
+{"part": "compute_alone", "compute": "attention", "freeSms": 32, "msPerKernel": 0.37290639877319337, "launch": "1"}
+{"part": "collective_alone", "implementation": "multimem", "bytes": 16777216, "msPerCall": 0.06727448975046475, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 16777216, "freeSms": 0, "msPerCall": 1.2390139202276866, "gemmMsPerKernel": 1.521875254313151, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 16777216, "freeSms": 8, "msPerCall": 0.07832736397782962, "gemmMsPerKernel": 1.7498048146565754, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 16777216, "freeSms": 16, "msPerCall": 0.07374919950962067, "gemmMsPerKernel": 1.8231647491455079, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 16777216, "freeSms": 32, "msPerCall": 0.0763198050359885, "gemmMsPerKernel": 1.9349690755208333, "launch": "1"}
+{"part": "collective_alone", "implementation": "nccl", "bytes": 16777216, "msPerCall": 0.10161070773998897, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 16777216, "freeSms": 0, "msPerCall": 1.4649416630466778, "gemmMsPerKernel": 1.582803726196289, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 16777216, "freeSms": 8, "msPerCall": 1.5617803360025089, "gemmMsPerKernel": 1.832861328125, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 16777216, "freeSms": 16, "msPerCall": 1.4288558935125668, "gemmMsPerKernel": 1.8788618723551431, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 16777216, "freeSms": 32, "msPerCall": 0.24345178777972856, "gemmMsPerKernel": 2.117165374755859, "launch": "1"}
+{"part": "collective_alone", "implementation": "multimem", "bytes": 67108864, "msPerCall": 0.20253611728549004, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 67108864, "freeSms": 0, "msPerCall": 1.5894498365620773, "gemmMsPerKernel": 1.6841957092285156, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 67108864, "freeSms": 8, "msPerCall": 0.21392454703648886, "gemmMsPerKernel": 1.8355061848958334, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 67108864, "freeSms": 16, "msPerCall": 0.2123065913716952, "gemmMsPerKernel": 1.8580922444661458, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 67108864, "freeSms": 32, "msPerCall": 0.21253442391753197, "gemmMsPerKernel": 1.9671360015869142, "launch": "1"}
+{"part": "collective_alone", "implementation": "nccl", "bytes": 67108864, "msPerCall": 0.2494338278969129, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 67108864, "freeSms": 0, "msPerCall": 1.5041299164295197, "gemmMsPerKernel": 1.6036810557047525, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 67108864, "freeSms": 8, "msPerCall": 1.899950485676527, "gemmMsPerKernel": 1.8504788716634115, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 67108864, "freeSms": 16, "msPerCall": 1.8481957726180553, "gemmMsPerKernel": 1.8625072479248046, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 67108864, "freeSms": 32, "msPerCall": 0.5461427693565687, "gemmMsPerKernel": 2.0129600524902345, "launch": "1"}
+{"part": "collective_alone", "implementation": "multimem", "bytes": 268435456, "msPerCall": 0.7410341563324133, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 268435456, "freeSms": 0, "msPerCall": 1.5087335060040157, "gemmMsPerKernel": 1.5873792012532553, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 268435456, "freeSms": 8, "msPerCall": 0.7558008655905724, "gemmMsPerKernel": 1.8073050181070964, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 268435456, "freeSms": 16, "msPerCall": 0.7496496352056662, "gemmMsPerKernel": 1.8695743560791016, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 268435456, "freeSms": 32, "msPerCall": 0.7485145082076391, "gemmMsPerKernel": 1.9882651011149088, "launch": "1"}
+{"part": "collective_alone", "implementation": "nccl", "bytes": 268435456, "msPerCall": 0.7917587955792745, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 268435456, "freeSms": 0, "msPerCall": 1.6380207302669685, "gemmMsPerKernel": 1.6544837951660156, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 268435456, "freeSms": 8, "msPerCall": 1.9575046685834725, "gemmMsPerKernel": 1.8753946940104167, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 268435456, "freeSms": 16, "msPerCall": 1.982629516472419, "gemmMsPerKernel": 1.9120314280192057, "launch": "1"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 268435456, "freeSms": 32, "msPerCall": 1.4873004518449306, "gemmMsPerKernel": 2.1084111531575522, "launch": "1"}
+{"part": "compute_alone", "compute": "gemm_square", "freeSms": 0, "msPerKernel": 1.4294487953186035, "launch": "2"}
+{"part": "compute_alone", "compute": "gemm_square", "freeSms": 8, "msPerKernel": 1.722279930114746, "launch": "2"}
+{"part": "compute_alone", "compute": "gemm_square", "freeSms": 16, "msPerKernel": 1.7759288787841796, "launch": "2"}
+{"part": "compute_alone", "compute": "gemm_square", "freeSms": 32, "msPerKernel": 1.9113719940185547, "launch": "2"}
+{"part": "compute_alone", "compute": "gemm_tall", "freeSms": 0, "msPerKernel": 0.7142776012420654, "launch": "2"}
+{"part": "compute_alone", "compute": "gemm_tall", "freeSms": 8, "msPerKernel": 0.9631391525268554, "launch": "2"}
+{"part": "compute_alone", "compute": "gemm_tall", "freeSms": 16, "msPerKernel": 1.0595680236816407, "launch": "2"}
+{"part": "compute_alone", "compute": "gemm_tall", "freeSms": 32, "msPerKernel": 1.024008846282959, "launch": "2"}
+{"part": "compute_alone", "compute": "attention", "freeSms": 0, "msPerKernel": 0.3047319889068604, "launch": "2"}
+{"part": "compute_alone", "compute": "attention", "freeSms": 8, "msPerKernel": 0.30247681140899657, "launch": "2"}
+{"part": "compute_alone", "compute": "attention", "freeSms": 16, "msPerKernel": 0.33742239475250246, "launch": "2"}
+{"part": "compute_alone", "compute": "attention", "freeSms": 32, "msPerKernel": 0.37534480094909667, "launch": "2"}
+{"part": "collective_alone", "implementation": "multimem", "bytes": 16777216, "msPerCall": 0.06732003142436345, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 16777216, "freeSms": 0, "msPerCall": 1.229643200834592, "gemmMsPerKernel": 1.539037831624349, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 16777216, "freeSms": 8, "msPerCall": 0.07647604991992314, "gemmMsPerKernel": 1.765555191040039, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 16777216, "freeSms": 16, "msPerCall": 0.10485406965017319, "gemmMsPerKernel": 1.8290485382080077, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 16777216, "freeSms": 32, "msPerCall": 0.07657657066980998, "gemmMsPerKernel": 1.954030990600586, "launch": "2"}
+{"part": "collective_alone", "implementation": "nccl", "bytes": 16777216, "msPerCall": 0.10251849889755249, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 16777216, "freeSms": 0, "msPerCall": 1.4966659247875214, "gemmMsPerKernel": 1.6130235036214193, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 16777216, "freeSms": 8, "msPerCall": 1.6212718871732552, "gemmMsPerKernel": 1.8724197387695312, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 16777216, "freeSms": 16, "msPerCall": 1.4897230702141921, "gemmMsPerKernel": 1.8777119954427084, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 16777216, "freeSms": 32, "msPerCall": 0.2139871008694172, "gemmMsPerKernel": 2.1056021372477214, "launch": "2"}
+{"part": "collective_alone", "implementation": "multimem", "bytes": 67108864, "msPerCall": 0.2053389015297095, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 67108864, "freeSms": 0, "msPerCall": 1.6879990386466186, "gemmMsPerKernel": 1.6994356791178384, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 67108864, "freeSms": 8, "msPerCall": 0.22903836021820703, "gemmMsPerKernel": 1.8185866038004557, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 67108864, "freeSms": 16, "msPerCall": 0.2134833795328935, "gemmMsPerKernel": 1.8642864227294922, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 67108864, "freeSms": 32, "msPerCall": 0.22042815883954367, "gemmMsPerKernel": 1.9802421569824218, "launch": "2"}
+{"part": "collective_alone", "implementation": "nccl", "bytes": 67108864, "msPerCall": 0.24663436536987624, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 67108864, "freeSms": 0, "msPerCall": 1.536647758136193, "gemmMsPerKernel": 1.6056293487548827, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 67108864, "freeSms": 8, "msPerCall": 1.881633543719848, "gemmMsPerKernel": 1.8278085072835286, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 67108864, "freeSms": 16, "msPerCall": 1.9663409640391667, "gemmMsPerKernel": 1.9432768503824869, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 67108864, "freeSms": 32, "msPerCall": 0.5485863735278448, "gemmMsPerKernel": 2.0282432556152346, "launch": "2"}
+{"part": "collective_alone", "implementation": "multimem", "bytes": 268435456, "msPerCall": 0.7445745480557283, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 268435456, "freeSms": 0, "msPerCall": 1.5160560918351014, "gemmMsPerKernel": 1.5934885660807292, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 268435456, "freeSms": 8, "msPerCall": 0.7554596910874048, "gemmMsPerKernel": 1.854314676920573, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 268435456, "freeSms": 16, "msPerCall": 0.7574240056176981, "gemmMsPerKernel": 1.879702885945638, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "multimem", "bytes": 268435456, "freeSms": 32, "msPerCall": 0.7524053876598676, "gemmMsPerKernel": 2.0138224283854167, "launch": "2"}
+{"part": "collective_alone", "implementation": "nccl", "bytes": 268435456, "msPerCall": 0.775853730738163, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 268435456, "freeSms": 0, "msPerCall": 1.6445192818840344, "gemmMsPerKernel": 1.6723567962646484, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 268435456, "freeSms": 8, "msPerCall": 2.075654547661543, "gemmMsPerKernel": 1.8716752370198568, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 268435456, "freeSms": 16, "msPerCall": 2.021433630337318, "gemmMsPerKernel": 1.9303157806396485, "launch": "2"}
+{"part": "collective_during_gemm", "implementation": "nccl", "bytes": 268435456, "freeSms": 32, "msPerCall": 1.5802427505453427, "gemmMsPerKernel": 2.098205312093099, "launch": "2"}

@@ -1,0 +1,12 @@
+{"op": "arh", "ctasPerRole": 64, "unicastPerMille": 0, "repeat": 0, "algBandwidthGBs": 274.951, "predictedGBs": 274.0172891861034}
+{"op": "far", "ctasPerRole": 4, "unicastPerMille": 0, "repeat": 0, "algBandwidthGBs": 277.335, "predictedGBs": 274.0172891861034}
+{"op": "arh", "ctasPerRole": 64, "unicastPerMille": 120, "repeat": 0, "algBandwidthGBs": 222.01, "predictedGBs": 277.32840305061245}
+{"op": "far", "ctasPerRole": 4, "unicastPerMille": 120, "repeat": 0, "algBandwidthGBs": 272.346, "predictedGBs": 277.32840305061245}
+{"op": "arh", "ctasPerRole": 64, "unicastPerMille": 300, "repeat": 0, "algBandwidthGBs": 199.92, "predictedGBs": 255.29974925917483}
+{"op": "far", "ctasPerRole": 4, "unicastPerMille": 300, "repeat": 0, "algBandwidthGBs": 244.89, "predictedGBs": 255.29974925917483}
+{"op": "arh", "ctasPerRole": 64, "unicastPerMille": 300, "repeat": 1, "algBandwidthGBs": 200.014, "predictedGBs": 255.29974925917483}
+{"op": "far", "ctasPerRole": 4, "unicastPerMille": 300, "repeat": 1, "algBandwidthGBs": 244.802, "predictedGBs": 255.29974925917483}
+{"op": "arh", "ctasPerRole": 64, "unicastPerMille": 120, "repeat": 1, "algBandwidthGBs": 222.135, "predictedGBs": 277.32840305061245}
+{"op": "far", "ctasPerRole": 4, "unicastPerMille": 120, "repeat": 1, "algBandwidthGBs": 272.383, "predictedGBs": 277.32840305061245}
+{"op": "arh", "ctasPerRole": 64, "unicastPerMille": 0, "repeat": 1, "algBandwidthGBs": 274.847, "predictedGBs": 274.0172891861034}
+{"op": "far", "ctasPerRole": 4, "unicastPerMille": 0, "repeat": 1, "algBandwidthGBs": 277.302, "predictedGBs": 274.0172891861034}

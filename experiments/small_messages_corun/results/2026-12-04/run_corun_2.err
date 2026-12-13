@@ -1,0 +1,12 @@
+W1204 04:51:06.761000 1471588 torch/distributed/run.py:874] 
+W1204 04:51:06.761000 1471588 torch/distributed/run.py:874] *****************************************
+W1204 04:51:06.761000 1471588 torch/distributed/run.py:874] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1204 04:51:06.761000 1471588 torch/distributed/run.py:874] *****************************************
+{"part": "corun", "arm": "nccl", "bytes": 1048576, "gemmTflopsAlone": 736.2238256250711, "gemmTflopsTogether": 644.6576688435066, "commMsAlone": 0.03101952001452446, "commMsTogether": 1.2720924615859985, "callsDuringGemm": 80}
+{"part": "corun", "arm": "one_shot", "bytes": 1048576, "gemmTflopsAlone": 736.2238256250711, "gemmTflopsTogether": 651.3381520360534, "commMsAlone": 0.04035263881087303, "commMsTogether": 1.2590868473052979, "callsDuringGemm": 80}
+{"part": "corun", "arm": "two_shot", "bytes": 1048576, "gemmTflopsAlone": 736.2238256250711, "gemmTflopsTogether": 676.03942104345, "commMsAlone": 0.018928639590740204, "commMsTogether": 1.2109911441802979, "callsDuringGemm": 80}
+{"part": "corun", "arm": "multimem", "bytes": 1048576, "gemmTflopsAlone": 736.2238256250711, "gemmTflopsTogether": 696.190028137038, "commMsAlone": 0.013986560516059399, "commMsTogether": 1.1749379634857178, "callsDuringGemm": 80}
+{"part": "corun", "arm": "nccl", "bytes": 67108864, "gemmTflopsAlone": 707.2303851399575, "gemmTflopsTogether": 687.2600364919472, "commMsAlone": 0.3227999806404114, "commMsTogether": 1.2830843925476074, "callsDuringGemm": 80}
+{"part": "corun", "arm": "one_shot", "bytes": 67108864, "gemmTflopsAlone": 707.2303851399575, "gemmTflopsTogether": 669.1522066850557, "commMsAlone": 1.5546815395355225, "commMsTogether": 2.1977286338806152, "callsDuringGemm": 80}
+{"part": "corun", "arm": "two_shot", "bytes": 67108864, "gemmTflopsAlone": 707.2303851399575, "gemmTflopsTogether": 672.4111310613545, "commMsAlone": 0.4168921709060669, "commMsTogether": 1.3310444355010986, "callsDuringGemm": 80}
+{"part": "corun", "arm": "multimem", "bytes": 67108864, "gemmTflopsAlone": 707.2303851399575, "gemmTflopsTogether": 692.8395523179636, "commMsAlone": 0.25661760568618774, "commMsTogether": 1.2480032444000244, "callsDuringGemm": 80}

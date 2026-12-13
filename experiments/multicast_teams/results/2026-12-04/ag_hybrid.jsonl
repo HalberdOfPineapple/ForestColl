@@ -1,0 +1,23 @@
+{"unicastPerMille": 0, "ctas": 8, "threadsPerCta": 512, "passes": 300, "repeat": 0, "algBandwidthGBs": 374.415, "predictedGBs": 365.21739130434787}
+{"unicastPerMille": 120, "ctas": 8, "threadsPerCta": 512, "passes": 300, "repeat": 0, "algBandwidthGBs": 379.26, "predictedGBs": 371.1230891579041}
+{"unicastPerMille": 300, "ctas": 8, "threadsPerCta": 512, "passes": 300, "repeat": 0, "algBandwidthGBs": 383.939, "predictedGBs": 380.3486529318542}
+{"unicastPerMille": 600, "ctas": 8, "threadsPerCta": 512, "passes": 300, "repeat": 0, "algBandwidthGBs": 383.276, "predictedGBs": 396.78790741615495}
+{"unicastPerMille": 1000, "ctas": 8, "threadsPerCta": 512, "passes": 300, "repeat": 0, "algBandwidthGBs": 299.524, "predictedGBs": 421.0526315789474}
+{"unicastPerMille": 0, "ctas": 32, "threadsPerCta": 512, "passes": 300, "repeat": 0, "algBandwidthGBs": 374.187, "predictedGBs": 365.21739130434787}
+{"unicastPerMille": 120, "ctas": 32, "threadsPerCta": 512, "passes": 300, "repeat": 0, "algBandwidthGBs": 379.242, "predictedGBs": 371.1230891579041}
+{"unicastPerMille": 300, "ctas": 32, "threadsPerCta": 512, "passes": 300, "repeat": 0, "algBandwidthGBs": 387.217, "predictedGBs": 380.3486529318542}
+{"unicastPerMille": 600, "ctas": 32, "threadsPerCta": 512, "passes": 300, "repeat": 0, "algBandwidthGBs": 396.631, "predictedGBs": 396.78790741615495}
+{"unicastPerMille": 1000, "ctas": 32, "threadsPerCta": 512, "passes": 300, "repeat": 0, "algBandwidthGBs": 353.152, "predictedGBs": 421.0526315789474}
+{"unicastPerMille": 1000, "ctas": 8, "threadsPerCta": 512, "passes": 300, "repeat": 1, "algBandwidthGBs": 299.422, "predictedGBs": 421.0526315789474}
+{"unicastPerMille": 600, "ctas": 8, "threadsPerCta": 512, "passes": 300, "repeat": 1, "algBandwidthGBs": 382.94, "predictedGBs": 396.78790741615495}
+{"unicastPerMille": 300, "ctas": 8, "threadsPerCta": 512, "passes": 300, "repeat": 1, "algBandwidthGBs": 384.551, "predictedGBs": 380.3486529318542}
+{"unicastPerMille": 120, "ctas": 8, "threadsPerCta": 512, "passes": 300, "repeat": 1, "algBandwidthGBs": 379.467, "predictedGBs": 371.1230891579041}
+{"unicastPerMille": 0, "ctas": 8, "threadsPerCta": 512, "passes": 300, "repeat": 1, "algBandwidthGBs": 374.434, "predictedGBs": 365.21739130434787}
+{"unicastPerMille": 1000, "ctas": 32, "threadsPerCta": 512, "passes": 300, "repeat": 1, "algBandwidthGBs": 352.927, "predictedGBs": 421.0526315789474}
+{"unicastPerMille": 600, "ctas": 32, "threadsPerCta": 512, "passes": 300, "repeat": 1, "algBandwidthGBs": 396.959, "predictedGBs": 396.78790741615495}
+{"unicastPerMille": 300, "ctas": 32, "threadsPerCta": 512, "passes": 300, "repeat": 1, "algBandwidthGBs": 386.991, "predictedGBs": 380.3486529318542}
+{"unicastPerMille": 120, "ctas": 32, "threadsPerCta": 512, "passes": 300, "repeat": 1, "algBandwidthGBs": 379.152, "predictedGBs": 371.1230891579041}
+{"unicastPerMille": 0, "ctas": 32, "threadsPerCta": 512, "passes": 300, "repeat": 1, "algBandwidthGBs": 374.179, "predictedGBs": 365.21739130434787}
+{"unicastPerMille": 0, "ctas": 8, "threadsPerCta": 512, "passes": 1500, "repeat": 0, "algBandwidthGBs": 374.208, "predictedGBs": 365.21739130434787, "gpu0PerPayloadByte": {"dataTx": 0.125, "dataRx": 0.9999999980989881, "rawTx": 0.8852510655045114, "rawRx": 1.1333719266213451}}
+{"unicastPerMille": 300, "ctas": 8, "threadsPerCta": 512, "passes": 1500, "repeat": 0, "algBandwidthGBs": 384.525, "predictedGBs": 380.3486529318542, "gpu0PerPayloadByte": {"dataTx": 0.35001373354382687, "dataRx": 0.9624977111816406, "rawTx": 0.9606912492517617, "rawRx": 1.1004728019435541}}
+{"unicastPerMille": 1000, "ctas": 8, "threadsPerCta": 512, "passes": 1500, "repeat": 0, "algBandwidthGBs": 299.662, "predictedGBs": 421.0526315789474, "gpu0PerPayloadByte": {"dataTx": 0.8749999993663293, "dataRx": 0.8750000012673412, "rawTx": 1.279067048361135, "rawRx": 1.3377409494596462}}

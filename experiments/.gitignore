@@ -1,0 +1,5 @@
+# Build products and caches of the experiment harnesses (see experiments/00_common_setup.md)
+bin/
+__pycache__/
+*.sqlite
+*.nsys-rep

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimem in the Synthesis</title>
+<meta name="claude:search" content="An illustrated walk through a modelling study of AllReduce schedules when NVLink multicast and load-reduce are part of collective synthesis. It explains the linear program, shows predicted rates against ForestColl and a hierarchical schedule as charts, draws the optimal trees and a counterexample, and includes a closed-form calculator. Technical explainer with diagrams, bar charts and tables in a light or dark theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout idea: one reading column with numbered sections; figures break out to the full column width; every figure carries a "model" or "measured" tag */
+:root{
+  --bg:#f5f7f9; --panel:#ffffff; --ink:#17212b; --muted:#5a6876; --line:#d5dce3;
+  --accent:#1f6fd1; --accent-soft:#e3eefb;
+  --fc:#8b97a3; --hier:#e9722e; --opt:#1f6fd1; --alt:#12a383;
+  --warn-bg:#fff4d6; --warn-ink:#6b4a00; --ok-bg:#dff5ec; --ok-ink:#0b5a43;
+  --r1:#a9cdf5; --r2:#6ba6ea; --r3:#2f7bd6; --r4:#144f9c;
+  --display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10161c; --panel:#18212a; --ink:#e6ecf2; --muted:#9aa8b6; --line:#2c3945;
+    --accent:#62a6f5; --accent-soft:#1b3350;
+    --fc:#7d8b99; --hier:#f08a4b; --opt:#62a6f5; --alt:#35c4a2;
+    --warn-bg:#3a2f10; --warn-ink:#f3d58a; --ok-bg:#123a2e; --ok-ink:#8fe0c4;
+    --r1:#2c5d96; --r2:#3f82cf; --r3:#6fa9ee; --r4:#b5d4f8;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10161c; --panel:#18212a; --ink:#e6ecf2; --muted:#9aa8b6; --line:#2c3945;
+  --accent:#62a6f5; --accent-soft:#1b3350;
+  --fc:#7d8b99; --hier:#f08a4b; --opt:#62a6f5; --alt:#35c4a2;
+  --warn-bg:#3a2f10; --warn-ink:#f3d58a; --ok-bg:#123a2e; --ok-ink:#8fe0c4;
+  --r1:#2c5d96; --r2:#3f82cf; --r3:#6fa9ee; --r4:#b5d4f8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 80px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-0.01em}
+h2{font-size:28px;margin-top:8px}
+h3{font-size:19px;margin:28px 0 8px}
+p,li{max-width:68ch}
+p{margin:10px 0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,.num{font-family:var(--mono);font-size:0.92em}
+.lede{font-size:19px;color:var(--muted);max-width:62ch;margin-top:14px}
+.notice{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:14px 18px;margin:24px 0;max-width:none}
+.notice strong{font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;font-size:14px}
+nav a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+section{margin-top:64px}
+.secnum{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:28px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.tile .big{font-family:var(--display);font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile .what{font-size:14px;color:var(--muted);margin-top:6px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 9px;vertical-align:middle}
+.tag.model{background:var(--accent-soft);color:var(--accent)}
+.tag.meas{background:var(--ok-bg);color:var(--ok-ink)}
+.tag.mix{background:var(--warn-bg);color:var(--warn-ink)}
+figure{margin:22px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px}
+figure .scroll{overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto}
+figure svg.wide{min-width:680px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:80ch}
+.figtitle{font-weight:600;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+details{margin-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--accent)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted)}
+td.l,th.l{text-align:left;white-space:normal}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.take{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:16px 0}
+.take p{margin:6px 0}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px;margin-bottom:14px}
+.calc label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.calc select,.calc input[type=number]{width:100%;font:inherit;font-family:var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.calc input[type=range]{width:100%;accent-color:var(--accent)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:6px}
+.out>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.out .v{font-family:var(--display);font-size:26px;font-variant-numeric:tabular-nums}
+.out .k{font-size:13px;color:var(--muted)}
+.formula{font-family:var(--mono);font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;white-space:nowrap;margin:12px 0}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .08s;z-index:5;max-width:260px}
+svg text{font-family:var(--body);fill:var(--ink)}
+svg .m{fill:var(--muted)}
+svg .mono{font-family:var(--mono)}
+footer{margin-top:64px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="secnum">Experiment plan 01 · computed 2026-12-04 · 8-GPU H100 server as the source of measured inputs</div>
+  <h1>What is the best AllReduce once NVLink multicast is part of the synthesis?</h1>
+  <p class="lede">ForestColl builds throughput-optimal trees but treats a switch as a relay. NVLink switches can also multicast a store and sum loads. This page shows what a linear program predicts when those two operations become primitives the optimizer can choose.</p>
+  <div class="notice"><strong>Every result on this page is computed by a model.</strong> No multi-server hardware was used and no schedule from this study was run on a GPU. Numbers for several servers are predictions: what the best schedule would reach if real hardware behaved like the cost model. Figures are tagged <span class="tag model">model</span> or <span class="tag mix">model vs measured</span>.</div>
+  <div class="tiles">
+    <div class="tile"><div class="big">1.42–1.46×</div><div class="what">predicted gain over ForestColl's best schedule on H100 servers when NVLink is the bottleneck, links at full rating</div></div>
+    <div class="tile"><div class="big">1.15–1.29×</div><div class="what">the same gain with wire costs measured on this server and NICs assumed at 92% of their rating</div></div>
+    <div class="tile"><div class="big">1.00×</div><div class="what">predicted gain whenever the NICs are the bottleneck, and for AllGather or ReduceScatter alone</div></div>
+    <div class="tile"><div class="big">274 vs 276</div><div class="what">GB/s on one server: the model's optimum (two-shot) against NCCL's two-shot kernel as measured</div></div>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#model">1 Model</a><a href="#checks">2 Checks</a><a href="#one">3 One server</a><a href="#several">4 Several servers</a><a href="#measured">5 Measured costs</a><a href="#prune">6 Pruning</a><a href="#build">7 Building the schedule</a><a href="#closed">8 Closed form</a><a href="#exact">9 Exactness</a><a href="#hetero">10 Unequal systems</a><a href="#inputs">11 Inputs</a>
+  </nav>
+</header>
+
+<section id="model">
+  <div class="secnum">1</div>
+  <h2>The model: ForestColl's program with two new arcs</h2>
+  <p>As in ForestColl, every GPU is the root of reduction trees (partial sums flow towards it) and broadcast trees (the finished sum flows out). If each root's trees carry <span class="num">x</span> bytes per second, an AllReduce over <span class="num">N</span> GPUs runs at <span class="num">N·x</span>. A linear program picks how much capacity each arc gives to trees, subject to every GPU's four port limits: NVLink out, NVLink in, NIC out, NIC in.</p>
+  <p>The study adds two arcs that touch several ports at once. On H100 the GPU that issues a multicast or load-reduce must itself be a member of the team, so it pays for its own piece. That detail was measured on this server.</p>
+  <figure>
+    <div class="figtitle">The four arcs a tree may use, and what each costs per byte <span class="tag model">idealized costs</span></div>
+    <div class="scroll"><div id="arcs"></div></div>
+    <figcaption>Filled circle: the GPU that issues the operation. Thick strokes mark a port that carries one byte per payload byte. A multicast loads the ingress of every GPU in the domain, the issuer included; a load-reduce loads every egress.</figcaption>
+  </figure>
+  <h3>How a multicast enters a flow network</h3>
+  <div class="two">
+    <div>
+      <p>ForestColl checks that trees fit with a max-flow condition: from a super source, every GPU must be able to receive a flow of <span class="num">N·x</span>. A multicast is not an ordinary arc, because one transfer serves many heads.</p>
+      <p>The program adds one extra node <span class="num">h</span> per multicast. The issuer feeds <span class="num">h</span>, and <span class="num">h</span> feeds every member, all with the multicast's capacity. The smallest cut through <span class="num">h</span> then equals that capacity, which is what a one-to-many arc should count as.</p>
+      <p>The result is an upper bound. For ordinary arcs a theorem says trees with these rates exist; for multicasts that theorem is not proven (<a href="#exact">section 9</a>), so a bound only counts once concrete trees meet it (<a href="#build">section 7</a>).</p>
+    </div>
+    <figure style="margin:0">
+      <div class="scroll">
+      <svg viewBox="0 0 420 220" role="img" aria-label="A multicast modelled as an extra node h between the issuer and the members">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g stroke="currentColor" fill="none" stroke-width="1.5" color="var(--ink)">
+          <circle cx="60" cy="110" r="20" fill="var(--opt)" stroke="none"/>
+          <rect x="180" y="92" width="36" height="36" rx="6" stroke="var(--opt)" stroke-width="2"/>
+          <circle cx="350" cy="35" r="18"/><circle cx="350" cy="85" r="18"/><circle cx="350" cy="135" r="18"/><circle cx="350" cy="185" r="18"/>
+          <line x1="82" y1="110" x2="176" y2="110" marker-end="url(#ah)"/>
+          <line x1="218" y1="102" x2="330" y2="40" marker-end="url(#ah)"/><line x1="218" y1="107" x2="330" y2="88" marker-end="url(#ah)"/><line x1="218" y1="113" x2="330" y2="132" marker-end="url(#ah)"/><line x1="218" y1="118" x2="330" y2="180" marker-end="url(#ah)"/>
+        </g>
+        <text x="60" y="150" text-anchor="middle" font-size="12">issuer</text>
+        <text x="198" y="115" text-anchor="middle" font-size="13" class="mono">h</text>
+        <text x="129" y="102" text-anchor="middle" font-size="12" class="m">capacity c</text>
+        <text x="272" y="56" text-anchor="middle" font-size="12" class="m">c each</text>
+        <text x="350" y="214" text-anchor="middle" font-size="12">members</text>
+      </svg></div>
+      <figcaption>Any cut that separates the issuer from a member passes through one arc of capacity c, so the fan counts once.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="checks">
+  <div class="secnum">2</div>
+  <h2>The program reproduces what is already known</h2>
+  <p>Before trusting new numbers, the program was run where the answer is known: one domain of 2, 3, 4 and 8 GPUs under three sets of rules, and two H100 servers against ForestColl's own code.</p>
+  <figure>
+    <div class="figtitle">AllReduce time per byte on one domain, B = 1 (lower is better) <span class="tag model">model</span></div>
+    <div class="legend" id="lg-checks"></div>
+    <div class="scroll"><div id="ch-checks"></div></div>
+    <figcaption>Every bar equals its textbook value: 2(n − 1)/n for the ring-optimal unicast schedule, 1 + 1/n for two-shot under H100 rules, and 1 if a GPU could leave itself out of its own team, which H100 does not allow. At n = 2 the program picks unicast by itself, matching the measurement that Ring is fastest on 2 GPUs.</figcaption>
+    <details><summary>Show the numbers</summary><div class="tablewrap" id="tb-checks"></div></details>
+  </figure>
+  <div class="take">
+    <p><strong>Against ForestColl's code:</strong> on two H100 servers the program's AllGather optimum without multimem is 563.2 GB/s, and ForestColl's <code>binary_search</code> returns 563.2 GB/s.</p>
+    <p><strong>ForestColl's assumption holds without multimem:</strong> in every multi-server case, the best AllReduce equals the best reduce-scatter followed by the best allgather.</p>
+  </div>
+</section>
+
+<section id="one">
+  <div class="secnum">3</div>
+  <h2>One server: NCCL's two-shot schedule is already optimal</h2>
+  <p>H100 also allows multicast teams smaller than the domain. With every team size from 1 to n − 1 and unicast between every pair allowed at once, the program still returns 1 + 1/n for n = 4, 5, 6 and 8, and its solution uses only full-domain multicast and load-reduce.</p>
+  <figure>
+    <div class="figtitle">One 8-GPU server, AllReduce rate <span class="tag mix">model vs measured</span></div>
+    <div class="legend" id="lg-one"></div>
+    <div class="scroll"><div id="ch-one"></div></div>
+    <figcaption>Model values use wire costs measured on this server. Measured values are NCCL's Ring and two-shot kernels from earlier experiments on the same machine. The cost coefficients come partly from those measurements, so this shows consistency and is not an independent prediction.</figcaption>
+  </figure>
+</section>
+
+<section id="several">
+  <div class="secnum">4</div>
+  <h2>Several servers: a predicted gain that depends on which port binds</h2>
+  <p>Across servers there are three schedules to compare. <strong>ForestColl's optimum</strong> is the program without the new arcs. The <strong>hierarchical schedule</strong> is the natural hand design: two-shot inside each server and a ring across servers on the NICs. The <strong>multimem-aware optimum</strong> is the program with the new arcs under H100 rules.</p>
+  <figure>
+    <div class="figtitle">Predicted AllReduce rate on k H100 servers with NIC bandwidth b per GPU <span class="tag model">prediction, idealized links</span></div>
+    <div class="legend" id="lg-ideal"></div>
+    <div class="scroll"><div id="ch-ideal"></div></div>
+    <figcaption>Where all three bars are equal, the NICs are the bottleneck and multimem cannot help. Where NVLink binds, ForestColl's optimum falls behind by a factor of 1.39–1.46. The hierarchical schedule matches the optimum up to b = 50 GB/s and trails it by up to 18% at b = 200.</figcaption>
+    <details><summary>Show the numbers, including NVL72-sized domains</summary><div class="tablewrap" id="tb-ideal"></div></details>
+  </figure>
+  <h3>One number organizes the picture: ρ = n·b / B</h3>
+  <p>ρ compares one domain's total NIC bandwidth with one GPU's NVLink bandwidth. The curves below come from the closed form of <a href="#closed">section 8</a>, which equals the program to rounding error.</p>
+  <figure>
+    <div class="figtitle">Predicted gain of the multimem-aware optimum over ForestColl against ρ, two domains <span class="tag model">closed form</span></div>
+    <div class="legend" id="lg-regime"></div>
+    <div class="scroll"><div id="ch-regime"></div></div>
+    <figcaption>Below a threshold the gain is exactly 1. It peaks near ρ = 1 and then declines slowly. Typical H100 servers with one 400 Gb/s NIC per GPU sit at ρ = 0.84, where the hierarchical schedule is already predicted optimal.</figcaption>
+  </figure>
+</section>
+
+<section id="measured">
+  <div class="secnum">5</div>
+  <h2>With measured wire costs the gap to ForestColl shrinks</h2>
+  <p>Idealized links ignore that a multicast store or a load-reduce puts more control bytes on the wire than a plain store. This version of the program charges each primitive the wire bytes measured on this server against a raw NVLink ceiling of 420 GB/s, and assumes NICs deliver 92% of their line rate.</p>
+  <figure>
+    <div class="figtitle">Predicted AllReduce rate with measured costs <span class="tag model">prediction; NIC efficiency assumed</span></div>
+    <div class="legend" id="lg-meas"></div>
+    <div class="scroll"><div id="ch-meas"></div></div>
+    <figcaption>The gain over ForestColl is 1.15–1.29 where NVLink binds. The gain over the hierarchical schedule grows to 1.24–1.31 with 1.6 Tb/s NICs, because the optimum moves part of the data onto NIC paths while the hierarchical schedule pays multimem's overhead on everything.</figcaption>
+    <details><summary>Show the numbers</summary><div class="tablewrap" id="tb-meas"></div></details>
+  </figure>
+  <div class="take"><p><strong>Robust to the mix the model gets wrong.</strong> On hardware, plain NVLink stores next to load-reduce run far below the model. Removing NVLink unicast from the program changes these predictions by at most 2 GB/s.</p></div>
+</section>
+
+<section id="prune">
+  <div class="secnum">6</div>
+  <h2>ForestColl's trees with in-switch pruning recover none of the gain</h2>
+  <p>ForestColl's own answer to a switch that computes is to build its trees first and then prune: keep one transfer into the switch and let the switch fan it out. The study took ForestColl's actual trees, applied that pruning under H100 rules, and counted port loads.</p>
+  <figure>
+    <div class="figtitle">ForestColl's trees, pruned, against the multimem-aware optimum <span class="tag model">ForestColl's real trees, evaluated in the model</span></div>
+    <div class="legend" id="lg-prune"></div>
+    <div class="scroll"><div id="ch-prune"></div></div>
+    <figcaption>With the phases one after the other, pruning never helps and under H100 rules it costs, since every multicast also reaches its sender. With the phases overlapped and ForestColl's optimal tree count (88 or 289 trees per root), the pruned schedule lands exactly on ForestColl's unpruned rate. With one tree per root the outcome swings between optimal and 1.38 short.</figcaption>
+    <details><summary>Show the numbers</summary><div class="tablewrap" id="tb-prune"></div></details>
+  </figure>
+  <div class="take"><p><strong>Why:</strong> ForestColl's optimal trees balance load across NVLink and NIC. Pruning removes bytes only from the port direction a phase does not saturate, so the NIC remains the bottleneck at the same level.</p></div>
+</section>
+
+<section id="build">
+  <div class="secnum">7</div>
+  <h2>Turning the bound into a schedule</h2>
+  <p>The program returns capacities and a rate, not trees. Two constructions were tried. A greedy packer extends ForestColl's tree-packing step to multicast arcs. Column generation optimizes directly over concrete trees: a master program weights candidate trees, and an integer program finds the cheapest new tree at the master's port prices.</p>
+  <figure>
+    <div class="figtitle">How far the constructed schedule is above the bound <span class="tag model">model</span></div>
+    <div class="scroll"><div id="ch-build"></div></div>
+    <figcaption>The greedy packer is exact on one and two servers and gets stuck on larger systems unless capacities get 5% slack. Column generation met the bound on all 16 systems tried, equal and unequal, with idealized and measured costs, so on those systems the bound is the true optimum.</figcaption>
+  </figure>
+  <h3>What the optimal trees look like on two servers</h3>
+  <p>Column generation returns one to three tree shapes per root. With 400 Gb/s NICs one shape carries everything. With 1.6 Tb/s NICs a second shape appears that avoids NVLink entirely.</p>
+  <figure>
+    <div class="figtitle">Optimal broadcast trees for one root, two H100 servers <span class="tag model">model</span></div>
+    <div class="scroll"><div id="trees"></div></div>
+    <figcaption>Left: the root multicasts in its own server and sends one NIC transfer to the same-index GPU of the other server, which multicasts there. Right: a spanning tree of NIC transfers only. At b = 200 GB/s the optimum sends 84.4% of the data on the left tree and 15.6% on the right one, which relieves NVLink. Reduction trees are the mirror images.</figcaption>
+  </figure>
+</section>
+
+<section id="closed">
+  <div class="secnum">8</div>
+  <h2>A closed form: multimem changes one coefficient</h2>
+  <p>Because only those two tree shapes matter, the optimum on k equal domains of n ≥ 3 GPUs has a formula. With share <span class="num">s</span> of the data on NIC-only trees, the time per byte is</p>
+  <div class="formula">T(s) = max( k·c·(1 − s) / B ,  (2(k − 1)(1 − s) + 2(N − 1)·s) / b ) / N</div>
+  <p>and the best <span class="num">s</span> is 0 if the NIC term is already the larger one, otherwise the value where the two terms meet. The only place multimem appears is <span class="num">c</span>, the NVLink port uses per domain of one broadcast-plus-reduction tree pair: <span class="num">c = 2(n − 1)</span> without multimem and <span class="num">c = n + 1</span> with it. Over 164 solved cases the formula differs from the program by at most 9e-16 of the value.</p>
+  <figure>
+    <div class="figtitle">Try it: predicted rates from the closed form <span class="tag model">idealized costs, H100 rules, equal domains</span></div>
+    <div class="calc">
+      <div><label for="in-n">GPUs per domain, n</label><select id="in-n"><option>4</option><option selected>8</option><option>16</option><option>32</option><option>72</option></select></div>
+      <div><label for="in-k">Domains, k</label><select id="in-k"><option selected>2</option><option>4</option><option>8</option><option>16</option></select></div>
+      <div><label for="in-B">NVLink per GPU, B (GB/s)</label><input id="in-B" type="number" min="50" max="2000" step="1" value="478"></div>
+      <div><label for="in-b">NIC per GPU, b: <span id="lb-b" class="num">100</span> GB/s</label><input id="in-b" type="range" min="12.5" max="250" step="12.5" value="100"></div>
+    </div>
+    <div class="out" id="calc-out"></div>
+    <div class="scroll" style="margin-top:12px"><div id="ch-calc"></div></div>
+    <figcaption>Defaults reproduce a row of the table in section 4 (two H100 servers, b = 100: 308.3, 424.9 and 449.9 GB/s). The hierarchical schedule's rate is 1 ÷ max((1 + 1/n)/B, 2(k − 1)/(k·n·b)). Not covered: n ≤ 2, unequal domains, oversubscribed networks, measured costs.</figcaption>
+  </figure>
+</section>
+
+<section id="exact">
+  <div class="secnum">9</div>
+  <h2>The bound is not exact for arbitrary multicasts</h2>
+  <p>ForestColl relies on a theorem: if every cut is large enough, the trees exist. A multicast has one tail and several heads, a shape the known extensions of that theorem do not cover. A random search found a 5-node instance where the cuts promise two trees and only one and a half fit.</p>
+  <div class="two">
+    <figure style="margin:0">
+      <div class="figtitle">The counterexample <span class="tag model">computed</span></div>
+      <div class="scroll">
+      <svg viewBox="0 0 440 270" role="img" aria-label="Five nodes with four multicasts; every cut has value two but only one and a half spanning trees fit">
+        <g fill="none" stroke-width="2.5" stroke-linecap="round">
+          <g stroke="var(--opt)"><path d="M70 135 L150 95"/><path d="M150 95 L210 45"/><path d="M150 95 Q280 40 370 70"/><path d="M150 95 Q230 110 280 135"/><circle cx="150" cy="95" r="4" fill="var(--opt)"/></g>
+          <g stroke="var(--hier)"><path d="M300 135 L300 100"/><path d="M300 100 L225 50"/><path d="M300 100 L365 78"/><path d="M300 100 Q360 150 372 200"/><circle cx="300" cy="100" r="4" fill="var(--hier)"/></g>
+          <g stroke="var(--alt)"><path d="M70 135 L190 190"/><path d="M190 190 L358 212"/><path d="M190 190 L285 145"/><circle cx="190" cy="190" r="4" fill="var(--alt)"/></g>
+          <g stroke="var(--fc)" stroke-dasharray="5 5"><path d="M218 62 Q250 110 290 128"/></g>
+        </g>
+        <g stroke="var(--ink)" stroke-width="1.5" fill="var(--panel)">
+          <circle cx="60" cy="135" r="20"/><circle cx="218" cy="42" r="20"/><circle cx="380" cy="72" r="20"/><circle cx="300" cy="140" r="20"/><circle cx="380" cy="212" r="20"/>
+        </g>
+        <g font-size="14" text-anchor="middle" class="mono">
+          <text x="60" y="140">0</text><text x="218" y="47">1</text><text x="380" y="77">3</text><text x="300" y="145">4</text><text x="380" y="217">2</text>
+        </g>
+        <text x="60" y="176" text-anchor="middle" font-size="12" class="m">root</text>
+        <g font-size="12">
+          <rect x="20" y="232" width="12" height="4" fill="var(--opt)"/><text x="38" y="238">0 → {1, 3, 4}</text>
+          <rect x="130" y="232" width="12" height="4" fill="var(--hier)"/><text x="148" y="238">4 → {1, 2, 3}</text>
+          <rect x="240" y="232" width="12" height="4" fill="var(--alt)"/><text x="258" y="238">0 → {2, 4}</text>
+          <rect x="340" y="232" width="12" height="4" fill="var(--fc)"/><text x="358" y="238">1 → {4}</text>
+          <text x="20" y="260" class="m">Each multicast can be used once.</text>
+        </g>
+      </svg></div>
+      <figcaption>Node 3 can only be entered by the blue or the orange multicast, so each tree takes one. The tree that uses orange can only reach node 4 through green, which leaves the other tree no way into node 2. Cut value 2, fractional packing 1.5.</figcaption>
+    </figure>
+    <div>
+      <div class="tablewrap"><table>
+        <tr><th class="l">Random instances</th><th>With a gap</th><th>Worst cut ÷ packing</th></tr>
+        <tr><td class="l">Arbitrary multicasts, 4–5 nodes</td><td>14 of 2,117</td><td>1.333</td></tr>
+        <tr><td class="l">Arbitrary multicasts, 7 nodes</td><td>6 of 770</td><td>1.333</td></tr>
+        <tr><td class="l">Arbitrary multicasts, 8 nodes, cut ≥ 2</td><td>3 of 150</td><td>1.333</td></tr>
+        <tr><td class="l">Domain-wide teams, 6 and 7 nodes</td><td>0 of 498</td><td>none</td></tr>
+        <tr><td class="l">Domain-wide teams, 8 nodes (4 + 4), cut ≥ 2</td><td>0 of 150</td><td>none</td></tr>
+        <tr><td class="l">Domain-wide teams, 9 nodes (3 + 3 + 3), cut ≥ 2</td><td>0 of 150</td><td>none</td></tr>
+      </table></div>
+      <p>Only 15 of the 498 small domain-wide instances had a cut value of 2 or more; with cut value 1 the two numbers are always equal, so the other 483 test nothing. The two larger scans were added for that reason.</p>
+      <div class="take"><p><strong>Conjecture:</strong> the conditions are exact when every multicast reaches the rest of its issuer's domain, the only shape NVLink offers. Evidence: no gap in 300 non-trivial random instances, and column generation met the bound on every NVLink system in this study.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hetero">
+  <div class="secnum">10</div>
+  <h2>Unequal systems, and collectives other than AllReduce</h2>
+  <p>A server with a GPU out of service, or two servers of different generations, is where a hand-designed schedule has no obvious form. A version of the program with one capacity per arc and a separate rate per root handles any system.</p>
+  <figure>
+    <div class="figtitle">Predicted AllReduce rate on unequal two-server systems <span class="tag model">prediction, idealized links</span></div>
+    <div class="legend" id="lg-het"></div>
+    <div class="scroll"><div id="ch-het"></div></div>
+    <figcaption>Where the weaker server's NICs bind (an A100 partner, or a 4-GPU partner at b = 50) the gain is zero. Partial servers gain: 8 + 7 GPUs is 1.245 at b = 50 and 1.443 at b = 100, both certified optimal by column generation. Letting roots carry unequal shares never helped.</figcaption>
+    <details><summary>Show the numbers</summary><div class="tablewrap" id="tb-het"></div></details>
+  </figure>
+  <div class="take"><p><strong>AllGather or ReduceScatter alone gain nothing from multimem across servers</strong> (for example 563.2 GB/s on two servers with or without it). The gain is specific to AllReduce, and by the same program to an allgather and a reduce-scatter running at the same time.</p></div>
+</section>
+
+<section id="inputs">
+  <div class="secnum">11</div>
+  <h2>What was measured and what was computed</h2>
+  <div class="tablewrap"><table>
+    <tr><th class="l">Item</th><th class="l">Kind</th><th class="l">Source</th></tr>
+    <tr><td class="l">NVLink rating, 478 GB/s per direction</td><td class="l">Vendor rating</td><td class="l">18 links × 26.562 GB/s</td></tr>
+    <tr><td class="l">Multicast and load-reduce charge every team member, issuer included</td><td class="l"><span class="tag meas">measured</span></td><td class="l">Link counters for teams of 2, 4 and 8 on this server</td></tr>
+    <tr><td class="l">Wire bytes per primitive and the 420 GB/s raw ceiling</td><td class="l"><span class="tag meas">measured</span></td><td class="l">Earlier NCCL experiments on this server</td></tr>
+    <tr><td class="l">NIC bandwidth and 92% efficiency</td><td class="l"><span class="tag mix">assumed</span></td><td class="l">No NIC was used</td></tr>
+    <tr><td class="l">NIC traffic does not slow multimem</td><td class="l"><span class="tag mix">partly measured</span></td><td class="l">Checked at about a quarter of a NIC's rate only</td></tr>
+    <tr><td class="l">Every multi-server rate on this page</td><td class="l"><span class="tag model">computed</span></td><td class="l">The program; no multi-server measurement exists</td></tr>
+  </table></div>
+  <h3>Measured wire bytes per payload byte</h3>
+  <div class="tablewrap"><table>
+    <tr><th class="l">Arc</th><th class="l">Cost in the measured-cost variant</th></tr>
+    <tr><td class="l">NVLink unicast</td><td class="l">1.14 at the sender and at the receiver</td></tr>
+    <tr><td class="l">Multicast</td><td class="l">1.15 at the issuer's egress and at every member's ingress; 0.125 at every member's egress (write responses)</td></tr>
+    <tr><td class="l">Load-reduce</td><td class="l">1.15 at every member's egress (read replies) and at the issuer's ingress; 0.239 at every member's ingress (read requests); 0.062 at the issuer's egress</td></tr>
+    <tr><td class="l">NIC unicast</td><td class="l">1 at each end, with b set to 92% of the line rate</td></tr>
+  </table></div>
+</section>
+
+<footer>Source: <code>experiments/multimem_optimum/README.md</code> in the ForestColl repository, with code and raw results beside it. Solver: SciPy <code>linprog</code> and <code>milp</code> with HiGHS.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const C={fc:'var(--fc)',hier:'var(--hier)',opt:'var(--opt)',alt:'var(--alt)'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function legend(id,series){document.getElementById(id).innerHTML=series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('');}
+function table(id,head,rows){document.getElementById(id).innerHTML='<table><tr>'+head.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')+'</table>';}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));const m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
+// grouped vertical bars; opts: groups[], series[{name,color,values[]}], unit, width, height, max, sep[] (indices where a divider precedes), note(i)
+function bars(id,o){
+  const W=o.width||980,H=o.height||300,L=52,R=10,T=14,Bm=o.twoLine?54:38;
+  const max=o.max||niceMax(Math.max(...o.series.flatMap(s=>s.values))*1.05);
+  const pw=W-L-R,ph=H-T-Bm,gw=pw/o.groups.length,ns=o.series.length;
+  const bw=Math.min(26,(gw*0.78)/ns),gap=2;
+  let s=`<svg class="wide" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'bar chart')}">`;
+  const ticks=o.ticks||5;
+  for(let i=0;i<=ticks;i++){const v=max*i/ticks,y=T+ph-ph*i/ticks;
+    s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="11" class="m">${+v.toFixed(2)}</text>`;}
+  s+=`<text x="12" y="${T+ph/2}" font-size="11" class="m" text-anchor="middle" transform="rotate(-90 12 ${T+ph/2})">${esc(o.unit||'')}</text>`;
+  o.groups.forEach((g,gi)=>{
+    const x0=L+gi*gw+(gw-(bw+gap)*ns+gap)/2;
+    if(o.sep&&o.sep.includes(gi))s+=`<line x1="${L+gi*gw}" x2="${L+gi*gw}" y1="${T}" y2="${H-6}" stroke="var(--line)" stroke-dasharray="3 3"/>`;
+    o.series.forEach((se,si)=>{const v=se.values[gi];if(v==null)return;const h=ph*v/max,x=x0+si*(bw+gap),y=T+ph-h;
+      s+=`<path d="M${x} ${T+ph}V${y+3}q0-3 3-3h${bw-6}q3 0 3 3V${T+ph}z" fill="${se.colors?se.colors[gi]:se.color}" data-tip="${esc(g.replace('|',' '))} · ${esc(se.name)}: ${v} ${esc(o.short||'')}"/>`;});
+    const parts=g.split('|');
+    parts.forEach((p,pi)=>{s+=`<text x="${L+gi*gw+gw/2}" y="${T+ph+16+pi*14}" text-anchor="middle" font-size="11.5" ${pi?'class="m"':''}>${esc(p)}</text>`;});
+    if(o.note){const n=o.note(gi);if(n){const top=Math.max(...o.series.map(se=>se.values[gi]||0));
+      s+=`<text x="${L+gi*gw+gw/2}" y="${T+ph-ph*top/max-5}" text-anchor="middle" font-size="11" class="mono">${esc(n)}</text>`;}}
+  });
+  s+=`<line x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}" stroke="var(--ink)" stroke-width="1"/></svg>`;
+  document.getElementById(id).innerHTML=s;
+}
+const S3=[{name:"ForestColl's optimum (no multimem)",color:C.fc},{name:'Hierarchical schedule',color:C.hier},{name:'Multimem-aware optimum',color:C.opt}];
+function three(rows){return S3.map((s,i)=>({...s,values:rows.map(r=>r[i+1])}));}
+const gain=rows=>i=>{const g=rows[i][3]/rows[i][1];return g>1.004?'×'+g.toFixed(2):'';};
+
+// 2 checks
+const chk=[['2 GPUs',478.0,478.0,478.0],['3 GPUs',358.5,358.5,478.0],['4 GPUs',318.7,382.4,478.0],['8 GPUs',273.1,424.9,478.0]];
+const Sc=[{name:'Only plain transfers allowed (ForestColl\'s model)',color:C.fc},{name:'Multimem also allowed, as H100 behaves: best of both',color:C.opt},{name:'Multimem also allowed, hypothetical switch that skips the sender',color:C.alt}];
+legend('lg-checks',Sc);
+bars('ch-checks',{groups:chk.map(r=>r[0]),series:Sc.map((s,i)=>({...s,values:chk.map(r=>r[i+1])})),unit:'GB/s',max:500,ticks:5,height:260,width:720,short:'GB/s',label:'Best AllReduce speed on one server for three switch behaviours'});
+table('tb-checks',['Server size','No multimem (GB/s)','Multimem as H100 behaves (GB/s)','Hypothetical: sender skipped (GB/s)','Expected from the byte counts'],chk.map((r,i)=>[r[0],r[1],r[2],r[3],['478, 478, 478','358.5, 358.5, 478','318.7, 382.4, 478','273.1, 424.9, 478'][i]]));
+
+// 3 one server
+const So=[{name:'Model, measured costs',color:C.opt},{name:'NCCL, measured',color:C.alt}];
+legend('lg-one',So);
+bars('ch-one',{groups:['Best unicast schedule|vs NCCL Ring, 8 GPUs','Two-shot multimem|vs NCCL two-shot, 8 GPUs','Two-shot multimem|4 GPUs'],series:[{...So[0],values:[210.5,275.1,251.9]},{...So[1],values:[207.7,276.2,251.9]}],unit:'GB/s',max:300,ticks:3,height:260,width:720,twoLine:true,short:'GB/s',label:'Model against NCCL on one server'});
+
+// 4 idealized
+const ide=[['2 servers|b = 25',200,200,200],['2 servers|b = 50',281.6,400,400],['2 servers|b = 100',308.3,424.9,449.9],['4 servers|b = 50',266.7,266.7,266.7],['4 servers|b = 100',298.3,424.9,435.4],['8 servers|b = 50',228.6,228.6,228.6],['8 servers|b = 100',293.6,424.9,428.5]];
+legend('lg-ideal',S3);
+bars('ch-ideal',{groups:ide.map(r=>r[0]),series:three(ide),unit:'predicted GB/s',max:500,ticks:5,twoLine:true,sep:[3,5],note:gain(ide),short:'GB/s',label:'Predicted rates, idealized links'});
+table('tb-ideal',['System','ForestColl','Hierarchical','Multimem-aware','Gain over ForestColl','Gain over hierarchical'],
+  ide.map(r=>[r[0].replace('|',', '),r[1],r[2],r[3],(r[3]/r[1]).toFixed(3),(r[3]/r[2]).toFixed(3)]).concat([['2 NVL72-sized domains, b = 50',478.3,887.7,906.6,'1.895','1.021'],['2 NVL72-sized domains, b = 100',503.5,887.7,931.8,'1.851','1.050']]));
+
+// closed form
+function opt(n,k,B,b,c){const N=n*k,a=k*c/B,p=2*(k-1)/b,q=2*(N-1)/b;let s=0;if(a>p){s=(a-p)/(a-p+q);}
+  const T=Math.max(a*(1-s),p*(1-s)+q*s)/N;return {rate:1/T,s};}
+function hier(n,k,B,b){return 1/Math.max((1+1/n)/B,2*(k-1)/(k*n*b));}
+
+// regime curves
+(function(){
+  const W=980,H=300,L=52,R=16,T=14,Bm=40,pw=W-L-R,ph=H-T-Bm,ymax=2,xmin=Math.log2(0.25),xmax=Math.log2(8);
+  const X=r=>L+pw*(Math.log2(r)-xmin)/(xmax-xmin),Y=v=>T+ph-ph*v/ymax;
+  const ns=[[4,'var(--r1)'],[8,'var(--r2)'],[16,'var(--r3)'],[32,'var(--r4)']];
+  let s=`<svg class="wide" viewBox="0 0 ${W} ${H}" role="img" aria-label="Predicted gain over ForestColl against rho for domains of 4, 8, 16 and 32 GPUs">`;
+  for(let v=0;v<=2;v+=0.5)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" class="m">${v.toFixed(1)}</text>`;
+  [0.25,0.5,1,2,4,8].forEach(r=>{s+=`<text x="${X(r)}" y="${T+ph+16}" text-anchor="middle" font-size="11.5">${r}</text>`;});
+  s+=`<text x="${L+pw/2}" y="${H-4}" text-anchor="middle" font-size="11.5" class="m">ρ = n·b / B (log scale)</text>`;
+  s+=`<text x="12" y="${T+ph/2}" font-size="11" class="m" text-anchor="middle" transform="rotate(-90 12 ${T+ph/2})">gain over ForestColl</text>`;
+  s+=`<line x1="${X(0.84)}" x2="${X(0.84)}" y1="${T}" y2="${T+ph}" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="${X(0.84)-6}" y="${T+ph-8}" text-anchor="end" font-size="11" class="m">H100 + 400 Gb/s NIC</text>`;
+  ns.forEach(([n,col])=>{let d='',best=0,bx=0;for(let i=0;i<=200;i++){const r=0.25*Math.pow(32,i/200),b=r/n;const g=opt(n,2,1,b,n+1).rate/opt(n,2,1,b,2*(n-1)).rate;if(g>best){best=g;bx=r;}d+=(i?'L':'M')+X(r).toFixed(1)+' '+Y(g).toFixed(1);}
+    s+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${X(bx)}" cy="${Y(best)}" r="4" fill="${col}" stroke="var(--panel)" stroke-width="2" data-tip="n = ${n}: peak ×${best.toFixed(2)} at ρ = ${bx.toFixed(2)}"/><text x="${X(bx)+(n===16?-8:8)}" y="${Y(best)-7}" text-anchor="${n===16?'end':'start'}" font-size="11" class="mono">×${best.toFixed(2)}</text>`;});
+  s+=`<line x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}" stroke="var(--ink)"/></svg>`;
+  document.getElementById('ch-regime').innerHTML=s;
+  legend('lg-regime',ns.map(([n,col])=>({name:'n = '+n+' GPUs per domain',color:col})));
+})();
+
+// 5 measured
+const mea=[['2 servers|400 Gb/s',221.0,278.1,285.9],['2 servers|800 Gb/s',245.6,278.1,314.1],['4 servers|400 Gb/s',213.9,245.3,245.3],['4 servers|800 Gb/s',237.6,278.1,304.0],['8 servers|400 Gb/s',210.3,210.3,210.3],['8 servers|800 Gb/s',233.9,278.1,298.3]];
+legend('lg-meas',S3);
+bars('ch-meas',{groups:mea.map(r=>r[0]),series:three(mea),unit:'predicted GB/s',max:400,ticks:4,twoLine:true,sep:[2,4],note:gain(mea),short:'GB/s',label:'Predicted rates, measured costs'});
+table('tb-meas',['H100 servers, NIC per GPU','ForestColl','Hierarchical','Multimem-aware','Gain over ForestColl','Gain over hierarchical'],mea.map(r=>[r[0].replace('|',', '),r[1],r[2],r[3],(r[3]/r[1]).toFixed(2),(r[3]/r[2]).toFixed(2)]));
+
+// 6 prune
+const pr=[['1 server|1 tree',273.2,239.0,424.9,424.9],['2 servers, b = 50|1 tree',273.2,239.0,400.0,400.0],['2 servers, b = 50|88 trees',281.6,239.0,281.6,400.0],['2 servers, b = 100|1 tree',294.1,239.0,400.0,449.9],['2 servers, b = 100|289 trees',308.3,239.0,308.3,449.9],['4 servers, b = 100|1 tree',294.1,239.0,320.0,435.4]];
+const Sp=[{name:"ForestColl's schedule, unpruned",color:C.fc},{name:'Pruned, phases one after the other',color:C.alt},{name:'Pruned, phases overlapped',color:C.hier},{name:'Multimem-aware optimum',color:C.opt}];
+legend('lg-prune',Sp);
+bars('ch-prune',{groups:pr.map(r=>r[0]),series:Sp.map((s,i)=>({...s,values:pr.map(r=>r[i+1])})),unit:'predicted GB/s',max:500,ticks:5,twoLine:true,short:'GB/s',label:'Pruned ForestColl trees against the optimum'});
+table('tb-prune',['System, trees per root','ForestColl','Pruned, sequential','Pruned, overlapped','Optimum','Optimum ÷ pruned overlapped'],pr.map(r=>[r[0].replace('|',', '),r[1],r[2],r[3],r[4],(r[4]/r[3]).toFixed(3)]));
+
+// 7 construction: horizontal bars of excess over bound
+(function(){
+  const rows=[['1 H100 server',0],['2 servers, b = 50',0],['2 servers, b = 100',0],['4 servers, b = 100 (hub nodes)',1.5],['2 domains of 16, b = 50',2.0],['2 domains of 16, b = 100',3.7]];
+  const W=980,rowH=26,L=250,R=120,T=30,H=T+rows.length*rowH+50,pw=W-L-R,max=4;
+  let s=`<svg class="wide" viewBox="0 0 ${W} ${H}" role="img" aria-label="Greedy construction lands 0 to 3.7 percent above the bound; column generation lands on it">`;
+  for(let v=0;v<=4;v++){const x=L+pw*v/max;s+=`<line x1="${x}" x2="${x}" y1="${T-6}" y2="${T+rows.length*rowH}" stroke="var(--line)"/><text x="${x}" y="${T-10}" text-anchor="middle" font-size="11" class="m">+${v}%</text>`;}
+  rows.forEach((r,i)=>{const y=T+i*rowH+5,w=pw*r[1]/max;
+    s+=`<text x="${L-10}" y="${y+12}" text-anchor="end" font-size="12">${esc(r[0])}</text>`;
+    s+=r[1]>0?`<path d="M${L} ${y}h${w-3}q3 0 3 3v10q0 3-3 3H${L}z" fill="var(--hier)" data-tip="${esc(r[0])}: greedy is ${r[1]}% above the bound"/>`:`<circle cx="${L}" cy="${y+8}" r="5" fill="var(--hier)" data-tip="${esc(r[0])}: greedy meets the bound"/>`;
+    s+=`<text x="${L+w+10}" y="${y+12}" font-size="11.5" class="mono">${r[1]>0?'+'+r[1].toFixed(1)+'%':'exact'}</text>`;});
+  const y=T+rows.length*rowH+14;
+  s+=`<text x="${L-10}" y="${y+12}" text-anchor="end" font-size="12">Column generation, all 16 systems</text><circle cx="${L}" cy="${y+8}" r="5" fill="var(--opt)" data-tip="Column generation: constructed ÷ bound = 1.000000 on all 16 systems"/><text x="${L+12}" y="${y+12}" font-size="11.5" class="mono">exact (1.000000)</text>`;
+  s+=`<text x="${L}" y="${H-4}" font-size="11" class="m">Orange: greedy tree packing. Blue: column generation.</text></svg>`;
+  document.getElementById('ch-build').innerHTML=s;
+})();
+
+// arcs diagram
+(function(){
+  const W=980,H=250,pw=W/4;let s=`<svg class="wide" viewBox="0 0 ${W} ${H}" role="img" aria-label="Port use of NVLink unicast, NIC unicast, multicast and load-reduce"><defs><marker id="a2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--opt)"/></marker><marker id="a2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--hier)"/></marker></defs>`;
+  const panels=[['NVLink unicast u → v','Plain stores into v\'s memory','1 on u\'s egress|1 on v\'s ingress','uni'],['NIC unicast u → v','One RDMA transfer','1 on u\'s NIC out|1 on v\'s NIC in','nic'],['Multicast','One multimem.st by the issuer','1 on the issuer\'s egress|1 on all n ingresses','mc'],['Load-reduce','One multimem.ld_reduce by the issuer','1 on all n egresses|1 on the issuer\'s ingress','lr']];
+  panels.forEach((p,i)=>{const x=i*pw,cx=x+pw/2;
+    if(i)s+=`<line x1="${x}" x2="${x}" y1="10" y2="${H-10}" stroke="var(--line)"/>`;
+    s+=`<text x="${cx}" y="22" text-anchor="middle" font-size="13.5" font-weight="600">${esc(p[0])}</text><text x="${cx}" y="39" text-anchor="middle" font-size="11.5" class="m">${esc(p[1])}</text>`;
+    const sy=92,gy=170,g=[cx-84,cx-28,cx+28,cx+84];
+    const col=p[3]==='nic'?'var(--hier)':'var(--opt)',mk=p[3]==='nic'?'a2h':'a2o';
+    s+=`<rect x="${cx-70}" y="${sy-13}" width="140" height="26" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.3"/><text x="${cx}" y="${sy+4}" text-anchor="middle" font-size="11.5">${p[3]==='nic'?'scale-out network':'NVSwitch'}</text>`;
+    g.forEach((gx,j)=>{const issuer=j===0;
+      const active=(p[3]==='uni'||p[3]==='nic')?(j===0||j===2):true;
+      s+=`<line x1="${gx}" y1="${gy-16}" x2="${gx*0.55+cx*0.45}" y2="${sy+13}" stroke="var(--line)" stroke-width="1.2"/>`;
+      if(p[3]==='uni'||p[3]==='nic'){
+        if(j===0)s+=`<line x1="${gx+4}" y1="${gy-17}" x2="${gx*0.55+cx*0.45+4}" y2="${sy+15}" stroke="${col}" stroke-width="3" marker-end="url(#${mk})"/>`;
+        if(j===2)s+=`<line x1="${gx*0.55+cx*0.45+4}" y1="${sy+14}" x2="${gx+4}" y2="${gy-18}" stroke="${col}" stroke-width="3" marker-end="url(#${mk})"/>`;
+      } else if(p[3]==='mc'){
+        if(issuer)s+=`<line x1="${gx-5}" y1="${gy-17}" x2="${gx*0.55+cx*0.45-5}" y2="${sy+15}" stroke="${col}" stroke-width="3" marker-end="url(#${mk})"/>`;
+        s+=`<line x1="${gx*0.55+cx*0.45+5}" y1="${sy+14}" x2="${gx+5}" y2="${gy-18}" stroke="${col}" stroke-width="3" marker-end="url(#${mk})"/>`;
+      } else {
+        s+=`<line x1="${gx-5}" y1="${gy-17}" x2="${gx*0.55+cx*0.45-5}" y2="${sy+15}" stroke="${col}" stroke-width="3" marker-end="url(#${mk})"/>`;
+        if(issuer)s+=`<line x1="${gx*0.55+cx*0.45+5}" y1="${sy+14}" x2="${gx+5}" y2="${gy-18}" stroke="${col}" stroke-width="3" marker-end="url(#${mk})"/>`;
+      }
+      const filled=(p[3]==='mc'||p[3]==='lr')?issuer:false;
+      s+=`<circle cx="${gx}" cy="${gy}" r="15" fill="${filled?col:'var(--panel)'}" stroke="${active?'var(--ink)':'var(--line)'}" stroke-width="1.4"/>`;
+      const lab=(p[3]==='uni'||p[3]==='nic')?(j===0?'u':j===2?'v':''):(issuer?'':'');
+      if(lab)s+=`<text x="${gx}" y="${gy+4}" text-anchor="middle" font-size="12" class="mono">${lab}</text>`;
+    });
+    if(p[3]==='mc'||p[3]==='lr')s+=`<text x="${g[0]}" y="${gy+32}" text-anchor="middle" font-size="11" class="m">issuer</text>`;
+    p[2].split('|').forEach((t,ti)=>{s+=`<text x="${cx}" y="${H-28+ti*16}" text-anchor="middle" font-size="12" class="mono">${esc(t)}</text>`;});
+  });
+  s+='</svg>';document.getElementById('arcs').innerHTML=s;
+})();
+
+// optimal trees diagram
+(function(){
+  const W=980,H=300,half=W/2;let s=`<svg class="wide" viewBox="0 0 ${W} ${H}" role="img" aria-label="The hierarchical multimem tree and the NIC-only tree on two servers of eight GPUs"><defs><marker id="a3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--opt)"/></marker><marker id="a3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--hier)"/></marker></defs>`;
+  function panel(x0,kind){
+    const sx=[x0+30,x0+262],gw=24,sw=8*gw,swY=92,gY=150,netY=250;
+    let t=`<text x="${x0+half/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="600">${kind==='h'?'Hierarchical multimem tree':'NIC-only tree'}</text><text x="${x0+half/2}" y="40" text-anchor="middle" font-size="11.5" class="mono m">${kind==='h'?'NVLink out 2, in 16 · NIC 1, 1':'NIC 15, 15 · no NVLink'}</text>`;
+    sx.forEach((x,si)=>{
+      t+=`<rect x="${x-8}" y="${swY-30}" width="${sw+16}" height="${gY-swY+62}" rx="8" fill="none" stroke="var(--line)"/><text x="${x-2}" y="${swY-36}" font-size="11" class="m">server ${si?'B':'A'}</text>`;
+      t+=`<rect x="${x+20}" y="${swY-12}" width="${sw-40}" height="24" rx="5" fill="none" stroke="${kind==='h'?'var(--ink)':'var(--line)'}" stroke-width="1.2"/><text x="${x+sw/2}" y="${swY+4}" text-anchor="middle" font-size="11" ${kind==='h'?'':'class="m"'}>NVSwitch</text>`;
+      for(let j=0;j<8;j++){const gx=x+gw/2+j*gw;
+        if(kind==='h'){
+          if(j===0)t+=`<line x1="${gx-3}" y1="${gY-10}" x2="${x+26}" y2="${swY+14}" stroke="var(--opt)" stroke-width="2.2" marker-end="url(#a3o)"/>`;
+          t+=`<line x1="${x+sw/2+(j-3.5)*14}" y1="${swY+13}" x2="${gx+2}" y2="${gY-11}" stroke="var(--opt)" stroke-width="1.6" marker-end="url(#a3o)"/>`;
+        } else if(!(si===0&&j===0)){
+          t+=`<line x1="${x0+half/2+(si?1:-1)*20+(j-3.5)*4}" y1="${netY-11}" x2="${gx}" y2="${gY+11}" stroke="var(--hier)" stroke-width="1.4" marker-end="url(#a3h)"/>`;
+        }
+        const root=si===0&&j===0;
+        t+=`<circle cx="${gx}" cy="${gY}" r="9" fill="${root?(kind==='h'?'var(--opt)':'var(--hier)'):'var(--panel)'}" stroke="var(--ink)" stroke-width="1.2"/>`;
+      }
+    });
+    t+=`<rect x="${x0+half/2-110}" y="${netY-10}" width="220" height="22" rx="11" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="${x0+half/2}" y="${netY+5}" text-anchor="middle" font-size="11">scale-out network</text>`;
+    const r=sx[0]+gw/2,pB=sx[1]+gw/2;
+    if(kind==='h')t+=`<path d="M${r} ${gY+10} V${netY+1} H${x0+half/2-112}" fill="none" stroke="var(--hier)" stroke-width="2.2"/><path d="M${x0+half/2+110} ${netY+1} H${x0+half-14} V${gY+34} H${pB} V${gY+12}" fill="none" stroke="var(--hier)" stroke-width="2.2" marker-end="url(#a3h)"/>`;
+    else t+=`<path d="M${r} ${gY+10} V${netY+1} H${x0+half/2-112}" fill="none" stroke="var(--hier)" stroke-width="2.6"/>`;
+    t+=`<text x="${r}" y="${gY-16}" text-anchor="middle" font-size="10.5" class="m" ${kind==='h'?'dx="-14"':''}>root</text>`;
+    return t;
+  }
+  s+=panel(0,'h')+`<line x1="${half}" x2="${half}" y1="12" y2="${H-12}" stroke="var(--line)"/>`+panel(half,'n');
+  s+=`<g font-size="11.5"><rect x="20" y="${H-16}" width="14" height="4" fill="var(--opt)"/><text x="40" y="${H-10}">NVLink multicast</text><rect x="160" y="${H-16}" width="14" height="4" fill="var(--hier)"/><text x="180" y="${H-10}">NIC transfer</text></g></svg>`;
+  const treesBox=document.getElementById('trees');if(treesBox)treesBox.innerHTML=s;
+})();
+
+// 10 hetero
+const het=[['8 + 8|b = 50',281.6,400.0],['H100 +|A100',175.0,175.0],['8 + 4|b = 50',200.0,200.0],['8 + 7|b = 50',281.1,350.0],['NICs|50 and 100',281.6,400.0],['2 GPUs|without NIC',274.9,300.0],['8 + 6|b = 50',276.5,300.0],['8 + 7|b = 100',306.1,441.7],['8 + 6|b = 100',303.6,432.5],['8 + 4|b = 100',289.0,386.8]];
+const Sh=[S3[0],S3[2]];legend('lg-het',Sh);
+bars('ch-het',{groups:het.map(r=>r[0]),series:Sh.map((s,i)=>({...s,values:het.map(r=>r[i+1])})),unit:'predicted GB/s',max:500,ticks:5,twoLine:true,short:'GB/s',note:i=>{const g=het[i][2]/het[i][1];return g>1.004?'×'+g.toFixed(2):'×1.00';},label:'Unequal systems'});
+table('tb-het',['System','ForestColl','Multimem-aware','Gain'],het.map(r=>[r[0].replace('|',' '),r[1],r[2],(r[2]/r[1]).toFixed(3)]));
+
+// calculator
+function calc(){
+  const n=+document.getElementById('in-n').value,k=+document.getElementById('in-k').value,B=Math.max(1,+document.getElementById('in-B').value||478),b=+document.getElementById('in-b').value;
+  document.getElementById('lb-b').textContent=b;
+  const f=opt(n,k,B,b,2*(n-1)),m=opt(n,k,B,b,n+1),h=hier(n,k,B,b),rho=n*b/B;
+  const r=v=>v.toFixed(1);
+  document.getElementById('calc-out').innerHTML=
+   `<div><div class="k">ρ = n·b / B</div><div class="v">${rho.toFixed(2)}</div><div class="k">${m.s>0?'NVLink binds':'NICs bind'} for the multimem optimum</div></div>`+
+   `<div><div class="k">ForestColl's optimum</div><div class="v">${r(f.rate)}</div><div class="k">GB/s · ${(f.s*100).toFixed(1)}% on NIC-only trees</div></div>`+
+   `<div><div class="k">Hierarchical schedule</div><div class="v">${r(h)}</div><div class="k">GB/s</div></div>`+
+   `<div><div class="k">Multimem-aware optimum</div><div class="v">${r(m.rate)}</div><div class="k">GB/s · ${(m.s*100).toFixed(1)}% on NIC-only trees · ×${(m.rate/f.rate).toFixed(2)} over ForestColl</div></div>`;
+  const vals=[f.rate,h,m.rate];
+  bars('ch-calc',{groups:['ForestColl\'s optimum','Hierarchical schedule','Multimem-aware optimum'],series:[{name:'predicted rate',color:C.opt,colors:[C.fc,C.hier,C.opt],values:vals.map(v=>+r(v))}],unit:'predicted GB/s',height:220,width:720,short:'GB/s',label:'Closed-form predictions'});
+}
+['in-n','in-k','in-B','in-b'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+calc();
+
+// tooltip
+const tip=document.getElementById('tip');
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');
+  if(!t){tip.style.opacity=0;return;}
+  tip.textContent=t.getAttribute('data-tip');tip.style.opacity=1;
+  const x=Math.min(window.innerWidth-tip.offsetWidth-8,e.clientX+12),y=Math.max(8,e.clientY-tip.offsetHeight-10);
+  tip.style.left=x+'px';tip.style.top=y+'px';});
+})();
+</script>
+</body>
+</html>

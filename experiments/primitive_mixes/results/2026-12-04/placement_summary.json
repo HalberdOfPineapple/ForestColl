@@ -1,0 +1,482 @@
+[
+ {
+  "case": "p2p_into_members_alone",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "p2p",
+    "gpus": "4,5,6,7",
+    "dst": "0,1,2,3",
+    "ctas": 32,
+    "rateGBs": 349.1,
+    "repeats": [
+     349.1,
+     349.1
+    ]
+   }
+  ],
+  "busiestPort": "GPU 4 out",
+  "modelWireLoadGBs": 397.9,
+  "modelWireLoadOverCeiling": 0.947,
+  "rawRateGBs": {
+   "out": 398.1,
+   "in": 318.6
+  },
+  "dataRateGBs": {
+   "out": 349.1,
+   "in": 0.0
+  }
+ },
+ {
+  "case": "p2p_from_members_alone",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "p2p",
+    "gpus": "0,1,2,3",
+    "dst": "4,5,6,7",
+    "ctas": 32,
+    "rateGBs": 348.3,
+    "repeats": [
+     348.3,
+     348.4
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 out",
+  "modelWireLoadGBs": 397.1,
+  "modelWireLoadOverCeiling": 0.946,
+  "rawRateGBs": {
+   "out": 397.3,
+   "in": 317.9
+  },
+  "dataRateGBs": {
+   "out": 348.4,
+   "in": 0.0
+  }
+ },
+ {
+  "case": "p2p_outsiders_only_alone",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "p2p",
+    "gpus": "4,5,6,7",
+    "dst": "5,6,7,4",
+    "ctas": 32,
+    "rateGBs": 345.1,
+    "repeats": [
+     345.0,
+     345.2
+    ]
+   }
+  ],
+  "busiestPort": "GPU 4 out",
+  "modelWireLoadGBs": 393.4,
+  "modelWireLoadOverCeiling": 0.937,
+  "rawRateGBs": {
+   "out": 410.3,
+   "in": 412.9
+  },
+  "dataRateGBs": {
+   "out": 345.1,
+   "in": 345.1
+  }
+ },
+ {
+  "case": "p2p_between_members_alone",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "p2p",
+    "gpus": "0,1,2,3",
+    "dst": "1,2,3,0",
+    "ctas": 32,
+    "rateGBs": 344.3,
+    "repeats": [
+     344.4,
+     344.1
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 out",
+  "modelWireLoadGBs": 392.5,
+  "modelWireLoadOverCeiling": 0.934,
+  "rawRateGBs": {
+   "out": 409.8,
+   "in": 412.7
+  },
+  "dataRateGBs": {
+   "out": 344.2,
+   "in": 344.2
+  }
+ },
+ {
+  "case": "rs_team4_alone",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "rs",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 352.6,
+    "repeats": [
+     352.7,
+     352.5
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 out",
+  "modelWireLoadGBs": 410.9,
+  "modelWireLoadOverCeiling": 0.978,
+  "rawRateGBs": {
+   "out": 420.1,
+   "in": 394.7
+  },
+  "dataRateGBs": {
+   "out": 352.6,
+   "in": 88.1
+  }
+ },
+ {
+  "case": "rs_team4+p2p_into_members",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "rs",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 349.6,
+    "repeats": [
+     349.4,
+     349.7
+    ]
+   },
+   {
+    "op": "p2p",
+    "gpus": "4,5,6,7",
+    "dst": "0,1,2,3",
+    "ctas": 32,
+    "rateGBs": 34.6,
+    "repeats": [
+     34.7,
+     34.4
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 out",
+  "modelWireLoadGBs": 407.4,
+  "modelWireLoadOverCeiling": 0.97,
+  "rawRateGBs": {
+   "out": 421.4,
+   "in": 405.1
+  },
+  "dataRateGBs": {
+   "out": 349.6,
+   "in": 122.0
+  }
+ },
+ {
+  "case": "rs_team4+p2p_from_members",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "rs",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 277.3,
+    "repeats": [
+     277.7,
+     277.0
+    ]
+   },
+   {
+    "op": "p2p",
+    "gpus": "0,1,2,3",
+    "dst": "4,5,6,7",
+    "ctas": 32,
+    "rateGBs": 76.2,
+    "repeats": [
+     75.8,
+     76.5
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 out",
+  "modelWireLoadGBs": 410.1,
+  "modelWireLoadOverCeiling": 0.976,
+  "rawRateGBs": {
+   "out": 419.4,
+   "in": 377.1
+  },
+  "dataRateGBs": {
+   "out": 353.7,
+   "in": 69.4
+  }
+ },
+ {
+  "case": "rs_team4+p2p_outsiders_only",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "rs",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 352.5,
+    "repeats": [
+     352.6,
+     352.5
+    ]
+   },
+   {
+    "op": "p2p",
+    "gpus": "4,5,6,7",
+    "dst": "5,6,7,4",
+    "ctas": 32,
+    "rateGBs": 345.1,
+    "repeats": [
+     345.1,
+     345.1
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 out",
+  "modelWireLoadGBs": 410.9,
+  "modelWireLoadOverCeiling": 0.978,
+  "rawRateGBs": {
+   "out": 420.1,
+   "in": 394.7
+  },
+  "dataRateGBs": {
+   "out": 352.6,
+   "in": 88.1
+  }
+ },
+ {
+  "case": "rs_team4+p2p_between_members",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "rs",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 252.0,
+    "repeats": [
+     252.1,
+     252.0
+    ]
+   },
+   {
+    "op": "p2p",
+    "gpus": "0,1,2,3",
+    "dst": "1,2,3,0",
+    "ctas": 32,
+    "rateGBs": 82.1,
+    "repeats": [
+     82.1,
+     82.0
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 out",
+  "modelWireLoadGBs": 387.3,
+  "modelWireLoadOverCeiling": 0.922,
+  "rawRateGBs": {
+   "out": 411.3,
+   "in": 392.9
+  },
+  "dataRateGBs": {
+   "out": 334.2,
+   "in": 145.0
+  }
+ },
+ {
+  "case": "ag_team4_alone",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "ag",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 372.0,
+    "repeats": [
+     371.9,
+     372.2
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 in",
+  "modelWireLoadGBs": 427.8,
+  "modelWireLoadOverCeiling": 1.019,
+  "rawRateGBs": {
+   "out": 355.4,
+   "in": 422.4
+  },
+  "dataRateGBs": {
+   "out": 93.0,
+   "in": 372.0
+  }
+ },
+ {
+  "case": "ag_team4+p2p_into_members",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "ag",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 289.5,
+    "repeats": [
+     289.4,
+     289.6
+    ]
+   },
+   {
+    "op": "p2p",
+    "gpus": "4,5,6,7",
+    "dst": "0,1,2,3",
+    "ctas": 32,
+    "rateGBs": 84.7,
+    "repeats": [
+     84.8,
+     84.6
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 in",
+  "modelWireLoadGBs": 429.5,
+  "modelWireLoadOverCeiling": 1.023,
+  "rawRateGBs": {
+   "out": 345.2,
+   "in": 424.7
+  },
+  "dataRateGBs": {
+   "out": 72.4,
+   "in": 374.3
+  }
+ },
+ {
+  "case": "ag_team4+p2p_from_members",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "ag",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 335.2,
+    "repeats": [
+     335.1,
+     335.2
+    ]
+   },
+   {
+    "op": "p2p",
+    "gpus": "0,1,2,3",
+    "dst": "4,5,6,7",
+    "ctas": 32,
+    "rateGBs": 89.3,
+    "repeats": [
+     89.4,
+     89.2
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 in",
+  "modelWireLoadGBs": 385.4,
+  "modelWireLoadOverCeiling": 0.918,
+  "rawRateGBs": {
+   "out": 382.9,
+   "in": 417.2
+  },
+  "dataRateGBs": {
+   "out": 173.3,
+   "in": 335.1
+  }
+ },
+ {
+  "case": "ag_team4+p2p_outsiders_only",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "ag",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 372.1,
+    "repeats": [
+     372.0,
+     372.2
+    ]
+   },
+   {
+    "op": "p2p",
+    "gpus": "4,5,6,7",
+    "dst": "5,6,7,4",
+    "ctas": 32,
+    "rateGBs": 345.0,
+    "repeats": [
+     345.1,
+     344.8
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 in",
+  "modelWireLoadGBs": 427.9,
+  "modelWireLoadOverCeiling": 1.019,
+  "rawRateGBs": {
+   "out": 355.5,
+   "in": 422.5
+  },
+  "dataRateGBs": {
+   "out": 93.0,
+   "in": 372.1
+  }
+ },
+ {
+  "case": "ag_team4+p2p_between_members",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "ag",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 282.2,
+    "repeats": [
+     283.1,
+     281.3
+    ]
+   },
+   {
+    "op": "p2p",
+    "gpus": "0,1,2,3",
+    "dst": "1,2,3,0",
+    "ctas": 32,
+    "rateGBs": 89.3,
+    "repeats": [
+     88.4,
+     90.2
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 in",
+  "modelWireLoadGBs": 426.4,
+  "modelWireLoadOverCeiling": 1.015,
+  "rawRateGBs": {
+   "out": 381.8,
+   "in": 424.0
+  },
+  "dataRateGBs": {
+   "out": 160.3,
+   "in": 371.5
+  }
+ }
+]

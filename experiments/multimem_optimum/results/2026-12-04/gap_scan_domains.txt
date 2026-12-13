@@ -1,0 +1,1 @@
+domain-team instances: 0/295 have cut > fractional packing; worst 1.000 None

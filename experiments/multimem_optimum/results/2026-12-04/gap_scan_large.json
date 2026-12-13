@@ -1,0 +1,9 @@
+{
+ "domainInstances": 203,
+ "domainGaps": 0,
+ "domainWorst": 1.0,
+ "domainExamples": [],
+ "arbitraryInstances": 770,
+ "arbitraryGaps": 6,
+ "arbitraryWorst": 1.3333333333333333
+}

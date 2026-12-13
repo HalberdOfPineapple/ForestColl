@@ -1,0 +1,249 @@
+[
+ {
+  "rank": 0,
+  "worldSize": 8,
+  "device": "NVIDIA H100 80GB HBM3",
+  "torch": "2.13.0+cu130",
+  "ncclVersion": "2.29.7",
+  "multicastPointerNonNull": true,
+  "results": [
+   {
+    "op": "multimem_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "one_shot_all_reduce",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "two_shot_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "multimem_all_gather_out",
+    "ran": true,
+    "correct": true
+   }
+  ],
+  "symmMemOps": [
+   "multimem_all_gather_out",
+   "multimem_all_reduce_",
+   "name",
+   "one_shot_all_reduce",
+   "two_shot_all_reduce_"
+  ]
+ },
+ {
+  "rank": 1,
+  "worldSize": 8,
+  "device": "NVIDIA H100 80GB HBM3",
+  "torch": "2.13.0+cu130",
+  "ncclVersion": "2.29.7",
+  "multicastPointerNonNull": true,
+  "results": [
+   {
+    "op": "multimem_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "one_shot_all_reduce",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "two_shot_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "multimem_all_gather_out",
+    "ran": true,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "rank": 2,
+  "worldSize": 8,
+  "device": "NVIDIA H100 80GB HBM3",
+  "torch": "2.13.0+cu130",
+  "ncclVersion": "2.29.7",
+  "multicastPointerNonNull": true,
+  "results": [
+   {
+    "op": "multimem_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "one_shot_all_reduce",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "two_shot_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "multimem_all_gather_out",
+    "ran": true,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "rank": 3,
+  "worldSize": 8,
+  "device": "NVIDIA H100 80GB HBM3",
+  "torch": "2.13.0+cu130",
+  "ncclVersion": "2.29.7",
+  "multicastPointerNonNull": true,
+  "results": [
+   {
+    "op": "multimem_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "one_shot_all_reduce",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "two_shot_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "multimem_all_gather_out",
+    "ran": true,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "rank": 4,
+  "worldSize": 8,
+  "device": "NVIDIA H100 80GB HBM3",
+  "torch": "2.13.0+cu130",
+  "ncclVersion": "2.29.7",
+  "multicastPointerNonNull": true,
+  "results": [
+   {
+    "op": "multimem_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "one_shot_all_reduce",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "two_shot_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "multimem_all_gather_out",
+    "ran": true,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "rank": 5,
+  "worldSize": 8,
+  "device": "NVIDIA H100 80GB HBM3",
+  "torch": "2.13.0+cu130",
+  "ncclVersion": "2.29.7",
+  "multicastPointerNonNull": true,
+  "results": [
+   {
+    "op": "multimem_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "one_shot_all_reduce",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "two_shot_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "multimem_all_gather_out",
+    "ran": true,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "rank": 6,
+  "worldSize": 8,
+  "device": "NVIDIA H100 80GB HBM3",
+  "torch": "2.13.0+cu130",
+  "ncclVersion": "2.29.7",
+  "multicastPointerNonNull": true,
+  "results": [
+   {
+    "op": "multimem_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "one_shot_all_reduce",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "two_shot_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "multimem_all_gather_out",
+    "ran": true,
+    "correct": true
+   }
+  ]
+ },
+ {
+  "rank": 7,
+  "worldSize": 8,
+  "device": "NVIDIA H100 80GB HBM3",
+  "torch": "2.13.0+cu130",
+  "ncclVersion": "2.29.7",
+  "multicastPointerNonNull": true,
+  "results": [
+   {
+    "op": "multimem_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "one_shot_all_reduce",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "two_shot_all_reduce_",
+    "ran": true,
+    "correct": true
+   },
+   {
+    "op": "multimem_all_gather_out",
+    "ran": true,
+    "correct": true
+   }
+  ]
+ }
+]

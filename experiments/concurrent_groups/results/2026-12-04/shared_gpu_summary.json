@@ -1,0 +1,270 @@
+[
+ {
+  "case": "ag_teamA_alone",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "ag",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 372.1,
+    "repeats": [
+     372.1,
+     372.2
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 in",
+  "modelWireLoadGBs": 428.0,
+  "modelWireLoadOverCeiling": 1.019,
+  "rawRateGBs": {
+   "out": 355.6,
+   "in": 422.6
+  },
+  "dataRateGBs": {
+   "out": 93.0,
+   "in": 372.2
+  }
+ },
+ {
+  "case": "ag_teamB_alone",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "ag",
+    "gpus": "0,4,5,6",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 372.1,
+    "repeats": [
+     372.1,
+     372.1
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 in",
+  "modelWireLoadGBs": 427.9,
+  "modelWireLoadOverCeiling": 1.019,
+  "rawRateGBs": {
+   "out": 355.9,
+   "in": 422.4
+  },
+  "dataRateGBs": {
+   "out": 93.0,
+   "in": 372.1
+  }
+ },
+ {
+  "case": "ag_one_process",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "ag",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 179.2,
+    "repeats": [
+     178.1,
+     180.4
+    ]
+   },
+   {
+    "op": "ag",
+    "gpus": "0,4,5,6",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 179.2,
+    "repeats": [
+     180.4,
+     178.1
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 in",
+  "modelWireLoadGBs": 412.2,
+  "modelWireLoadOverCeiling": 0.982,
+  "rawRateGBs": {
+   "out": 348.7,
+   "in": 418.6
+  },
+  "dataRateGBs": {
+   "out": 89.6,
+   "in": 358.4
+  }
+ },
+ {
+  "case": "ag_two_processes",
+  "processes": 2,
+  "roles": [
+   {
+    "op": "ag",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 177.3,
+    "repeats": [
+     175.2,
+     179.5
+    ]
+   },
+   {
+    "op": "ag",
+    "gpus": "0,4,5,6",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 175.1,
+    "repeats": [
+     175.1,
+     175.1
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 in",
+  "modelWireLoadGBs": 405.3,
+  "modelWireLoadOverCeiling": 0.965,
+  "rawRateGBs": {
+   "out": 346.8,
+   "in": 418.6
+  },
+  "dataRateGBs": {
+   "out": 88.4,
+   "in": 353.7
+  }
+ },
+ {
+  "case": "rs_teamA_alone",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "rs",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 352.7,
+    "repeats": [
+     352.7,
+     352.8
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 out",
+  "modelWireLoadGBs": 411.1,
+  "modelWireLoadOverCeiling": 0.979,
+  "rawRateGBs": {
+   "out": 420.3,
+   "in": 394.9
+  },
+  "dataRateGBs": {
+   "out": 352.8,
+   "in": 88.2
+  }
+ },
+ {
+  "case": "rs_teamB_alone",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "rs",
+    "gpus": "0,4,5,6",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 352.5,
+    "repeats": [
+     352.6,
+     352.4
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 out",
+  "modelWireLoadGBs": 410.8,
+  "modelWireLoadOverCeiling": 0.978,
+  "rawRateGBs": {
+   "out": 420.0,
+   "in": 394.5
+  },
+  "dataRateGBs": {
+   "out": 352.5,
+   "in": 88.1
+  }
+ },
+ {
+  "case": "rs_one_process",
+  "processes": 1,
+  "roles": [
+   {
+    "op": "rs",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 159.0,
+    "repeats": [
+     158.8,
+     159.3
+    ]
+   },
+   {
+    "op": "rs",
+    "gpus": "0,4,5,6",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 167.9,
+    "repeats": [
+     168.0,
+     167.7
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 out",
+  "modelWireLoadGBs": 381.0,
+  "modelWireLoadOverCeiling": 0.907,
+  "rawRateGBs": {
+   "out": 402.1,
+   "in": 377.8
+  },
+  "dataRateGBs": {
+   "out": 327.1,
+   "in": 81.8
+  }
+ },
+ {
+  "case": "rs_two_processes",
+  "processes": 2,
+  "roles": [
+   {
+    "op": "rs",
+    "gpus": "0,1,2,3",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 155.8,
+    "repeats": [
+     155.8,
+     155.8
+    ]
+   },
+   {
+    "op": "rs",
+    "gpus": "0,4,5,6",
+    "dst": "",
+    "ctas": 32,
+    "rateGBs": 155.8,
+    "repeats": [
+     155.7,
+     155.8
+    ]
+   }
+  ],
+  "busiestPort": "GPU 0 out",
+  "modelWireLoadGBs": 363.1,
+  "modelWireLoadOverCeiling": 0.865,
+  "rawRateGBs": {
+   "out": 387.7,
+   "in": 364.6
+  },
+  "dataRateGBs": {
+   "out": 311.8,
+   "in": 77.9
+  }
+ }
+]

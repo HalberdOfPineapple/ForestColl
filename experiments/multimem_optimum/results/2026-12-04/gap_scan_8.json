@@ -1,0 +1,18 @@
+{
+ "domainInstances": 130,
+ "domainGaps": 0,
+ "domainCutValues": {
+  "1": 117,
+  "2": 13
+ },
+ "domainWorst": 1.0,
+ "domainExamples": [],
+ "arbitraryInstances": 201,
+ "arbitraryGaps": 1,
+ "arbitraryCutValues": {
+  "1": 152,
+  "2": 46,
+  "3": 3
+ },
+ "arbitraryWorst": 1.3333333333333333
+}
