@@ -35,6 +35,7 @@ Related work lives outside this repository: `~/nccl/experiments` holds the earli
 - **Python:** `/opt/sglang/bin/python` (torch, NCCL, SciPy with HiGHS, networkx, matplotlib). Versions are in `experiments/00_common_setup.md`.
 - **Related repository:** `~/nccl` (earlier measurement series and the packet cost model).
 - **Profiler output:** Nsight reports go to `/ephemeral/root/nsys/`, outside the repository.
+- **Report writing:** before writing, revising or presenting any experiment report, plan, results section, or HTML or slide version of results, read `~/.claude/skills/experiment-report/SKILL.md` (the `experiment-report` skill) and follow it, including its check script under `scripts/`. Where this file's [Standard for experiment plans and reports](#standard-for-experiment-plans-and-reports) is more specific (layout, metric ids, words and symbols, the cost model), this file wins.
 
 ### Others
 
