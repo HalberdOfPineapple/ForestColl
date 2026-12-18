@@ -1,0 +1,60 @@
+[alphagpu24:3655869] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu24:3655871] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu24:3656128] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu24:3656055] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[1797206960.338870] [alphagpu24:3656055:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655871/fd/78 flags=0x0) failed: Permission denied
+[1797206960.338965] [alphagpu24:3655871:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656128/fd/78 flags=0x0) failed: Permission denied
+[1797206960.339008] [alphagpu24:3655869:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656055/fd/78 flags=0x0) failed: Permission denied
+[1797206960.339150] [alphagpu24:3656128:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655869/fd/78 flags=0x0) failed: Permission denied
+[1797206960.339750] [alphagpu24:3656055:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655871/fd/78 flags=0x0) failed: Permission denied
+[1797206960.339827] [alphagpu24:3655871:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656128/fd/78 flags=0x0) failed: Permission denied
+[1797206960.339903] [alphagpu24:3655869:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656055/fd/78 flags=0x0) failed: Permission denied
+[1797206960.340039] [alphagpu24:3656128:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655869/fd/78 flags=0x0) failed: Permission denied
+[1797206960.351862] [alphagpu24:3655871:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655869/fd/78 flags=0x0) failed: Permission denied
+[1797206960.352006] [alphagpu24:3656128:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656055/fd/78 flags=0x0) failed: Permission denied
+[1797206960.352694] [alphagpu24:3655871:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655869/fd/78 flags=0x0) failed: Permission denied
+[1797206960.352785] [alphagpu24:3656128:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656055/fd/78 flags=0x0) failed: Permission denied
+[1797206960.362216] [alphagpu24:3655869:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655871/fd/78 flags=0x0) failed: Permission denied
+[1797206960.362215] [alphagpu24:3656055:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656128/fd/78 flags=0x0) failed: Permission denied
+[1797206960.362979] [alphagpu24:3656055:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656128/fd/78 flags=0x0) failed: Permission denied
+[1797206960.363093] [alphagpu24:3655869:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655871/fd/78 flags=0x0) failed: Permission denied
+[1797206960.369001] [alphagpu24:3656128:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655871/fd/78 flags=0x0) failed: Permission denied
+[1797206960.369762] [alphagpu24:3656128:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655871/fd/78 flags=0x0) failed: Permission denied
+[1797206960.374009] [alphagpu24:3656055:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655869/fd/78 flags=0x0) failed: Permission denied
+[1797206960.374769] [alphagpu24:3656055:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655869/fd/78 flags=0x0) failed: Permission denied
+[1797206961.051125] [alphagpu24:3656128:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655869/fd/223 flags=0x0) failed: Permission denied
+[1797206961.051118] [alphagpu24:3655869:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656055/fd/223 flags=0x0) failed: Permission denied
+[1797206961.051126] [alphagpu24:3656055:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655871/fd/223 flags=0x0) failed: Permission denied
+[1797206961.051175] [alphagpu24:3655871:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656128/fd/223 flags=0x0) failed: Permission denied
+[1797206961.051899] [alphagpu24:3655869:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656055/fd/223 flags=0x0) failed: Permission denied
+[1797206961.051904] [alphagpu24:3656128:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655869/fd/223 flags=0x0) failed: Permission denied
+[1797206961.051907] [alphagpu24:3656055:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655871/fd/223 flags=0x0) failed: Permission denied
+[1797206961.051952] [alphagpu24:3655871:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656128/fd/223 flags=0x0) failed: Permission denied
+[1797206961.172413] [alphagpu24:3656128:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656055/fd/223 flags=0x0) failed: Permission denied
+[1797206961.172435] [alphagpu24:3655869:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655871/fd/223 flags=0x0) failed: Permission denied
+[1797206961.172448] [alphagpu24:3655871:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655869/fd/223 flags=0x0) failed: Permission denied
+[1797206961.173190] [alphagpu24:3656128:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656055/fd/223 flags=0x0) failed: Permission denied
+[1797206961.173213] [alphagpu24:3655869:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655871/fd/223 flags=0x0) failed: Permission denied
+[1797206961.173226] [alphagpu24:3655871:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3655869/fd/223 flags=0x0) failed: Permission denied
+[1797206961.176650] [alphagpu24:3656055:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656128/fd/223 flags=0x0) failed: Permission denied
+[1797206961.177425] [alphagpu24:3656055:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656128/fd/223 flags=0x0) failed: Permission denied
+# nccl-tests version 2.22.0 (826b3e6) nccl-headers=22703 nccl-library=22703
+# Collective test starting: all_reduce_perf
+# nThread 1 nGpus 1 minBytes 67108864 maxBytes 67108864 step: 1048576(bytes) warmup iters: 2 iters: 5 agg iters: 1 validation: 1 graph: 0 unalign: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 3655871 on alphagpu24 device  0 [0000:9a:00] NVIDIA H200
+#  Rank  1 Group  0 Pid 3656128 on alphagpu24 device  1 [0000:aa:00] NVIDIA H200
+#  Rank  2 Group  0 Pid 3655869 on alphagpu24 device  2 [0000:ba:00] NVIDIA H200
+#  Rank  3 Group  0 Pid 3656055 on alphagpu24 device  3 [0000:ca:00] NVIDIA H200
+#
+#                                                              out-of-place                       in-place
+#       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)             (us)  (GB/s)  (GB/s)        
+    67108864      16777216     float     sum      -1   321.94  208.45  312.68       0   324.18  207.01  310.52       0
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 311.596 
+#
+# Collective test concluded: all_reduce_perf
+#
+

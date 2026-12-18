@@ -1,0 +1,22 @@
+DMA-BUF is not supported on this GPU
+Failed to init memory
+ Couldn't create IB resources
+ WARNING: BW peak won't be measured in this run.
+Perftest doesn't supports CUDA tests with inline messages: inline size set to 0
+
+************************************
+* Waiting for client to connect... *
+************************************
+initializing CUDA
+Listing all CUDA devices in system:
+CUDA device 0: PCIe address is 3A:00
+CUDA device 1: PCIe address is 5C:00
+CUDA device 2: PCIe address is 9A:00
+CUDA device 3: PCIe address is AA:00
+
+Picking device No. 0
+[pid = 2250093, dev = 0] device name = [NVIDIA H100 80GB HBM3]
+creating CUDA Ctx
+making it the current CUDA Ctx
+destroying current CUDA Ctx
+srun: error: alphagpu04: task 0: Exited with exit code 1

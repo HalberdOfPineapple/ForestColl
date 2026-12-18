@@ -1,0 +1,137 @@
+[alphagpu18:1108038] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu18:1108086] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu13:1211113] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu13:1211162] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[1797235235.998597] [alphagpu18:1108038:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1108086/fd/70 flags=0x0) failed: Permission denied
+[1797235235.998613] [alphagpu18:1108086:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1108038/fd/70 flags=0x0) failed: Permission denied
+[1797235235.999607] [alphagpu18:1108086:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1108038/fd/70 flags=0x0) failed: Permission denied
+[1797235235.999621] [alphagpu18:1108038:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1108086/fd/70 flags=0x0) failed: Permission denied
+[1797235236.345052] [alphagpu13:1211113:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1211162/fd/70 flags=0x0) failed: Permission denied
+[1797235236.345050] [alphagpu13:1211162:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1211113/fd/70 flags=0x0) failed: Permission denied
+[1797235236.345843] [alphagpu13:1211113:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1211162/fd/70 flags=0x0) failed: Permission denied
+[1797235236.345873] [alphagpu13:1211162:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1211113/fd/70 flags=0x0) failed: Permission denied
+[1797235237.310863] [alphagpu18:1108086:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1108038/fd/215 flags=0x0) failed: Permission denied
+[1797235237.314164] [alphagpu13:1211113:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1211162/fd/215 flags=0x0) failed: Permission denied
+[1797235237.310919] [alphagpu18:1108038:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1108086/fd/215 flags=0x0) failed: Permission denied
+[1797235237.314204] [alphagpu13:1211162:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1211113/fd/215 flags=0x0) failed: Permission denied
+[1797235237.311758] [alphagpu18:1108086:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1108038/fd/215 flags=0x0) failed: Permission denied
+[1797235237.314907] [alphagpu13:1211113:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1211162/fd/215 flags=0x0) failed: Permission denied
+[1797235237.311816] [alphagpu18:1108038:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1108086/fd/215 flags=0x0) failed: Permission denied
+[1797235237.314915] [alphagpu13:1211162:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1211113/fd/215 flags=0x0) failed: Permission denied
+2026-12-14 08:00:39 MSCCLPP 1108086 INFO NET mlx5dv_wrapper.cc:64 libmlx5 loaded successfully
+2026-12-14 08:00:39 MSCCLPP 1108086 INFO NET ib.cc:525 IB device mlx5_0 supports mlx5 Direct Verbs
+2026-12-14 08:00:39 MSCCLPP 1108086 INFO NET ib.cc:550 IB device mlx5_0 does not support Data Direct
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET mlx5dv_wrapper.cc:64 libmlx5 loaded successfully
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET ib.cc:525 IB device mlx5_1 supports mlx5 Direct Verbs
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET ib.cc:550 IB device mlx5_1 does not support Data Direct
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET mlx5dv_wrapper.cc:64 libmlx5 loaded successfully
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET ib.cc:525 IB device mlx5_1 supports mlx5 Direct Verbs
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET ib.cc:550 IB device mlx5_1 does not support Data Direct
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x10574ae0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x10576eb0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x105770b0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x10572100 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x103f0af0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x155113e00020 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x155113e00028 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x1053a4a0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x155113e00030 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x155113e00038 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x105389b0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x105301d0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00000 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00008 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00010 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00018 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET mlx5dv_wrapper.cc:64 libmlx5 loaded successfully
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET ib.cc:525 IB device mlx5_0 supports mlx5 Direct Verbs
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET ib.cc:550 IB device mlx5_0 does not support Data Direct
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x103e6bb0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x103f6430 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x1052e7c0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x10526540 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x1057c3b0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00000 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00008 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00010 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x1057c520 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00018 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x1057b4a0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x1057bea0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x15510fe00020 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x40a000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x40a000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x15510fe00028 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x15510fe00030 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x15510fe00038 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x40a000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x40a000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x40a000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x40a000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x10ae1350 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x1052fb90 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x10cc7340 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x10a92580 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x10c26840 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x1090de50 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x10c26ac0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x155113e00060 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x155113e00068 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x155113e00070 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x155113e00078 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x105233a0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x10a9c070 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x1052eaf0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00040 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00048 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x10438e20 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00050 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x10918130 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00058 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x10ccba40 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x10538ce0 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00040 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x10c2a910 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00048 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00050 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x10976720 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x155117e00058 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x15510fe00060 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x406000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x40e000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x15510fe00068 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1108086 INFO NET registered_memory.cc:60 IB mr for address 0x40e000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x15510fe00070 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x406000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x15510fe00078 with size 8 is registered
+2026-12-14 08:00:41 MSCCLPP 1211162 INFO NET registered_memory.cc:60 IB mr for address 0x40e000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x406000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1108038 INFO NET registered_memory.cc:60 IB mr for address 0x40e000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x406000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x40e000000 with size 67108864 is registered
+2026-12-14 08:00:41 MSCCLPP 1211113 INFO NET registered_memory.cc:60 IB mr for address 0x40e000000 with size 67108864 is registered
+Rank: 2 Execution time: 2822.1670532226562 us, data size: 67108864 bytes data type: float16 bandwidth: 22.15 GB/s, packet type: mscclpp._mscclpp.CppPacketType.LL16
+Rank: 3 Execution time: 2820.5169677734375 us, data size: 67108864 bytes data type: float16 bandwidth: 22.16 GB/s, packet type: mscclpp._mscclpp.CppPacketType.LL16
+Rank: 1 Execution time: 2820.367431640625 us, data size: 67108864 bytes data type: float16 bandwidth: 22.16 GB/s, packet type: mscclpp._mscclpp.CppPacketType.LL16
+Fatal Python error: Aborted
+
+Current thread 0x00001555551c4540 (most recent call first):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 58 in bench_time
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 271 in main
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306 in <module>
+
+Extension modules: numpy.core._multiarray_umath, numpy.core._multiarray_tests, numpy.linalg._umath_linalg, numpy.fft._pocketfft_internal, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._mt19937, numpy.random.mtrand, numpy.random._philox, numpy.random._pcg64, numpy.random._sfc64, numpy.random._generator, cupy_backends.cuda._softlink, cupy_backends.cuda.api._runtime_enum, cupy_backends.cuda.api.runtime, cupy._util, cupy.cuda.device, fastrlock.rlock, cupy.cuda.memory_hook, cupy_backends.cuda.stream, cupy.cuda.graph, cupy.cuda.stream, cupy_backends.cuda.api._driver_enum, cupy_backends.cuda.api.driver, cupy.cuda.memory, cupy._core.internal, cupy._core._carray, cupy.cuda.texture, cupy.cuda.function, cupy_backends.cuda.libs.nvrtc, cupy.cuda.pinned_memory, cupy.cuda.common, cupy.cuda.cub, cupy_backends.cuda.libs.nvtx, cupy.cuda.thrust, cupy._core._dtype, cupy._core._scalar, cupy._core._accelerator, cupy._core._memory_range, cupy._core._fusion_thread_local, cupy._core._kernel, cupy._core._routines_manipulation, cupy._core._routines_binary, cupy._core._optimize_config, cupy._core._cub_reduction, cupy._core._reduction, cupy._core._routines_math, cupy._core._routines_indexing, cupy._core._routines_linalg, cupy._core._routines_logic, cupy._core._routines_sorting, cupy._core._routines_statistics, cupy._core.dlpack, cupy._core.flags, cupy._core.core, cupy._core._fusion_variable, cupy._core._fusion_trace, cupy._core._fusion_kernel, cupy._core.new_fusion, cupy._core.fusion, cupy._core.raw, cython.cimports.libc.math, scipy._lib._ccallback_c, scipy.sparse._sparsetools, _csparsetools, scipy.sparse._csparsetools, scipy.linalg._fblas, scipy.linalg._flapack, scipy.linalg.cython_lapack, scipy.linalg._cythonized_array_utils, scipy.linalg._solve_toeplitz, scipy.linalg._decomp_lu_cython, scipy.linalg._matfuncs_sqrtm_triu, scipy.linalg._matfuncs_expm, scipy.linalg._linalg_pythran, scipy.linalg.cython_blas, scipy.linalg._decomp_update, scipy.sparse.linalg._dsolve._superlu, scipy.sparse.linalg._eigen.arpack._arpack, scipy.sparse.linalg._propack._spropack, scipy.sparse.linalg._propack._dpropack, scipy.sparse.linalg._propack._cpropack, scipy.sparse.linalg._propack._zpropack, scipy.sparse.csgraph._tools, scipy.sparse.csgraph._shortest_path, scipy.sparse.csgraph._traversal, scipy.sparse.csgraph._min_spanning_tree, scipy.sparse.csgraph._flow, scipy.sparse.csgraph._matching, scipy.sparse.csgraph._reordering, cupy.fft._cache, cupy.fft._callback, cupy.random._bit_generator, scipy._lib._uarray._uarray, scipy.special._ufuncs_cxx, scipy.special._ufuncs, scipy.special._specfun, scipy.special._comb, scipy.special._ellip_harm_2, cupy.lib._polynomial, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, mpi4py.MPI (total: 113)
+timeout: the monitored command dumped core
+timeout: the monitored command dumped core
+srun: error: alphagpu18: task 3: Exited with exit code 124
+srun: error: alphagpu18: task 2: Exited with exit code 124
+timeout: the monitored command dumped core
+srun: error: alphagpu13: task 0: Exited with exit code 124
+slurmstepd: error:  mpi/pmix_v4: _errhandler: alphagpu13 [0]: pmixp_client_v2.c:211: Error handler invoked: status = -61, source = [slurm.pmix.276359.5:0]
+slurmstepd: error: *** STEP 276359.5 ON alphagpu13 CANCELLED AT 2026-12-14T03:03:37 ***
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: alphagpu13: task 1: Killed

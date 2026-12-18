@@ -1,0 +1,117 @@
+{
+ "host": "alphagpu04",
+ "nics": [
+  {
+   "name": "mlx5_0",
+   "link_layer": "InfiniBand",
+   "rate": "400 Gb/sec (4X NDR)",
+   "state": "4: ACTIVE",
+   "numa_node": "0"
+  },
+  {
+   "name": "mlx5_1",
+   "link_layer": "InfiniBand",
+   "rate": "400 Gb/sec (4X NDR)",
+   "state": "4: ACTIVE",
+   "numa_node": "0"
+  },
+  {
+   "name": "mlx5_2",
+   "link_layer": "InfiniBand",
+   "rate": "400 Gb/sec (4X NDR)",
+   "state": "4: ACTIVE",
+   "numa_node": "0"
+  },
+  {
+   "name": "mlx5_3",
+   "link_layer": "Ethernet",
+   "rate": "400 Gb/sec (4X NDR)",
+   "state": "4: ACTIVE",
+   "numa_node": "0"
+  },
+  {
+   "name": "mlx5_4",
+   "link_layer": "InfiniBand",
+   "rate": "400 Gb/sec (4X NDR)",
+   "state": "4: ACTIVE",
+   "numa_node": "0"
+  },
+  {
+   "name": "mlx5_5",
+   "link_layer": "InfiniBand",
+   "rate": "400 Gb/sec (4X NDR)",
+   "state": "4: ACTIVE",
+   "numa_node": "1"
+  },
+  {
+   "name": "mlx5_6",
+   "link_layer": "InfiniBand",
+   "rate": "400 Gb/sec (4X NDR)",
+   "state": "4: ACTIVE",
+   "numa_node": "1"
+  },
+  {
+   "name": "mlx5_7",
+   "link_layer": "InfiniBand",
+   "rate": "400 Gb/sec (4X NDR)",
+   "state": "4: ACTIVE",
+   "numa_node": "1"
+  },
+  {
+   "name": "mlx5_8",
+   "link_layer": "InfiniBand",
+   "rate": "400 Gb/sec (4X NDR)",
+   "state": "4: ACTIVE",
+   "numa_node": "1"
+  },
+  {
+   "name": "mlx5_9",
+   "link_layer": "Ethernet",
+   "rate": "400 Gb/sec (4X NDR)",
+   "state": "4: ACTIVE",
+   "numa_node": "1"
+  }
+ ],
+ "ib_device_order": [
+  "mlx5_0",
+  "mlx5_1",
+  "mlx5_2",
+  "mlx5_3",
+  "mlx5_4",
+  "mlx5_5",
+  "mlx5_6",
+  "mlx5_7",
+  "mlx5_8",
+  "mlx5_9"
+ ],
+ "gpus": [
+  {
+   "gpu": 0,
+   "nic": "mlx5_2",
+   "path": "PIX",
+   "numa_node": "0"
+  },
+  {
+   "gpu": 1,
+   "nic": "mlx5_4",
+   "path": "PIX",
+   "numa_node": "0"
+  },
+  {
+   "gpu": 2,
+   "nic": "mlx5_5",
+   "path": "PIX",
+   "numa_node": "1"
+  },
+  {
+   "gpu": 3,
+   "nic": "mlx5_6",
+   "path": "PIX",
+   "numa_node": "1"
+  }
+ ],
+ "nic_for_gpu": "mlx5_2 mlx5_4 mlx5_5 mlx5_6",
+ "mscclpp_hca_devices": "mlx5_2,mlx5_4,mlx5_5,mlx5_6",
+ "problems": [],
+ "topo_m": "\t\u001b[4mGPU0\tGPU1\tGPU2\tGPU3\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tNIC5\tNIC6\tNIC7\tNIC8\tNIC9\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV18\tNV18\tNV18\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t2-3\t0\t\tN/A\nGPU1\tNV18\t X \tNV18\tNV18\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\t2-3\t0\t\tN/A\nGPU2\tNV18\tNV18\t X \tNV18\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\t\t1\t\tN/A\nGPU3\tNV18\tNV18\tNV18\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\t\t1\t\tN/A\nNIC0\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC1\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC2\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC3\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC4\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC5\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC6\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\t\t\t\t\nNIC7\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\t\t\t\t\nNIC8\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\t\t\t\t\nNIC9\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n  NIC5: mlx5_5\n  NIC6: mlx5_6\n  NIC7: mlx5_7\n  NIC8: mlx5_8\n  NIC9: mlx5_9\n\n"
+}

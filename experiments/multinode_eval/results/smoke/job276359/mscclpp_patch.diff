@@ -1,0 +1,197 @@
+diff --git a/python/mscclpp/language/internal/operations.py b/python/mscclpp/language/internal/operations.py
+index be6b1f56..7b9a7eb6 100644
+--- a/python/mscclpp/language/internal/operations.py
++++ b/python/mscclpp/language/internal/operations.py
+@@ -891,12 +891,12 @@ class GroupLoadReduce(BaseOperation):
+         return fused_operation
+ 
+     def to_dict(self):
++        # Same layout the executor parses for glres/gstore: switch-channel source, local destination.
+         result = {"name": self.name.value}
+-        result["buffer_type"] = self.buffer_type.value
+-        result["buffer_offset"] = self.buffer_offset
+-        result["size"] = self.size
+-        result["dst_chunk"] = self.dst_chunk.to_dict()
+-        result["channel_ids"] = self.channel_ids
++        result["src_buff"] = [
++            {"switch_channel_id": self.channel_ids[0], "index": self.buffer_offset, "size": self.size}
++        ]
++        result["dst_buff"] = [self.dst_chunk.to_dict()]
+         result["channel_type"] = self.channel_type.value
+         result["reduce_op"] = self.reduce_operation.value
+         return result
+diff --git a/src/core/executor/execution_plan.cc b/src/core/executor/execution_plan.cc
+index 25ae3156..7943e1d1 100644
+--- a/src/core/executor/execution_plan.cc
++++ b/src/core/executor/execution_plan.cc
+@@ -69,6 +69,8 @@ auto getOpType = [](const std::string& str) {
+     return mscclpp::OperationType::REDUCE_COPY_SEND_PACKETS;
+   } else if (str == "glres") {
+     return mscclpp::OperationType::MULTI_LOAD_REDUCE_STORE;
++  } else if (str == "glre") {
++    return mscclpp::OperationType::MULTI_LOAD_REDUCE;
+   } else if (str == "gstore") {
+     return mscclpp::OperationType::MULTI_STORE;
+   } else if (str == "gstorepkt") {
+diff --git a/src/core/gpu_utils.cc b/src/core/gpu_utils.cc
+index 1ce61322..d5b8545c 100644
+--- a/src/core/gpu_utils.cc
++++ b/src/core/gpu_utils.cc
+@@ -197,6 +197,16 @@ void* gpuCallocPhysical(size_t bytes, size_t gran, size_t align) {
+   prop.location.type = CU_MEM_LOCATION_TYPE_DEVICE;
+   prop.requestedHandleTypes = (CUmemAllocationHandleType)(requestedHandleTypes);
+   prop.location.id = currentDevice;
++#if !defined(MSCCLPP_USE_ROCM)
++  // Mark the memory as usable for GPUDirect RDMA. Without DMA-BUF (proprietary kernel module),
++  // nvidia_peermem can only pin cuMem memory created with this flag; NCCL sets it the same way.
++  int isGdrWithVmmSupported = 0;
++  if (cuDeviceGetAttribute(&isGdrWithVmmSupported, CU_DEVICE_ATTRIBUTE_GPU_DIRECT_RDMA_WITH_CUDA_VMM_SUPPORTED,
++                           currentDevice) == CUDA_SUCCESS &&
++      isGdrWithVmmSupported) {
++    prop.allocFlags.gpuDirectRDMACapable = 1;
++  }
++#endif
+ 
+   if (gran == 0) {
+     gran = getMulticastGranularity(bytes, CU_MULTICAST_GRANULARITY_RECOMMENDED);
+diff --git a/src/core/ib.cc b/src/core/ib.cc
+index bd34321c..b0cc969e 100644
+--- a/src/core/ib.cc
++++ b/src/core/ib.cc
+@@ -30,6 +30,20 @@
+ #if !defined(MSCCLPP_USE_ROCM)
+ 
+ // Check if nvidia_peermem kernel module is loaded
++#if !defined(MSCCLPP_USE_ROCM)
++// True if the cuMem allocation that holds ptr was created with allocFlags.gpuDirectRDMACapable.
++[[maybe_unused]] static bool isCuMemGdrCapable(void* ptr) {
++  CUmemGenericAllocationHandle handle;
++  if (cuMemRetainAllocationHandle(&handle, ptr) != CUDA_SUCCESS) {
++    return false;
++  }
++  CUmemAllocationProp prop = {};
++  CUresult result = cuMemGetAllocationPropertiesFromHandle(&prop, handle);
++  MSCCLPP_CUTHROW(cuMemRelease(handle));
++  return result == CUDA_SUCCESS && prop.allocFlags.gpuDirectRDMACapable;
++}
++#endif  // !defined(MSCCLPP_USE_ROCM)
++
+ [[maybe_unused]] static bool checkNvPeerMemLoaded() {
+   std::ifstream file("/proc/modules");
+   std::string line;
+@@ -137,8 +151,11 @@ IbMr::IbMr(ibv_pd* pd, void* buff, std::size_t size, bool isDataDirect) : mr_(nu
+   } else {
+ #if !defined(MSCCLPP_USE_ROCM)
+     if (isGpuBuff) {
+-      if (isCuMemMapAllocated(buff_)) {
+-        THROW(NET, Error, ErrorCode::InvalidUsage, "DMABUF is required but is not supported in this platform.");
++      // Without DMA-BUF, cuMem memory can still go through nvidia_peermem if it was created with
++      // gpuDirectRDMACapable (see gpuCallocPhysical).
++      if (isCuMemMapAllocated(buff_) && !isCuMemGdrCapable(buff_)) {
++        THROW(NET, Error, ErrorCode::InvalidUsage,
++              "DMABUF is not supported in this platform and the cuMem allocation is not gpuDirectRDMACapable.");
+       }
+       // Need nvidia-peermem when DMABUF is not supported
+       if (!checkNvPeerMemLoaded()) {
+diff --git a/src/core/include/execution_common.hpp b/src/core/include/execution_common.hpp
+index 6ce47d8f..6b0f4075 100644
+--- a/src/core/include/execution_common.hpp
++++ b/src/core/include/execution_common.hpp
+@@ -68,6 +68,7 @@ enum class OperationType : uint8_t {
+   SEM_ACQUIRE,
+   MULTI_STORE,
+   MULTI_STORE_PKT,
++  MULTI_LOAD_REDUCE,
+ };
+ 
+ struct Channels {
+diff --git a/src/core/include/execution_kernel.hpp b/src/core/include/execution_kernel.hpp
+index 43ba8449..8b992cf3 100644
+--- a/src/core/include/execution_kernel.hpp
++++ b/src/core/include/execution_kernel.hpp
+@@ -576,6 +576,53 @@ MSCCLPP_DEVICE_INLINE void handleMultiLoadReduceStore(const Operation& op, uint3
+   }
+ }
+ 
++// Multimem load-reduce from the switch channel into a local buffer (no multicast store). Needed when
++// the reduced data goes somewhere else first, e.g. to a NIC, before it is multicast.
++template <typename T, bool ReuseScratch>
++MSCCLPP_DEVICE_INLINE void handleMultiLoadReduce(const Operation& op, void* input, void* output, void* scratch,
++                                                 uint32_t offset, uint32_t unitSize) {
++  if constexpr (std::is_same_v<T, uint8_t>) {
++    assert(false && "MULTI_LOAD_REDUCE is not supported for uint8_t data type");
++    return;
++  } else {
++    static_assert(sizeof(T) <= 8, "Only support type with size <= 8 bytes");
++    const uint32_t size = min(op.inputBufferSizes[0] - offset, unitSize);
++    if (size <= 0) {
++      return;
++    }
++    const uint32_t srcOffset = op.inputOffsets[0] + getOffset<ReuseScratch>(op.nvlsInputBufferType, offset);
++    const uint32_t dstOffset = op.outputOffsets[0] + getOffset<ReuseScratch>(op.outputBufferRefs[0].type, offset);
++    assert(size % sizeof(T) == 0);
++    char* srcBase = reinterpret_cast<char*>(nvlsChannels_[op.nvlsInputIndex].mcPtr) + srcOffset;
++    char* dstBase = static_cast<char*>(getBuffer(input, output, scratch, op.outputBufferRefs[0].type)) + dstOffset;
++    if constexpr (std::is_same_v<T, int32_t> || std::is_same_v<T, uint32_t>) {
++      const size_t nElem = size / sizeof(T);
++      VectorType<T, 1>* srcElem = reinterpret_cast<VectorType<T, 1>*>(srcBase);
++      VectorType<T, 1>* dstElem = reinterpret_cast<VectorType<T, 1>*>(dstBase);
++      for (size_t idx = threadIdx.x; idx < nElem; idx += blockDim.x) {
++        dstElem[idx] = SwitchChannelDeviceHandle::multimemLoadReduce(srcElem + idx);
++      }
++    } else {
++      using Type16 = mscclpp::VectorType<T, 16 / sizeof(T)>;
++      const size_t nType16 = size / sizeof(Type16);
++      Type16* src16 = reinterpret_cast<Type16*>(srcBase);
++      Type16* dst16 = reinterpret_cast<Type16*>(dstBase);
++      for (size_t idx = threadIdx.x; idx < nType16; idx += blockDim.x) {
++        dst16[idx] = SwitchChannelDeviceHandle::multimemLoadReduce(src16 + idx);
++      }
++      constexpr int RedBytes = (sizeof(T) == 8) ? 8 : 4;
++      using TypeRest = mscclpp::VectorType<T, RedBytes / sizeof(T)>;
++      const size_t processed = nType16 * sizeof(Type16);
++      const size_t nRest = (size - processed) / sizeof(TypeRest);
++      TypeRest* srcR = reinterpret_cast<TypeRest*>(srcBase + processed);
++      TypeRest* dstR = reinterpret_cast<TypeRest*>(dstBase + processed);
++      for (size_t idx = threadIdx.x; idx < nRest; idx += blockDim.x) {
++        dstR[idx] = SwitchChannelDeviceHandle::multimemLoadReduce(srcR + idx);
++      }
++    }
++  }
++}
++
+ template <bool ReuseScratch>
+ MSCCLPP_DEVICE_INLINE void handleMultiStore(const Operation& op, void* input, void* output, void* scratch,
+                                             uint32_t offset, uint32_t unitSize) {
+@@ -767,6 +814,8 @@ MSCCLPP_DEVICE_INLINE void executeDeviceFunction(const Operation& op, T* input,
+ #if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 900
+   else if (opType == OperationType::MULTI_LOAD_REDUCE_STORE) {
+     handleMultiLoadReduceStore<T, ReuseScratch>(op, offset, unitSize);
++  } else if (opType == OperationType::MULTI_LOAD_REDUCE) {
++    handleMultiLoadReduce<T, ReuseScratch>(op, input, output, scratch, offset, unitSize);
+   } else if (opType == OperationType::MULTI_STORE) {
+     handleMultiStore<ReuseScratch>(op, input, output, scratch, offset, unitSize);
+   } else if (opType == OperationType::MULTI_STORE_PKT) {
+diff --git a/src/core/utils_internal.cc b/src/core/utils_internal.cc
+index d48c4225..4d684093 100644
+--- a/src/core/utils_internal.cc
++++ b/src/core/utils_internal.cc
+@@ -239,6 +239,18 @@ bool tryGetNvmlIpcDomainHash(uint64_t& ipcDomainHash) {
+     return false;
+   }
+ 
++  // A zero cluster UUID means no multi-node NVLink fabric (e.g. H100/H200 HGX servers report state
++  // COMPLETED with UUID 0 and clique 0 on every server): fall back to the host hash.
++  bool isClusterUuidZero = true;
++  for (int i = 0; i < NVML_GPU_FABRIC_UUID_LEN; i++) {
++    if (fabricInfo.clusterUuid[i] != 0) {
++      isClusterUuidZero = false;
++      break;
++    }
++  }
++  if (isClusterUuidZero) {
++    return false;
++  }
+   ipcDomainHash = getFabricHash(fabricInfo);
+   return true;
+ }

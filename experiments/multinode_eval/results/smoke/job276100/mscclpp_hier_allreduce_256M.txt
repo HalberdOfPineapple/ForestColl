@@ -1,0 +1,144 @@
+[alphagpu13:1182018] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu13:1182070] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu15:1206137] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu15:1206171] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[1797228888.214485] [alphagpu13:1182018:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1182070/fd/70 flags=0x0) failed: Permission denied
+[1797228888.214488] [alphagpu13:1182070:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1182018/fd/70 flags=0x0) failed: Permission denied
+[1797228888.215307] [alphagpu13:1182018:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1182070/fd/70 flags=0x0) failed: Permission denied
+[1797228888.215374] [alphagpu13:1182070:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1182018/fd/70 flags=0x0) failed: Permission denied
+[1797228888.267762] [alphagpu15:1206171:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1206137/fd/70 flags=0x0) failed: Permission denied
+[1797228888.267755] [alphagpu15:1206137:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1206171/fd/70 flags=0x0) failed: Permission denied
+[1797228888.271419] [alphagpu15:1206171:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1206137/fd/70 flags=0x0) failed: Permission denied
+[1797228888.271390] [alphagpu15:1206137:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1206171/fd/70 flags=0x0) failed: Permission denied
+[1797228889.818673] [alphagpu13:1182018:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1182070/fd/215 flags=0x0) failed: Permission denied
+[1797228889.818629] [alphagpu13:1182070:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1182018/fd/215 flags=0x0) failed: Permission denied
+[1797228889.814843] [alphagpu15:1206171:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1206137/fd/215 flags=0x0) failed: Permission denied
+[1797228889.819420] [alphagpu13:1182018:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1182070/fd/215 flags=0x0) failed: Permission denied
+[1797228889.819376] [alphagpu13:1182070:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1182018/fd/215 flags=0x0) failed: Permission denied
+[1797228889.815383] [alphagpu15:1206137:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1206171/fd/215 flags=0x0) failed: Permission denied
+[1797228889.816517] [alphagpu15:1206171:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1206137/fd/215 flags=0x0) failed: Permission denied
+[1797228889.818905] [alphagpu15:1206137:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1206171/fd/215 flags=0x0) failed: Permission denied
+2026-12-14 06:14:50 MSCCLPP 1182018 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 1
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.Error: (6, 'Invalid operation type: glre (mscclpp failure: ExecutorError)')
+2026-12-14 06:14:50 MSCCLPP 1182070 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 1
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.Error: (6, 'Invalid operation type: glre (mscclpp failure: ExecutorError)')
+2026-12-14 06:14:50 MSCCLPP 1206171 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 0
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.Error: (6, 'Invalid operation type: glre (mscclpp failure: ExecutorError)')
+2026-12-14 06:14:50 MSCCLPP 1206137 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 0
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.Error: (6, 'Invalid operation type: glre (mscclpp failure: ExecutorError)')
+terminate called without an active exception
+[alphagpu13:1182018] *** Process received signal ***
+[alphagpu13:1182018] Signal: Aborted (6)
+[alphagpu13:1182018] Signal code:  (-6)
+terminate called without an active exception
+[alphagpu13:1182070] *** Process received signal ***
+[alphagpu13:1182070] Signal: Aborted (6)
+[alphagpu13:1182070] Signal code:  (-6)
+[alphagpu13:1182018] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu13:1182018] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu13:1182018] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu13:1182018] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu13:1182018] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x155530d14ff5]
+[alphagpu13:1182018] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x155530d2a0da]
+[alphagpu13:1182070] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu13:1182070] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu13:1182018] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x155530d14a55]
+[alphagpu13:1182070] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu13:1182018] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14659c)[0x155505db859c]
+[alphagpu13:1182070] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu13:1182018] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu13:1182018] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu13:1182018] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu13:1182018] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu13:1182018] [12] python(_start+0x25)[0x657ce5]
+[alphagpu13:1182018] *** End of error message ***
+[alphagpu13:1182070] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x155530d61ff5]
+[alphagpu13:1182070] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x155530d770da]
+[alphagpu13:1182070] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x155530d61a55]
+[alphagpu13:1182070] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14659c)[0x155505db859c]
+[alphagpu13:1182070] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu13:1182070] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu13:1182070] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu13:1182070] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu13:1182070] [12] python(_start+0x25)[0x657ce5]
+[alphagpu13:1182070] *** End of error message ***
+terminate called without an active exception
+[alphagpu15:1206137] *** Process received signal ***
+[alphagpu15:1206137] Signal: Aborted (6)
+[alphagpu15:1206137] Signal code:  (-6)
+terminate called without an active exception
+[alphagpu15:1206171] *** Process received signal ***
+[alphagpu15:1206171] Signal: Aborted (6)
+[alphagpu15:1206171] Signal code:  (-6)
+[alphagpu15:1206137] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu15:1206137] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu15:1206137] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu15:1206137] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu15:1206137] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x155530514ff5]
+[alphagpu15:1206137] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15553052a0da]
+[alphagpu15:1206137] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x155530514a55]
+[alphagpu15:1206137] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14659c)[0x155505db859c]
+[alphagpu15:1206137] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu15:1206137] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu15:1206137] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu15:1206137] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu15:1206137] [12] python(_start+0x25)[0x657ce5]
+[alphagpu15:1206137] *** End of error message ***
+[alphagpu15:1206171] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu15:1206171] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu15:1206171] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu15:1206171] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu15:1206171] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x155530314ff5]
+[alphagpu15:1206171] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15553032a0da]
+[alphagpu15:1206171] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x155530314a55]
+[alphagpu15:1206171] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14659c)[0x155505db859c]
+[alphagpu15:1206171] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu15:1206171] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu15:1206171] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu15:1206171] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu15:1206171] [12] python(_start+0x25)[0x657ce5]
+[alphagpu15:1206171] *** End of error message ***
+srun: error: alphagpu13: task 1: Aborted (core dumped)
+srun: error: alphagpu13: task 0: Aborted (core dumped)
+srun: error: alphagpu15: task 3: Aborted (core dumped)
+srun: error: alphagpu15: task 2: Aborted (core dumped)

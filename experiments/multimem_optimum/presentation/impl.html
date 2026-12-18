@@ -11,7 +11,7 @@
     <div><b>3 · BranchingGenerator</b> Pack the trees. Each root starts with one tree; trees grow edge by edge. Before adding an edge, one max-flow computes how many copies of the tree can take it without blocking the other trees</div>
     <div><b>4 · mapBackSwitchNodes</b> Turn the direct edges back into paths through switches, check every tree and every link's load, write the schedule as XML</div>
   </div>
-  <p>The result is a set of broadcast trees for AllGather. ForestColl uses the same trees reversed for ReduceScatter, and both in sequence for AllReduce. The paper's Appendix G describes a linear program for AllReduce on general topologies; it is in the paper but not in the released code.</p>
+  <p>The result is a set of broadcast trees for AllGather. ForestColl uses the same trees reversed for ReduceScatter, and combines both for AllReduce: each root passes a chunk on as soon as it is reduced. The two sets of trees are not chosen together. The paper's Appendix G describes a linear program for AllReduce on general topologies; it is in the paper but not in the released code.</p>
 
   <h3>Why multicast does not fit into that pipeline</h3>
   <figure>

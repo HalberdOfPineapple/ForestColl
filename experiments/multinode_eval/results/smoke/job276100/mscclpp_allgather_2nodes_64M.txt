@@ -1,0 +1,148 @@
+[alphagpu13:1180460] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu13:1180565] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu15:1204762] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu15:1204866] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[1797228779.291815] [alphagpu13:1180460:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1180565/fd/70 flags=0x0) failed: Permission denied
+[1797228779.291818] [alphagpu13:1180565:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1180460/fd/70 flags=0x0) failed: Permission denied
+[1797228779.292646] [alphagpu13:1180460:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1180565/fd/70 flags=0x0) failed: Permission denied
+[1797228779.292692] [alphagpu13:1180565:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1180460/fd/70 flags=0x0) failed: Permission denied
+[1797228779.339571] [alphagpu15:1204762:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1204866/fd/70 flags=0x0) failed: Permission denied
+[1797228779.339565] [alphagpu15:1204866:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1204762/fd/70 flags=0x0) failed: Permission denied
+[1797228779.343244] [alphagpu15:1204762:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1204866/fd/70 flags=0x0) failed: Permission denied
+[1797228779.343243] [alphagpu15:1204866:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1204762/fd/70 flags=0x0) failed: Permission denied
+[1797228780.904820] [alphagpu13:1180565:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1180460/fd/215 flags=0x0) failed: Permission denied
+[1797228780.900812] [alphagpu15:1204762:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1204866/fd/215 flags=0x0) failed: Permission denied
+[1797228780.905271] [alphagpu13:1180460:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1180565/fd/215 flags=0x0) failed: Permission denied
+[1797228780.905562] [alphagpu13:1180565:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1180460/fd/215 flags=0x0) failed: Permission denied
+[1797228780.906020] [alphagpu13:1180460:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1180565/fd/215 flags=0x0) failed: Permission denied
+[1797228780.901829] [alphagpu15:1204866:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1204762/fd/215 flags=0x0) failed: Permission denied
+[1797228780.902474] [alphagpu15:1204762:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1204866/fd/215 flags=0x0) failed: Permission denied
+[1797228780.905383] [alphagpu15:1204866:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1204762/fd/215 flags=0x0) failed: Permission denied
+2026-12-14 06:13:01 MSCCLPP 1180460 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 1
+2026-12-14 06:13:05 MSCCLPP 1180460 INFO CONN connection.cc:96 CudaIpc transport selected: fabric handles NOT available (CudaIpc is restricted to intra-node ranks on this system)
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+2026-12-14 06:13:01 MSCCLPP 1204762 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 0
+2026-12-14 06:13:08 MSCCLPP 1204762 INFO CONN connection.cc:96 CudaIpc transport selected: fabric handles NOT available (CudaIpc is restricted to intra-node ranks on this system)
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+2026-12-14 06:13:01 MSCCLPP 1180565 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 1
+2026-12-14 06:13:05 MSCCLPP 1180565 INFO CONN connection.cc:96 CudaIpc transport selected: fabric handles NOT available (CudaIpc is restricted to intra-node ranks on this system)
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+2026-12-14 06:13:01 MSCCLPP 1204866 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 0
+2026-12-14 06:13:08 MSCCLPP 1204866 INFO CONN connection.cc:96 CudaIpc transport selected: fabric handles NOT available (CudaIpc is restricted to intra-node ranks on this system)
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1204866.sock (System failure: No such file or directory)')
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1180460.sock (System failure: No such file or directory)')
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1204762.sock (System failure: No such file or directory)')
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1180565.sock (System failure: No such file or directory)')
+terminate called without an active exception
+[alphagpu13:1180460] *** Process received signal ***
+[alphagpu13:1180460] Signal: Aborted (6)
+[alphagpu13:1180460] Signal code:  (-6)
+terminate called without an active exception
+[alphagpu13:1180565] *** Process received signal ***
+[alphagpu13:1180565] Signal: Aborted (6)
+[alphagpu13:1180565] Signal code:  (-6)
+[alphagpu13:1180565] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu13:1180565] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu13:1180565] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu13:1180565] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu13:1180565] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x155530314ff5]
+[alphagpu13:1180565] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15553032a0da]
+[alphagpu13:1180565] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x155530314a55]
+[alphagpu13:1180460] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu13:1180460] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu13:1180460] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu13:1180460] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu13:1180565] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14659c)[0x155505db859c]
+[alphagpu13:1180565] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu13:1180565] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu13:1180565] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu13:1180565] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu13:1180565] [12] python(_start+0x25)[0x657ce5]
+[alphagpu13:1180565] *** End of error message ***
+[alphagpu13:1180460] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x155530714ff5]
+[alphagpu13:1180460] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15553072a0da]
+[alphagpu13:1180460] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x155530714a55]
+[alphagpu13:1180460] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14659c)[0x155505db859c]
+[alphagpu13:1180460] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu13:1180460] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu13:1180460] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu13:1180460] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu13:1180460] [12] python(_start+0x25)[0x657ce5]
+[alphagpu13:1180460] *** End of error message ***
+terminate called without an active exception
+[alphagpu15:1204762] *** Process received signal ***
+[alphagpu15:1204762] Signal: Aborted (6)
+[alphagpu15:1204762] Signal code:  (-6)
+terminate called without an active exception
+[alphagpu15:1204866] *** Process received signal ***
+[alphagpu15:1204866] Signal: Aborted (6)
+[alphagpu15:1204866] Signal code:  (-6)
+[alphagpu15:1204762] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu15:1204762] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu15:1204762] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu15:1204762] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu15:1204762] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x155530714ff5]
+[alphagpu15:1204762] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15553072a0da]
+[alphagpu15:1204762] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x155530714a55]
+[alphagpu15:1204762] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14659c)[0x155505db859c]
+[alphagpu15:1204762] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu15:1204762] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu15:1204762] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu15:1204762] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu15:1204762] [12] python(_start+0x25)[0x657ce5]
+[alphagpu15:1204762] *** End of error message ***
+[alphagpu15:1204866] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu15:1204866] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu15:1204866] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu15:1204866] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu15:1204866] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x155530714ff5]
+[alphagpu15:1204866] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15553072a0da]
+[alphagpu15:1204866] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x155530714a55]
+[alphagpu15:1204866] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14659c)[0x155505db859c]
+[alphagpu15:1204866] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu15:1204866] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu15:1204866] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu15:1204866] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu15:1204866] [12] python(_start+0x25)[0x657ce5]
+[alphagpu15:1204866] *** End of error message ***
+srun: error: alphagpu13: task 1: Aborted (core dumped)
+srun: error: alphagpu13: task 0: Aborted (core dumped)
+srun: error: alphagpu15: task 2: Aborted (core dumped)
+srun: error: alphagpu15: task 3: Aborted (core dumped)

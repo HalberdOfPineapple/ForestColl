@@ -1,0 +1,60 @@
+diff --git a/src/core/gpu_utils.cc b/src/core/gpu_utils.cc
+index 1ce61322..d5b8545c 100644
+--- a/src/core/gpu_utils.cc
++++ b/src/core/gpu_utils.cc
+@@ -197,6 +197,16 @@ void* gpuCallocPhysical(size_t bytes, size_t gran, size_t align) {
+   prop.location.type = CU_MEM_LOCATION_TYPE_DEVICE;
+   prop.requestedHandleTypes = (CUmemAllocationHandleType)(requestedHandleTypes);
+   prop.location.id = currentDevice;
++#if !defined(MSCCLPP_USE_ROCM)
++  // Mark the memory as usable for GPUDirect RDMA. Without DMA-BUF (proprietary kernel module),
++  // nvidia_peermem can only pin cuMem memory created with this flag; NCCL sets it the same way.
++  int isGdrWithVmmSupported = 0;
++  if (cuDeviceGetAttribute(&isGdrWithVmmSupported, CU_DEVICE_ATTRIBUTE_GPU_DIRECT_RDMA_WITH_CUDA_VMM_SUPPORTED,
++                           currentDevice) == CUDA_SUCCESS &&
++      isGdrWithVmmSupported) {
++    prop.allocFlags.gpuDirectRDMACapable = 1;
++  }
++#endif
+ 
+   if (gran == 0) {
+     gran = getMulticastGranularity(bytes, CU_MULTICAST_GRANULARITY_RECOMMENDED);
+diff --git a/src/core/ib.cc b/src/core/ib.cc
+index bd34321c..b0cc969e 100644
+--- a/src/core/ib.cc
++++ b/src/core/ib.cc
+@@ -30,6 +30,20 @@
+ #if !defined(MSCCLPP_USE_ROCM)
+ 
+ // Check if nvidia_peermem kernel module is loaded
++#if !defined(MSCCLPP_USE_ROCM)
++// True if the cuMem allocation that holds ptr was created with allocFlags.gpuDirectRDMACapable.
++[[maybe_unused]] static bool isCuMemGdrCapable(void* ptr) {
++  CUmemGenericAllocationHandle handle;
++  if (cuMemRetainAllocationHandle(&handle, ptr) != CUDA_SUCCESS) {
++    return false;
++  }
++  CUmemAllocationProp prop = {};
++  CUresult result = cuMemGetAllocationPropertiesFromHandle(&prop, handle);
++  MSCCLPP_CUTHROW(cuMemRelease(handle));
++  return result == CUDA_SUCCESS && prop.allocFlags.gpuDirectRDMACapable;
++}
++#endif  // !defined(MSCCLPP_USE_ROCM)
++
+ [[maybe_unused]] static bool checkNvPeerMemLoaded() {
+   std::ifstream file("/proc/modules");
+   std::string line;
+@@ -137,8 +151,11 @@ IbMr::IbMr(ibv_pd* pd, void* buff, std::size_t size, bool isDataDirect) : mr_(nu
+   } else {
+ #if !defined(MSCCLPP_USE_ROCM)
+     if (isGpuBuff) {
+-      if (isCuMemMapAllocated(buff_)) {
+-        THROW(NET, Error, ErrorCode::InvalidUsage, "DMABUF is required but is not supported in this platform.");
++      // Without DMA-BUF, cuMem memory can still go through nvidia_peermem if it was created with
++      // gpuDirectRDMACapable (see gpuCallocPhysical).
++      if (isCuMemMapAllocated(buff_) && !isCuMemGdrCapable(buff_)) {
++        THROW(NET, Error, ErrorCode::InvalidUsage,
++              "DMABUF is not supported in this platform and the cuMem allocation is not gpuDirectRDMACapable.");
+       }
+       // Need nvidia-peermem when DMABUF is not supported
+       if (!checkNvPeerMemLoaded()) {

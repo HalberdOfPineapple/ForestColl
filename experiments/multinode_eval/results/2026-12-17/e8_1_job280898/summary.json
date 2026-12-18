@@ -1,0 +1,2897 @@
+{
+ "run_dir": "results/2026-12-17/e8_1_job280898",
+ "perftest": {
+  "dmabuf_attempt_gpu0": {
+   "rows": [],
+   "side": "server"
+  },
+  "r1_read_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 359.47,
+     "gbyte_avg": 44.93375
+    }
+   ],
+   "side": "client"
+  },
+  "r1_write_4qp_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 394.92,
+     "gbyte_avg": 49.365
+    }
+   ],
+   "side": "client"
+  },
+  "r1_write_all4_bidir_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 776.34,
+     "gbyte_avg": 97.0425
+    }
+   ],
+   "side": "client"
+  },
+  "r1_write_all4_bidir_gpu1": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 776.21,
+     "gbyte_avg": 97.02625
+    }
+   ],
+   "side": "client"
+  },
+  "r1_write_all4_bidir_gpu2": {
+   "rows": [],
+   "side": "server"
+  },
+  "r1_write_all4_bidir_gpu3": {
+   "rows": [],
+   "side": "server"
+  },
+  "r1_write_all4_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 392.57,
+     "gbyte_avg": 49.07125
+    }
+   ],
+   "side": "client"
+  },
+  "r1_write_all4_gpu1": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 392.56,
+     "gbyte_avg": 49.07
+    }
+   ],
+   "side": "client"
+  },
+  "r1_write_all4_gpu2": {
+   "rows": [],
+   "side": "server"
+  },
+  "r1_write_all4_gpu3": {
+   "rows": [],
+   "side": "server"
+  },
+  "r1_write_alone_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 392.58,
+     "gbyte_avg": 49.0725
+    }
+   ],
+   "side": "client"
+  },
+  "r1_write_alone_gpu1": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 392.57,
+     "gbyte_avg": 49.07125
+    }
+   ],
+   "side": "client"
+  },
+  "r1_write_alone_gpu2": {
+   "rows": [],
+   "side": "server"
+  },
+  "r1_write_alone_gpu3": {
+   "rows": [],
+   "side": "server"
+  },
+  "r1_write_bidir_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 776.33,
+     "gbyte_avg": 97.04125
+    }
+   ],
+   "side": "client"
+  },
+  "r1_write_farnic_gpu0": {
+   "rows": [],
+   "side": "server"
+  },
+  "r1_write_sweep_gpu0": {
+   "rows": [
+    {
+     "bytes": 2,
+     "gbit_peak": 0.03706,
+     "gbit_avg": 0.036033,
+     "gbyte_avg": 0.004504125
+    },
+    {
+     "bytes": 4,
+     "gbit_peak": 0.077719,
+     "gbit_avg": 0.077465,
+     "gbyte_avg": 0.009683125
+    },
+    {
+     "bytes": 8,
+     "gbit_peak": 0.15,
+     "gbit_avg": 0.15,
+     "gbyte_avg": 0.01875
+    },
+    {
+     "bytes": 16,
+     "gbit_peak": 0.31,
+     "gbit_avg": 0.31,
+     "gbyte_avg": 0.03875
+    },
+    {
+     "bytes": 32,
+     "gbit_peak": 0.62,
+     "gbit_avg": 0.62,
+     "gbyte_avg": 0.0775
+    },
+    {
+     "bytes": 64,
+     "gbit_peak": 1.24,
+     "gbit_avg": 1.24,
+     "gbyte_avg": 0.155
+    },
+    {
+     "bytes": 128,
+     "gbit_peak": 2.48,
+     "gbit_avg": 2.48,
+     "gbyte_avg": 0.31
+    },
+    {
+     "bytes": 256,
+     "gbit_peak": 4.96,
+     "gbit_avg": 4.95,
+     "gbyte_avg": 0.61875
+    },
+    {
+     "bytes": 512,
+     "gbit_peak": 9.93,
+     "gbit_avg": 9.92,
+     "gbyte_avg": 1.24
+    },
+    {
+     "bytes": 1024,
+     "gbit_peak": 19.79,
+     "gbit_avg": 19.74,
+     "gbyte_avg": 2.4675
+    },
+    {
+     "bytes": 2048,
+     "gbit_peak": 39.71,
+     "gbit_avg": 39.63,
+     "gbyte_avg": 4.95375
+    },
+    {
+     "bytes": 4096,
+     "gbit_peak": 80.18,
+     "gbit_avg": 80.0,
+     "gbyte_avg": 10.0
+    },
+    {
+     "bytes": 8192,
+     "gbit_peak": 160.36,
+     "gbit_avg": 159.83,
+     "gbyte_avg": 19.97875
+    },
+    {
+     "bytes": 16384,
+     "gbit_peak": 303.9,
+     "gbit_avg": 302.98,
+     "gbyte_avg": 37.8725
+    },
+    {
+     "bytes": 32768,
+     "gbit_peak": 368.99,
+     "gbit_avg": 368.68,
+     "gbyte_avg": 46.085
+    },
+    {
+     "bytes": 65536,
+     "gbit_peak": 381.0,
+     "gbit_avg": 380.94,
+     "gbyte_avg": 47.6175
+    },
+    {
+     "bytes": 131072,
+     "gbit_peak": 389.55,
+     "gbit_avg": 389.54,
+     "gbyte_avg": 48.6925
+    },
+    {
+     "bytes": 262144,
+     "gbit_peak": 391.01,
+     "gbit_avg": 390.98,
+     "gbyte_avg": 48.8725
+    },
+    {
+     "bytes": 524288,
+     "gbit_peak": 391.77,
+     "gbit_avg": 391.76,
+     "gbyte_avg": 48.97
+    },
+    {
+     "bytes": 1048576,
+     "gbit_peak": 392.33,
+     "gbit_avg": 392.32,
+     "gbyte_avg": 49.04
+    },
+    {
+     "bytes": 2097152,
+     "gbit_peak": 392.45,
+     "gbit_avg": 392.44,
+     "gbyte_avg": 49.055
+    },
+    {
+     "bytes": 4194304,
+     "gbit_peak": 392.47,
+     "gbit_avg": 392.47,
+     "gbyte_avg": 49.05875
+    },
+    {
+     "bytes": 8388608,
+     "gbit_peak": 392.54,
+     "gbit_avg": 392.54,
+     "gbyte_avg": 49.0675
+    }
+   ],
+   "side": "client"
+  },
+  "r1_write_sweep_host": {
+   "rows": [
+    {
+     "bytes": 2,
+     "gbit_peak": 0.033515,
+     "gbit_avg": 0.032902,
+     "gbyte_avg": 0.00411275
+    },
+    {
+     "bytes": 4,
+     "gbit_peak": 0.077638,
+     "gbit_avg": 0.077519,
+     "gbyte_avg": 0.009689875
+    },
+    {
+     "bytes": 8,
+     "gbit_peak": 0.16,
+     "gbit_avg": 0.16,
+     "gbyte_avg": 0.02
+    },
+    {
+     "bytes": 16,
+     "gbit_peak": 0.31,
+     "gbit_avg": 0.31,
+     "gbyte_avg": 0.03875
+    },
+    {
+     "bytes": 32,
+     "gbit_peak": 0.62,
+     "gbit_avg": 0.62,
+     "gbyte_avg": 0.0775
+    },
+    {
+     "bytes": 64,
+     "gbit_peak": 1.24,
+     "gbit_avg": 1.23,
+     "gbyte_avg": 0.15375
+    },
+    {
+     "bytes": 128,
+     "gbit_peak": 2.49,
+     "gbit_avg": 2.48,
+     "gbyte_avg": 0.31
+    },
+    {
+     "bytes": 256,
+     "gbit_peak": 4.97,
+     "gbit_avg": 4.95,
+     "gbyte_avg": 0.61875
+    },
+    {
+     "bytes": 512,
+     "gbit_peak": 9.93,
+     "gbit_avg": 9.92,
+     "gbyte_avg": 1.24
+    },
+    {
+     "bytes": 1024,
+     "gbit_peak": 19.85,
+     "gbit_avg": 19.83,
+     "gbyte_avg": 2.47875
+    },
+    {
+     "bytes": 2048,
+     "gbit_peak": 39.71,
+     "gbit_avg": 39.68,
+     "gbyte_avg": 4.96
+    },
+    {
+     "bytes": 4096,
+     "gbit_peak": 79.58,
+     "gbit_avg": 79.54,
+     "gbyte_avg": 9.9425
+    },
+    {
+     "bytes": 8192,
+     "gbit_peak": 134.82,
+     "gbit_avg": 134.6,
+     "gbyte_avg": 16.825
+    },
+    {
+     "bytes": 16384,
+     "gbit_peak": 171.78,
+     "gbit_avg": 171.77,
+     "gbyte_avg": 21.47125
+    },
+    {
+     "bytes": 32768,
+     "gbit_peak": 181.66,
+     "gbit_avg": 181.66,
+     "gbyte_avg": 22.7075
+    },
+    {
+     "bytes": 65536,
+     "gbit_peak": 188.24,
+     "gbit_avg": 188.22,
+     "gbyte_avg": 23.5275
+    },
+    {
+     "bytes": 131072,
+     "gbit_peak": 249.82,
+     "gbit_avg": 200.31,
+     "gbyte_avg": 25.03875
+    },
+    {
+     "bytes": 262144,
+     "gbit_peak": 373.36,
+     "gbit_avg": 280.66,
+     "gbyte_avg": 35.0825
+    },
+    {
+     "bytes": 524288,
+     "gbit_peak": 374.32,
+     "gbit_avg": 291.25,
+     "gbyte_avg": 36.40625
+    },
+    {
+     "bytes": 1048576,
+     "gbit_peak": 376.09,
+     "gbit_avg": 343.23,
+     "gbyte_avg": 42.90375
+    },
+    {
+     "bytes": 2097152,
+     "gbit_peak": 376.5,
+     "gbit_avg": 365.23,
+     "gbyte_avg": 45.65375
+    },
+    {
+     "bytes": 4194304,
+     "gbit_peak": 376.54,
+     "gbit_avg": 371.08,
+     "gbyte_avg": 46.385
+    },
+    {
+     "bytes": 8388608,
+     "gbit_peak": 375.96,
+     "gbit_avg": 373.1,
+     "gbyte_avg": 46.6375
+    }
+   ],
+   "side": "client"
+  },
+  "r2_read_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 359.46,
+     "gbyte_avg": 44.9325
+    }
+   ],
+   "side": "client"
+  },
+  "r2_write_4qp_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 395.03,
+     "gbyte_avg": 49.37875
+    }
+   ],
+   "side": "client"
+  },
+  "r2_write_all4_bidir_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 776.64,
+     "gbyte_avg": 97.08
+    }
+   ],
+   "side": "client"
+  },
+  "r2_write_all4_bidir_gpu1": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 776.21,
+     "gbyte_avg": 97.02625
+    }
+   ],
+   "side": "client"
+  },
+  "r2_write_all4_bidir_gpu2": {
+   "rows": [],
+   "side": "server"
+  },
+  "r2_write_all4_bidir_gpu3": {
+   "rows": [],
+   "side": "server"
+  },
+  "r2_write_all4_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 392.43,
+     "gbyte_avg": 49.05375
+    }
+   ],
+   "side": "client"
+  },
+  "r2_write_all4_gpu1": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 392.43,
+     "gbyte_avg": 49.05375
+    }
+   ],
+   "side": "client"
+  },
+  "r2_write_all4_gpu2": {
+   "rows": [],
+   "side": "server"
+  },
+  "r2_write_all4_gpu3": {
+   "rows": [],
+   "side": "server"
+  },
+  "r2_write_alone_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 392.43,
+     "gbyte_avg": 49.05375
+    }
+   ],
+   "side": "client"
+  },
+  "r2_write_alone_gpu1": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 392.51,
+     "gbyte_avg": 49.06375
+    }
+   ],
+   "side": "client"
+  },
+  "r2_write_alone_gpu2": {
+   "rows": [],
+   "side": "server"
+  },
+  "r2_write_alone_gpu3": {
+   "rows": [],
+   "side": "server"
+  },
+  "r2_write_bidir_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 776.57,
+     "gbyte_avg": 97.07125
+    }
+   ],
+   "side": "client"
+  },
+  "r2_write_farnic_gpu0": {
+   "rows": [],
+   "side": "server"
+  },
+  "r2_write_sweep_gpu0": {
+   "rows": [
+    {
+     "bytes": 2,
+     "gbit_peak": 0.035249,
+     "gbit_avg": 0.034736,
+     "gbyte_avg": 0.004342
+    },
+    {
+     "bytes": 4,
+     "gbit_peak": 0.076827,
+     "gbit_avg": 0.076743,
+     "gbyte_avg": 0.009592875
+    },
+    {
+     "bytes": 8,
+     "gbit_peak": 0.16,
+     "gbit_avg": 0.16,
+     "gbyte_avg": 0.02
+    },
+    {
+     "bytes": 16,
+     "gbit_peak": 0.31,
+     "gbit_avg": 0.31,
+     "gbyte_avg": 0.03875
+    },
+    {
+     "bytes": 32,
+     "gbit_peak": 0.62,
+     "gbit_avg": 0.62,
+     "gbyte_avg": 0.0775
+    },
+    {
+     "bytes": 64,
+     "gbit_peak": 1.24,
+     "gbit_avg": 1.23,
+     "gbyte_avg": 0.15375
+    },
+    {
+     "bytes": 128,
+     "gbit_peak": 2.49,
+     "gbit_avg": 2.48,
+     "gbyte_avg": 0.31
+    },
+    {
+     "bytes": 256,
+     "gbit_peak": 4.97,
+     "gbit_avg": 4.97,
+     "gbyte_avg": 0.62125
+    },
+    {
+     "bytes": 512,
+     "gbit_peak": 9.46,
+     "gbit_avg": 9.46,
+     "gbyte_avg": 1.1825
+    },
+    {
+     "bytes": 1024,
+     "gbit_peak": 19.94,
+     "gbit_avg": 19.89,
+     "gbyte_avg": 2.48625
+    },
+    {
+     "bytes": 2048,
+     "gbit_peak": 39.83,
+     "gbit_avg": 39.72,
+     "gbyte_avg": 4.965
+    },
+    {
+     "bytes": 4096,
+     "gbit_peak": 77.7,
+     "gbit_avg": 77.64,
+     "gbyte_avg": 9.705
+    },
+    {
+     "bytes": 8192,
+     "gbit_peak": 160.52,
+     "gbit_avg": 160.24,
+     "gbyte_avg": 20.03
+    },
+    {
+     "bytes": 16384,
+     "gbit_peak": 304.2,
+     "gbit_avg": 303.48,
+     "gbyte_avg": 37.935
+    },
+    {
+     "bytes": 32768,
+     "gbit_peak": 368.77,
+     "gbit_avg": 368.6,
+     "gbyte_avg": 46.075
+    },
+    {
+     "bytes": 65536,
+     "gbit_peak": 381.25,
+     "gbit_avg": 381.16,
+     "gbyte_avg": 47.645
+    },
+    {
+     "bytes": 131072,
+     "gbit_peak": 389.55,
+     "gbit_avg": 389.55,
+     "gbyte_avg": 48.69375
+    },
+    {
+     "bytes": 262144,
+     "gbit_peak": 391.01,
+     "gbit_avg": 390.99,
+     "gbyte_avg": 48.87375
+    },
+    {
+     "bytes": 524288,
+     "gbit_peak": 391.74,
+     "gbit_avg": 391.73,
+     "gbyte_avg": 48.96625
+    },
+    {
+     "bytes": 1048576,
+     "gbit_peak": 392.27,
+     "gbit_avg": 392.27,
+     "gbyte_avg": 49.03375
+    },
+    {
+     "bytes": 2097152,
+     "gbit_peak": 392.43,
+     "gbit_avg": 392.42,
+     "gbyte_avg": 49.0525
+    },
+    {
+     "bytes": 4194304,
+     "gbit_peak": 392.47,
+     "gbit_avg": 392.47,
+     "gbyte_avg": 49.05875
+    },
+    {
+     "bytes": 8388608,
+     "gbit_peak": 392.52,
+     "gbit_avg": 392.51,
+     "gbyte_avg": 49.06375
+    }
+   ],
+   "side": "client"
+  },
+  "r2_write_sweep_host": {
+   "rows": [
+    {
+     "bytes": 2,
+     "gbit_peak": 0.033515,
+     "gbit_avg": 0.033197,
+     "gbyte_avg": 0.004149625
+    },
+    {
+     "bytes": 4,
+     "gbit_peak": 0.077801,
+     "gbit_avg": 0.077697,
+     "gbyte_avg": 0.009712125
+    },
+    {
+     "bytes": 8,
+     "gbit_peak": 0.16,
+     "gbit_avg": 0.15,
+     "gbyte_avg": 0.01875
+    },
+    {
+     "bytes": 16,
+     "gbit_peak": 0.31,
+     "gbit_avg": 0.31,
+     "gbyte_avg": 0.03875
+    },
+    {
+     "bytes": 32,
+     "gbit_peak": 0.62,
+     "gbit_avg": 0.62,
+     "gbyte_avg": 0.0775
+    },
+    {
+     "bytes": 64,
+     "gbit_peak": 1.24,
+     "gbit_avg": 1.24,
+     "gbyte_avg": 0.155
+    },
+    {
+     "bytes": 128,
+     "gbit_peak": 2.49,
+     "gbit_avg": 2.49,
+     "gbyte_avg": 0.31125
+    },
+    {
+     "bytes": 256,
+     "gbit_peak": 4.98,
+     "gbit_avg": 4.97,
+     "gbyte_avg": 0.62125
+    },
+    {
+     "bytes": 512,
+     "gbit_peak": 9.97,
+     "gbit_avg": 9.96,
+     "gbyte_avg": 1.245
+    },
+    {
+     "bytes": 1024,
+     "gbit_peak": 19.94,
+     "gbit_avg": 19.91,
+     "gbyte_avg": 2.48875
+    },
+    {
+     "bytes": 2048,
+     "gbit_peak": 39.83,
+     "gbit_avg": 39.78,
+     "gbyte_avg": 4.9725
+    },
+    {
+     "bytes": 4096,
+     "gbit_peak": 79.75,
+     "gbit_avg": 79.55,
+     "gbyte_avg": 9.94375
+    },
+    {
+     "bytes": 8192,
+     "gbit_peak": 137.53,
+     "gbit_avg": 137.42,
+     "gbyte_avg": 17.1775
+    },
+    {
+     "bytes": 16384,
+     "gbit_peak": 166.01,
+     "gbit_avg": 165.98,
+     "gbyte_avg": 20.7475
+    },
+    {
+     "bytes": 32768,
+     "gbit_peak": 181.39,
+     "gbit_avg": 181.32,
+     "gbyte_avg": 22.665
+    },
+    {
+     "bytes": 65536,
+     "gbit_peak": 185.32,
+     "gbit_avg": 185.31,
+     "gbyte_avg": 23.16375
+    },
+    {
+     "bytes": 131072,
+     "gbit_peak": 323.11,
+     "gbit_avg": 205.66,
+     "gbyte_avg": 25.7075
+    },
+    {
+     "bytes": 262144,
+     "gbit_peak": 372.58,
+     "gbit_avg": 262.11,
+     "gbyte_avg": 32.76375
+    },
+    {
+     "bytes": 524288,
+     "gbit_peak": 375.02,
+     "gbit_avg": 308.94,
+     "gbyte_avg": 38.6175
+    },
+    {
+     "bytes": 1048576,
+     "gbit_peak": 376.13,
+     "gbit_avg": 339.23,
+     "gbyte_avg": 42.40375
+    },
+    {
+     "bytes": 2097152,
+     "gbit_peak": 376.53,
+     "gbit_avg": 359.04,
+     "gbyte_avg": 44.88
+    },
+    {
+     "bytes": 4194304,
+     "gbit_peak": 376.65,
+     "gbit_avg": 370.24,
+     "gbyte_avg": 46.28
+    },
+    {
+     "bytes": 8388608,
+     "gbit_peak": 376.8,
+     "gbit_avg": 374.49,
+     "gbyte_avg": 46.81125
+    }
+   ],
+   "side": "client"
+  },
+  "r3_read_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 359.47,
+     "gbyte_avg": 44.93375
+    }
+   ],
+   "side": "client"
+  },
+  "r3_write_4qp_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 394.91,
+     "gbyte_avg": 49.36375
+    }
+   ],
+   "side": "client"
+  },
+  "r3_write_all4_bidir_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 776.56,
+     "gbyte_avg": 97.07
+    }
+   ],
+   "side": "client"
+  },
+  "r3_write_all4_bidir_gpu1": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 776.17,
+     "gbyte_avg": 97.02125
+    }
+   ],
+   "side": "client"
+  },
+  "r3_write_all4_bidir_gpu2": {
+   "rows": [],
+   "side": "server"
+  },
+  "r3_write_all4_bidir_gpu3": {
+   "rows": [],
+   "side": "server"
+  },
+  "r3_write_all4_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 392.42,
+     "gbyte_avg": 49.0525
+    }
+   ],
+   "side": "client"
+  },
+  "r3_write_all4_gpu1": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 392.39,
+     "gbyte_avg": 49.04875
+    }
+   ],
+   "side": "client"
+  },
+  "r3_write_all4_gpu2": {
+   "rows": [],
+   "side": "server"
+  },
+  "r3_write_all4_gpu3": {
+   "rows": [],
+   "side": "server"
+  },
+  "r3_write_alone_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 392.42,
+     "gbyte_avg": 49.0525
+    }
+   ],
+   "side": "client"
+  },
+  "r3_write_alone_gpu1": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 392.49,
+     "gbyte_avg": 49.06125
+    }
+   ],
+   "side": "client"
+  },
+  "r3_write_alone_gpu2": {
+   "rows": [],
+   "side": "server"
+  },
+  "r3_write_alone_gpu3": {
+   "rows": [],
+   "side": "server"
+  },
+  "r3_write_bidir_gpu0": {
+   "rows": [
+    {
+     "bytes": 8388608,
+     "gbit_peak": 0.0,
+     "gbit_avg": 776.53,
+     "gbyte_avg": 97.06625
+    }
+   ],
+   "side": "client"
+  },
+  "r3_write_farnic_gpu0": {
+   "rows": [],
+   "side": "server"
+  },
+  "r3_write_sweep_gpu0": {
+   "rows": [
+    {
+     "bytes": 2,
+     "gbit_peak": 0.036149,
+     "gbit_avg": 0.035289,
+     "gbyte_avg": 0.004411125
+    },
+    {
+     "bytes": 4,
+     "gbit_peak": 0.077556,
+     "gbit_avg": 0.077525,
+     "gbyte_avg": 0.009690625
+    },
+    {
+     "bytes": 8,
+     "gbit_peak": 0.23,
+     "gbit_avg": 0.23,
+     "gbyte_avg": 0.02875
+    },
+    {
+     "bytes": 16,
+     "gbit_peak": 0.31,
+     "gbit_avg": 0.31,
+     "gbyte_avg": 0.03875
+    },
+    {
+     "bytes": 32,
+     "gbit_peak": 0.62,
+     "gbit_avg": 0.62,
+     "gbyte_avg": 0.0775
+    },
+    {
+     "bytes": 64,
+     "gbit_peak": 1.24,
+     "gbit_avg": 1.24,
+     "gbyte_avg": 0.155
+    },
+    {
+     "bytes": 128,
+     "gbit_peak": 2.48,
+     "gbit_avg": 2.48,
+     "gbyte_avg": 0.31
+    },
+    {
+     "bytes": 256,
+     "gbit_peak": 4.97,
+     "gbit_avg": 4.95,
+     "gbyte_avg": 0.61875
+    },
+    {
+     "bytes": 512,
+     "gbit_peak": 9.94,
+     "gbit_avg": 9.88,
+     "gbyte_avg": 1.235
+    },
+    {
+     "bytes": 1024,
+     "gbit_peak": 19.81,
+     "gbit_avg": 19.79,
+     "gbyte_avg": 2.47375
+    },
+    {
+     "bytes": 2048,
+     "gbit_peak": 38.77,
+     "gbit_avg": 38.66,
+     "gbyte_avg": 4.8325
+    },
+    {
+     "bytes": 4096,
+     "gbit_peak": 80.26,
+     "gbit_avg": 79.88,
+     "gbyte_avg": 9.985
+    },
+    {
+     "bytes": 8192,
+     "gbit_peak": 159.84,
+     "gbit_avg": 159.65,
+     "gbyte_avg": 19.95625
+    },
+    {
+     "bytes": 16384,
+     "gbit_peak": 302.98,
+     "gbit_avg": 302.82,
+     "gbyte_avg": 37.8525
+    },
+    {
+     "bytes": 32768,
+     "gbit_peak": 369.0,
+     "gbit_avg": 368.78,
+     "gbyte_avg": 46.0975
+    },
+    {
+     "bytes": 65536,
+     "gbit_peak": 381.24,
+     "gbit_avg": 381.04,
+     "gbyte_avg": 47.63
+    },
+    {
+     "bytes": 131072,
+     "gbit_peak": 389.62,
+     "gbit_avg": 389.58,
+     "gbyte_avg": 48.6975
+    },
+    {
+     "bytes": 262144,
+     "gbit_peak": 391.07,
+     "gbit_avg": 391.05,
+     "gbyte_avg": 48.88125
+    },
+    {
+     "bytes": 524288,
+     "gbit_peak": 391.77,
+     "gbit_avg": 391.76,
+     "gbyte_avg": 48.97
+    },
+    {
+     "bytes": 1048576,
+     "gbit_peak": 392.29,
+     "gbit_avg": 392.28,
+     "gbyte_avg": 49.035
+    },
+    {
+     "bytes": 2097152,
+     "gbit_peak": 392.43,
+     "gbit_avg": 392.43,
+     "gbyte_avg": 49.05375
+    },
+    {
+     "bytes": 4194304,
+     "gbit_peak": 392.47,
+     "gbit_avg": 392.47,
+     "gbyte_avg": 49.05875
+    },
+    {
+     "bytes": 8388608,
+     "gbit_peak": 392.5,
+     "gbit_avg": 392.49,
+     "gbyte_avg": 49.06125
+    }
+   ],
+   "side": "client"
+  },
+  "r3_write_sweep_host": {
+   "rows": [
+    {
+     "bytes": 2,
+     "gbit_peak": 0.033364,
+     "gbit_avg": 0.03272,
+     "gbyte_avg": 0.00409
+    },
+    {
+     "bytes": 4,
+     "gbit_peak": 0.077392,
+     "gbit_avg": 0.077292,
+     "gbyte_avg": 0.0096615
+    },
+    {
+     "bytes": 8,
+     "gbit_peak": 0.15,
+     "gbit_avg": 0.15,
+     "gbyte_avg": 0.01875
+    },
+    {
+     "bytes": 16,
+     "gbit_peak": 0.31,
+     "gbit_avg": 0.31,
+     "gbyte_avg": 0.03875
+    },
+    {
+     "bytes": 32,
+     "gbit_peak": 0.62,
+     "gbit_avg": 0.62,
+     "gbyte_avg": 0.0775
+    },
+    {
+     "bytes": 64,
+     "gbit_peak": 1.24,
+     "gbit_avg": 1.24,
+     "gbyte_avg": 0.155
+    },
+    {
+     "bytes": 128,
+     "gbit_peak": 2.47,
+     "gbit_avg": 2.47,
+     "gbyte_avg": 0.30875
+    },
+    {
+     "bytes": 256,
+     "gbit_peak": 4.94,
+     "gbit_avg": 4.93,
+     "gbyte_avg": 0.61625
+    },
+    {
+     "bytes": 512,
+     "gbit_peak": 9.9,
+     "gbit_avg": 9.89,
+     "gbyte_avg": 1.23625
+    },
+    {
+     "bytes": 1024,
+     "gbit_peak": 19.79,
+     "gbit_avg": 19.76,
+     "gbyte_avg": 2.47
+    },
+    {
+     "bytes": 2048,
+     "gbit_peak": 39.62,
+     "gbit_avg": 39.43,
+     "gbyte_avg": 4.92875
+    },
+    {
+     "bytes": 4096,
+     "gbit_peak": 79.0,
+     "gbit_avg": 78.86,
+     "gbyte_avg": 9.8575
+    },
+    {
+     "bytes": 8192,
+     "gbit_peak": 184.72,
+     "gbit_avg": 184.47,
+     "gbyte_avg": 23.05875
+    },
+    {
+     "bytes": 16384,
+     "gbit_peak": 172.36,
+     "gbit_avg": 172.3,
+     "gbyte_avg": 21.5375
+    },
+    {
+     "bytes": 32768,
+     "gbit_peak": 180.57,
+     "gbit_avg": 180.55,
+     "gbyte_avg": 22.56875
+    },
+    {
+     "bytes": 65536,
+     "gbit_peak": 187.45,
+     "gbit_avg": 187.42,
+     "gbyte_avg": 23.4275
+    },
+    {
+     "bytes": 131072,
+     "gbit_peak": 369.5,
+     "gbit_avg": 235.89,
+     "gbyte_avg": 29.48625
+    },
+    {
+     "bytes": 262144,
+     "gbit_peak": 363.85,
+     "gbit_avg": 217.18,
+     "gbyte_avg": 27.1475
+    },
+    {
+     "bytes": 524288,
+     "gbit_peak": 374.9,
+     "gbit_avg": 309.45,
+     "gbyte_avg": 38.68125
+    },
+    {
+     "bytes": 1048576,
+     "gbit_peak": 376.24,
+     "gbit_avg": 348.23,
+     "gbyte_avg": 43.52875
+    },
+    {
+     "bytes": 2097152,
+     "gbit_peak": 376.49,
+     "gbit_avg": 354.5,
+     "gbyte_avg": 44.3125
+    },
+    {
+     "bytes": 4194304,
+     "gbit_peak": 376.66,
+     "gbit_avg": 371.49,
+     "gbyte_avg": 46.43625
+    },
+    {
+     "bytes": 8388608,
+     "gbit_peak": 376.48,
+     "gbit_avg": 373.49,
+     "gbyte_avg": 46.68625
+    }
+   ],
+   "side": "client"
+  }
+ },
+ "perftest_latency": {
+  "r1_write_lat_gpu0": [],
+  "r2_write_lat_gpu0": [],
+  "r3_write_lat_gpu0": []
+ },
+ "nccl": {
+  "r1_all4_gpu0": {
+   "rank_rows": [
+    {
+     "bytes": 1048576,
+     "time_us": 104.1,
+     "algbw_gbyte": 10.07,
+     "busbw_gbyte": 10.07,
+     "inplace_time_us": 98.12,
+     "inplace_algbw_gbyte": 10.69
+    },
+    {
+     "bytes": 4194304,
+     "time_us": 231.1,
+     "algbw_gbyte": 18.15,
+     "busbw_gbyte": 18.15,
+     "inplace_time_us": 232.83,
+     "inplace_algbw_gbyte": 18.01
+    },
+    {
+     "bytes": 16777216,
+     "time_us": 1042.4,
+     "algbw_gbyte": 16.09,
+     "busbw_gbyte": 16.09,
+     "inplace_time_us": 1136.09,
+     "inplace_algbw_gbyte": 14.77
+    },
+    {
+     "bytes": 67108864,
+     "time_us": 5217.12,
+     "algbw_gbyte": 12.86,
+     "busbw_gbyte": 12.86,
+     "inplace_time_us": 6181.13,
+     "inplace_algbw_gbyte": 10.86
+    },
+    {
+     "bytes": 268435456,
+     "time_us": 16924.6,
+     "algbw_gbyte": 15.86,
+     "busbw_gbyte": 15.86,
+     "inplace_time_us": 12809.6,
+     "inplace_algbw_gbyte": 20.96
+    },
+    {
+     "bytes": 1073741824,
+     "time_us": 48230.2,
+     "algbw_gbyte": 22.26,
+     "busbw_gbyte": 22.26,
+     "inplace_time_us": 52691.5,
+     "inplace_algbw_gbyte": 20.38
+    }
+   ],
+   "net": [
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.10<0>",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.12<0>",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7",
+    "alphagpu06:2280766:2280915 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2253352:2253428 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2"
+   ]
+  },
+  "r1_all4_gpu1": {
+   "rank_rows": [
+    {
+     "bytes": 1048576,
+     "time_us": 87.29,
+     "algbw_gbyte": 12.01,
+     "busbw_gbyte": 12.01,
+     "inplace_time_us": 172.37,
+     "inplace_algbw_gbyte": 6.08
+    },
+    {
+     "bytes": 4194304,
+     "time_us": 219.94,
+     "algbw_gbyte": 19.07,
+     "busbw_gbyte": 19.07,
+     "inplace_time_us": 223.59,
+     "inplace_algbw_gbyte": 18.76
+    },
+    {
+     "bytes": 16777216,
+     "time_us": 754.34,
+     "algbw_gbyte": 22.24,
+     "busbw_gbyte": 22.24,
+     "inplace_time_us": 762.18,
+     "inplace_algbw_gbyte": 22.01
+    },
+    {
+     "bytes": 67108864,
+     "time_us": 7214.44,
+     "algbw_gbyte": 9.3,
+     "busbw_gbyte": 9.3,
+     "inplace_time_us": 2998.12,
+     "inplace_algbw_gbyte": 22.38
+    },
+    {
+     "bytes": 268435456,
+     "time_us": 11769.7,
+     "algbw_gbyte": 22.81,
+     "busbw_gbyte": 22.81,
+     "inplace_time_us": 11818.3,
+     "inplace_algbw_gbyte": 22.71
+    },
+    {
+     "bytes": 1073741824,
+     "time_us": 47847.5,
+     "algbw_gbyte": 22.44,
+     "busbw_gbyte": 22.44,
+     "inplace_time_us": 47918.4,
+     "inplace_algbw_gbyte": 22.41
+    }
+   ],
+   "net": [
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.10<0>",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280819:2280911 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.12<0>",
+    "alphagpu06:2280819:2280911 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280819:2280911 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2253279:2253422 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'"
+   ]
+  },
+  "r1_all4_gpu2": {
+   "rank_rows": [
+    {
+     "bytes": 1048576,
+     "time_us": 172.45,
+     "algbw_gbyte": 6.08,
+     "busbw_gbyte": 6.08,
+     "inplace_time_us": 88.41,
+     "inplace_algbw_gbyte": 11.86
+    },
+    {
+     "bytes": 4194304,
+     "time_us": 213.94,
+     "algbw_gbyte": 19.6,
+     "busbw_gbyte": 19.6,
+     "inplace_time_us": 217.62,
+     "inplace_algbw_gbyte": 19.27
+    },
+    {
+     "bytes": 16777216,
+     "time_us": 1096.35,
+     "algbw_gbyte": 15.3,
+     "busbw_gbyte": 15.3,
+     "inplace_time_us": 961.9,
+     "inplace_algbw_gbyte": 17.44
+    },
+    {
+     "bytes": 67108864,
+     "time_us": 4245.61,
+     "algbw_gbyte": 15.81,
+     "busbw_gbyte": 15.81,
+     "inplace_time_us": 5568.66,
+     "inplace_algbw_gbyte": 12.05
+    },
+    {
+     "bytes": 268435456,
+     "time_us": 15717.6,
+     "algbw_gbyte": 17.08,
+     "busbw_gbyte": 17.08,
+     "inplace_time_us": 17665.0,
+     "inplace_algbw_gbyte": 15.2
+    },
+    {
+     "bytes": 1073741824,
+     "time_us": 47025.5,
+     "algbw_gbyte": 22.83,
+     "busbw_gbyte": 22.83,
+     "inplace_time_us": 46928.9,
+     "inplace_algbw_gbyte": 22.88
+    }
+   ],
+   "net": [
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.10<0>",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280762:2280910 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.12<0>",
+    "alphagpu06:2280762:2280910 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280762:2280910 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2253304:2253423 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'"
+   ]
+  },
+  "r1_all4_gpu3": {
+   "rank_rows": [
+    {
+     "bytes": 1048576,
+     "time_us": 109.54,
+     "algbw_gbyte": 9.57,
+     "busbw_gbyte": 9.57,
+     "inplace_time_us": 103.4,
+     "inplace_algbw_gbyte": 10.14
+    },
+    {
+     "bytes": 4194304,
+     "time_us": 240.69,
+     "algbw_gbyte": 17.43,
+     "busbw_gbyte": 17.43,
+     "inplace_time_us": 241.05,
+     "inplace_algbw_gbyte": 17.4
+    },
+    {
+     "bytes": 16777216,
+     "time_us": 802.02,
+     "algbw_gbyte": 20.92,
+     "busbw_gbyte": 20.92,
+     "inplace_time_us": 799.59,
+     "inplace_algbw_gbyte": 20.98
+    },
+    {
+     "bytes": 67108864,
+     "time_us": 3036.81,
+     "algbw_gbyte": 22.1,
+     "busbw_gbyte": 22.1,
+     "inplace_time_us": 3041.92,
+     "inplace_algbw_gbyte": 22.06
+    },
+    {
+     "bytes": 268435456,
+     "time_us": 11984.2,
+     "algbw_gbyte": 22.4,
+     "busbw_gbyte": 22.4,
+     "inplace_time_us": 12077.3,
+     "inplace_algbw_gbyte": 22.23
+    },
+    {
+     "bytes": 1073741824,
+     "time_us": 47848.4,
+     "algbw_gbyte": 22.44,
+     "busbw_gbyte": 22.44,
+     "inplace_time_us": 52267.6,
+     "inplace_algbw_gbyte": 20.54
+    }
+   ],
+   "net": [
+    "alphagpu04:2253389:2253462 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.10<0>",
+    "alphagpu04:2253389:2253462 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2253389:2253462 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.12<0>",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2280777:2280950 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'"
+   ]
+  },
+  "r1_pair_gpu0": {
+   "rank_rows": [
+    {
+     "bytes": 1048576,
+     "time_us": 82.91,
+     "algbw_gbyte": 12.65,
+     "busbw_gbyte": 12.65,
+     "inplace_time_us": 79.7,
+     "inplace_algbw_gbyte": 13.16
+    },
+    {
+     "bytes": 4194304,
+     "time_us": 213.74,
+     "algbw_gbyte": 19.62,
+     "busbw_gbyte": 19.62,
+     "inplace_time_us": 209.61,
+     "inplace_algbw_gbyte": 20.01
+    },
+    {
+     "bytes": 16777216,
+     "time_us": 753.53,
+     "algbw_gbyte": 22.26,
+     "busbw_gbyte": 22.26,
+     "inplace_time_us": 756.57,
+     "inplace_algbw_gbyte": 22.18
+    },
+    {
+     "bytes": 67108864,
+     "time_us": 2960.69,
+     "algbw_gbyte": 22.67,
+     "busbw_gbyte": 22.67,
+     "inplace_time_us": 2953.94,
+     "inplace_algbw_gbyte": 22.72
+    },
+    {
+     "bytes": 268435456,
+     "time_us": 11764.3,
+     "algbw_gbyte": 22.82,
+     "busbw_gbyte": 22.82,
+     "inplace_time_us": 11728.1,
+     "inplace_algbw_gbyte": 22.89
+    },
+    {
+     "bytes": 1073741824,
+     "time_us": 47993.2,
+     "algbw_gbyte": 22.37,
+     "busbw_gbyte": 22.37,
+     "inplace_time_us": 47335.3,
+     "inplace_algbw_gbyte": 22.68
+    }
+   ],
+   "net": [
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.10<0>",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280175:2280195 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.12<0>",
+    "alphagpu06:2280175:2280195 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280175:2280195 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7",
+    "alphagpu06:2280175:2280195 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280175:2280195 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2280175:2280195 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2252699:2252722 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'"
+   ]
+  },
+  "r2_all4_gpu0": {
+   "rank_rows": [
+    {
+     "bytes": 1048576,
+     "time_us": 78.15,
+     "algbw_gbyte": 13.42,
+     "busbw_gbyte": 13.42,
+     "inplace_time_us": 84.67,
+     "inplace_algbw_gbyte": 12.38
+    },
+    {
+     "bytes": 4194304,
+     "time_us": 216.47,
+     "algbw_gbyte": 19.38,
+     "busbw_gbyte": 19.38,
+     "inplace_time_us": 326.21,
+     "inplace_algbw_gbyte": 12.86
+    },
+    {
+     "bytes": 16777216,
+     "time_us": 774.05,
+     "algbw_gbyte": 21.67,
+     "busbw_gbyte": 21.67,
+     "inplace_time_us": 1024.64,
+     "inplace_algbw_gbyte": 16.37
+    },
+    {
+     "bytes": 67108864,
+     "time_us": 3599.45,
+     "algbw_gbyte": 18.64,
+     "busbw_gbyte": 18.64,
+     "inplace_time_us": 3357.36,
+     "inplace_algbw_gbyte": 19.99
+    },
+    {
+     "bytes": 268435456,
+     "time_us": 11771.3,
+     "algbw_gbyte": 22.8,
+     "busbw_gbyte": 22.8,
+     "inplace_time_us": 11917.5,
+     "inplace_algbw_gbyte": 22.52
+    },
+    {
+     "bytes": 1073741824,
+     "time_us": 48025.9,
+     "algbw_gbyte": 22.36,
+     "busbw_gbyte": 22.36,
+     "inplace_time_us": 47934.3,
+     "inplace_algbw_gbyte": 22.4
+    }
+   ],
+   "net": [
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.10<0>",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.12<0>",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2271748:2271829 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2298938:2299156 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1"
+   ]
+  },
+  "r2_all4_gpu1": {
+   "rank_rows": [
+    {
+     "bytes": 1048576,
+     "time_us": 223.04,
+     "algbw_gbyte": 4.7,
+     "busbw_gbyte": 4.7,
+     "inplace_time_us": 90.17,
+     "inplace_algbw_gbyte": 11.63
+    },
+    {
+     "bytes": 4194304,
+     "time_us": 254.43,
+     "algbw_gbyte": 16.49,
+     "busbw_gbyte": 16.49,
+     "inplace_time_us": 223.77,
+     "inplace_algbw_gbyte": 18.74
+    },
+    {
+     "bytes": 16777216,
+     "time_us": 775.8,
+     "algbw_gbyte": 21.63,
+     "busbw_gbyte": 21.63,
+     "inplace_time_us": 777.78,
+     "inplace_algbw_gbyte": 21.57
+    },
+    {
+     "bytes": 67108864,
+     "time_us": 3180.11,
+     "algbw_gbyte": 21.1,
+     "busbw_gbyte": 21.1,
+     "inplace_time_us": 2994.82,
+     "inplace_algbw_gbyte": 22.41
+    },
+    {
+     "bytes": 268435456,
+     "time_us": 11870.6,
+     "algbw_gbyte": 22.61,
+     "busbw_gbyte": 22.61,
+     "inplace_time_us": 11996.6,
+     "inplace_algbw_gbyte": 22.38
+    },
+    {
+     "bytes": 1073741824,
+     "time_us": 47980.6,
+     "algbw_gbyte": 22.38,
+     "busbw_gbyte": 22.38,
+     "inplace_time_us": 47908.1,
+     "inplace_algbw_gbyte": 22.41
+    }
+   ],
+   "net": [
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.12<0>",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.10<0>",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6",
+    "alphagpu06:2299004:2299159 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271780:2271833 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0"
+   ]
+  },
+  "r2_all4_gpu2": {
+   "rank_rows": [
+    {
+     "bytes": 1048576,
+     "time_us": 110.21,
+     "algbw_gbyte": 9.51,
+     "busbw_gbyte": 9.51,
+     "inplace_time_us": 84.99,
+     "inplace_algbw_gbyte": 12.34
+    },
+    {
+     "bytes": 4194304,
+     "time_us": 233.55,
+     "algbw_gbyte": 17.96,
+     "busbw_gbyte": 17.96,
+     "inplace_time_us": 234.58,
+     "inplace_algbw_gbyte": 17.88
+    },
+    {
+     "bytes": 16777216,
+     "time_us": 780.58,
+     "algbw_gbyte": 21.49,
+     "busbw_gbyte": 21.49,
+     "inplace_time_us": 775.08,
+     "inplace_algbw_gbyte": 21.65
+    },
+    {
+     "bytes": 67108864,
+     "time_us": 2991.56,
+     "algbw_gbyte": 22.43,
+     "busbw_gbyte": 22.43,
+     "inplace_time_us": 2998.8,
+     "inplace_algbw_gbyte": 22.38
+    },
+    {
+     "bytes": 268435456,
+     "time_us": 11809.6,
+     "algbw_gbyte": 22.73,
+     "busbw_gbyte": 22.73,
+     "inplace_time_us": 11798.9,
+     "inplace_algbw_gbyte": 22.75
+    },
+    {
+     "bytes": 1073741824,
+     "time_us": 47458.4,
+     "algbw_gbyte": 22.62,
+     "busbw_gbyte": 22.62,
+     "inplace_time_us": 47582.3,
+     "inplace_algbw_gbyte": 22.57
+    }
+   ],
+   "net": [
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.12<0>",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.10<0>",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7",
+    "alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'",
+    "alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2"
+   ]
+  },
+  "r2_all4_gpu3": {
+   "rank_rows": [
+    {
+     "bytes": 1048576,
+     "time_us": 99.91,
+     "algbw_gbyte": 10.5,
+     "busbw_gbyte": 10.5,
+     "inplace_time_us": 110.92,
+     "inplace_algbw_gbyte": 9.45
+    },
+    {
+     "bytes": 4194304,
+     "time_us": 368.46,
+     "algbw_gbyte": 11.38,
+     "busbw_gbyte": 11.38,
+     "inplace_time_us": 416.49,
+     "inplace_algbw_gbyte": 10.07
+    },
+    {
+     "bytes": 16777216,
+     "time_us": 1151.01,
+     "algbw_gbyte": 14.58,
+     "busbw_gbyte": 14.58,
+     "inplace_time_us": 4475.69,
+     "inplace_algbw_gbyte": 3.75
+    },
+    {
+     "bytes": 67108864,
+     "time_us": 3700.27,
+     "algbw_gbyte": 18.14,
+     "busbw_gbyte": 18.14,
+     "inplace_time_us": 5077.57,
+     "inplace_algbw_gbyte": 13.22
+    },
+    {
+     "bytes": 268435456,
+     "time_us": 13479.3,
+     "algbw_gbyte": 19.91,
+     "busbw_gbyte": 19.91,
+     "inplace_time_us": 14805.2,
+     "inplace_algbw_gbyte": 18.13
+    },
+    {
+     "bytes": 1073741824,
+     "time_us": 48120.9,
+     "algbw_gbyte": 22.31,
+     "busbw_gbyte": 22.31,
+     "inplace_time_us": 47714.2,
+     "inplace_algbw_gbyte": 22.5
+    }
+   ],
+   "net": [
+    "alphagpu04:2271754:2271828 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.10<0>",
+    "alphagpu04:2271754:2271828 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271754:2271828 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.12<0>",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu06:2298939:2299155 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'"
+   ]
+  },
+  "r2_pair_gpu0": {
+   "rank_rows": [
+    {
+     "bytes": 1048576,
+     "time_us": 83.45,
+     "algbw_gbyte": 12.56,
+     "busbw_gbyte": 12.56,
+     "inplace_time_us": 79.4,
+     "inplace_algbw_gbyte": 13.21
+    },
+    {
+     "bytes": 4194304,
+     "time_us": 211.66,
+     "algbw_gbyte": 19.82,
+     "busbw_gbyte": 19.82,
+     "inplace_time_us": 211.79,
+     "inplace_algbw_gbyte": 19.8
+    },
+    {
+     "bytes": 16777216,
+     "time_us": 758.88,
+     "algbw_gbyte": 22.11,
+     "busbw_gbyte": 22.11,
+     "inplace_time_us": 753.08,
+     "inplace_algbw_gbyte": 22.28
+    },
+    {
+     "bytes": 67108864,
+     "time_us": 2942.87,
+     "algbw_gbyte": 22.8,
+     "busbw_gbyte": 22.8,
+     "inplace_time_us": 3004.64,
+     "inplace_algbw_gbyte": 22.34
+    },
+    {
+     "bytes": 268435456,
+     "time_us": 11783.7,
+     "algbw_gbyte": 22.78,
+     "busbw_gbyte": 22.78,
+     "inplace_time_us": 11762.0,
+     "inplace_algbw_gbyte": 22.82
+    },
+    {
+     "bytes": 1073741824,
+     "time_us": 47102.7,
+     "algbw_gbyte": 22.8,
+     "busbw_gbyte": 22.8,
+     "inplace_time_us": 47364.0,
+     "inplace_algbw_gbyte": 22.67
+    }
+   ],
+   "net": [
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.10<0>",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298369:2298397 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.12<0>",
+    "alphagpu06:2298369:2298397 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298369:2298397 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7",
+    "alphagpu06:2298369:2298397 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu06:2298369:2298397 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2",
+    "alphagpu06:2298369:2298397 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4",
+    "alphagpu04:2271005:2271027 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'"
+   ]
+  }
+ },
+ "mscclpp": {
+  "r1_all4_default_ch1_1G": {
+   "bytes": 1073741824,
+   "time_us_per_rank": [
+    67555.6201171875,
+    71314.5458984375,
+    71314.7900390625,
+    82636.93359375,
+    104981.025390625
+   ],
+   "gbyte_per_s": 10.227960910123546,
+   "status": "failed",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3"
+   ]
+  },
+  "r1_all4_default_ch1_1M": {
+   "bytes": 1048576,
+   "time_us_per_rank": [
+    81.55232429504395,
+    92.63392448425293,
+    107.91808128356934,
+    81.51424407958984,
+    92.65151977539062,
+    108.10463905334473,
+    183.36511611938477,
+    183.36576461791992
+   ],
+   "gbyte_per_s": 5.718493864898513,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3"
+   ]
+  },
+  "r1_all4_default_ch1_64M": {
+   "bytes": 67108864,
+   "time_us_per_rank": [
+    4229.6392822265625,
+    4229.661560058594,
+    4394.481506347656,
+    4395.893249511719,
+    5155.4144287109375,
+    5155.609130859375,
+    6548.279418945313,
+    6511.6790771484375
+   ],
+   "gbyte_per_s": 10.248320162673933,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3"
+   ]
+  },
+  "r1_all4_default_ch4_1G": {
+   "bytes": 1073741824,
+   "time_us_per_rank": [
+    64110.908203125,
+    68843.798828125,
+    68842.197265625,
+    73060.7373046875,
+    95000.009765625
+   ],
+   "gbyte_per_s": 11.302544353932529,
+   "status": "failed",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3"
+   ]
+  },
+  "r1_all4_default_ch4_1M": {
+   "bytes": 1048576,
+   "time_us_per_rank": [
+    173.63679885864258,
+    175.5344009399414,
+    185.18016815185547,
+    173.4761619567871,
+    179.39712524414062,
+    175.48320770263672,
+    185.1759910583496,
+    174.16608810424805
+   ],
+   "gbyte_per_s": 5.662463807356109,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3"
+   ]
+  },
+  "r1_all4_default_ch4_64M": {
+   "bytes": 67108864,
+   "time_us_per_rank": [
+    4025.9564208984375,
+    4262.24609375,
+    4025.9378051757812,
+    4262.590637207031,
+    4570.145568847656,
+    4570.9613037109375,
+    5956.7431640625,
+    5922.1630859375
+   ],
+   "gbyte_per_s": 11.266032822243043,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3"
+   ]
+  },
+  "r1_all4_nearest_ch1_1G": {
+   "bytes": 1073741824,
+   "time_us_per_rank": [
+    22389.0087890625,
+    22388.96240234375,
+    22389.03076171875,
+    22390.2197265625,
+    22389.04052734375,
+    22389.2431640625,
+    22390.18310546875,
+    22389.0869140625
+   ],
+   "gbyte_per_s": 47.95584130539697,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6"
+   ]
+  },
+  "r1_all4_nearest_ch1_1M": {
+   "bytes": 1048576,
+   "time_us_per_rank": [
+    45.84415912628174,
+    45.72415828704834,
+    45.2780818939209,
+    45.57568073272705,
+    45.7366418838501,
+    45.301761627197266,
+    45.59072017669678,
+    45.84640026092529
+   ],
+   "gbyte_per_s": 22.871501230898104,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6"
+   ]
+  },
+  "r1_all4_nearest_ch1_64M": {
+   "bytes": 67108864,
+   "time_us_per_rank": [
+    1421.2112426757812,
+    1421.6288757324219,
+    1421.5834045410156,
+    1421.5225219726562,
+    1421.2144470214844,
+    1421.6015625,
+    1421.5773010253906,
+    1421.5440368652344
+   ],
+   "gbyte_per_s": 47.205614028784815,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6"
+   ]
+  },
+  "r1_all4_nearest_ch4_1G": {
+   "bytes": 1073741824,
+   "time_us_per_rank": [
+    21864.462890625,
+    21864.4921875,
+    21865.2099609375,
+    21864.345703125,
+    21867.6953125,
+    21865.1708984375,
+    21864.5849609375,
+    21867.7294921875
+   ],
+   "gbyte_per_s": 49.101660251632744,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6"
+   ]
+  },
+  "r1_all4_nearest_ch4_1M": {
+   "bytes": 1048576,
+   "time_us_per_rank": [
+    177.3628807067871,
+    177.69664764404297,
+    181.99840545654297,
+    186.08800888061523,
+    177.36032485961914,
+    177.73439407348633,
+    186.41664505004883,
+    182.0207977294922
+   ],
+   "gbyte_per_s": 5.6249054354479995,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6"
+   ]
+  },
+  "r1_all4_nearest_ch4_64M": {
+   "bytes": 67108864,
+   "time_us_per_rank": [
+    1393.7440490722656,
+    1393.8265991210938,
+    1394.0963745117188,
+    1394.8982238769531,
+    1393.7910461425781,
+    1394.097900390625,
+    1393.7062072753906,
+    1394.89990234375
+   ],
+   "gbyte_per_s": 48.11016467005396,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6"
+   ]
+  },
+  "r1_pair_gpu0_nearest_ch1_1G": {
+   "bytes": 1073741824,
+   "time_us_per_rank": [
+    22383.46923828125,
+    22383.52294921875
+   ],
+   "gbyte_per_s": 47.97018889457152,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_2"
+   ]
+  },
+  "r1_pair_gpu0_nearest_ch1_1M": {
+   "bytes": 1048576,
+   "time_us_per_rank": [
+    44.878082275390625,
+    44.88639831542969
+   ],
+   "gbyte_per_s": 23.360662457953378,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_2"
+   ]
+  },
+  "r1_pair_gpu0_nearest_ch1_64M": {
+   "bytes": 67108864,
+   "time_us_per_rank": [
+    1420.3945922851562,
+    1420.3849792480469
+   ],
+   "gbyte_per_s": 47.246634396174414,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_2"
+   ]
+  },
+  "r1_pair_gpu0_nearest_ch4_1G": {
+   "bytes": 1073741824,
+   "time_us_per_rank": [
+    21825.703125,
+    21825.73974609375
+   ],
+   "gbyte_per_s": 49.19612514816009,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_2"
+   ]
+  },
+  "r1_pair_gpu0_nearest_ch4_1M": {
+   "bytes": 1048576,
+   "time_us_per_rank": [
+    48.41792106628418,
+    48.40799808502197
+   ],
+   "gbyte_per_s": 21.65677453529032,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_2"
+   ]
+  },
+  "r1_pair_gpu0_nearest_ch4_64M": {
+   "bytes": 67108864,
+   "time_us_per_rank": [
+    1390.8216857910156,
+    1390.8198547363281
+   ],
+   "gbyte_per_s": 48.25123499698131,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_2"
+   ]
+  },
+  "r2_all4_default_ch1_1G": {
+   "bytes": 1073741824,
+   "time_us_per_rank": [
+    67760.29296875,
+    70976.54296875,
+    70975.7421875,
+    82585.009765625,
+    104671.416015625
+   ],
+   "gbyte_per_s": 10.258214370957926,
+   "status": "failed",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3"
+   ]
+  },
+  "r2_all4_default_ch1_1M": {
+   "bytes": 1048576,
+   "time_us_per_rank": [
+    82.01727867126465,
+    93.28736305236816,
+    107.95071601867676,
+    81.99808120727539,
+    93.30880165100098,
+    108.32927703857422,
+    183.2918357849121,
+    183.26976776123047
+   ],
+   "gbyte_per_s": 5.7208003592177175,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3"
+   ]
+  },
+  "r2_all4_default_ch1_64M": {
+   "bytes": 67108864,
+   "time_us_per_rank": [
+    4218.162841796875,
+    4218.2769775390625,
+    4386.270446777344,
+    4391.63818359375,
+    5163.4930419921875,
+    5163.9892578125,
+    6546.1077880859375,
+    6513.5650634765625
+   ],
+   "gbyte_per_s": 10.251719979640365,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3"
+   ]
+  },
+  "r2_all4_default_ch4_1G": {
+   "bytes": 1073741824,
+   "time_us_per_rank": [
+    63562.5146484375,
+    68767.666015625,
+    68767.8759765625,
+    72731.787109375,
+    94810.859375
+   ],
+   "gbyte_per_s": 11.325093254909651,
+   "status": "failed",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3"
+   ]
+  },
+  "r2_all4_default_ch4_1M": {
+   "bytes": 1048576,
+   "time_us_per_rank": [
+    176.2704086303711,
+    185.2547264099121,
+    173.32096099853516,
+    179.73600387573242,
+    179.62879180908203,
+    185.2569580078125,
+    173.92831802368164,
+    179.74431991577148
+   ],
+   "gbyte_per_s": 5.6601166902232105,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3"
+   ]
+  },
+  "r2_all4_default_ch4_64M": {
+   "bytes": 67108864,
+   "time_us_per_rank": [
+    4048.4451293945312,
+    4048.2888793945312,
+    4574.207458496094,
+    4574.913330078125,
+    5960.05859375,
+    5924.378662109375,
+    6310.384521484375,
+    6305.7830810546875
+   ],
+   "gbyte_per_s": 10.634671115764933,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3"
+   ]
+  },
+  "r2_all4_nearest_ch1_1G": {
+   "bytes": 1073741824,
+   "time_us_per_rank": [
+    22559.228515625,
+    22559.2578125,
+    22559.20166015625,
+    22559.9609375,
+    22559.43359375,
+    22559.5068359375,
+    22559.99755859375,
+    22559.5263671875
+   ],
+   "gbyte_per_s": 47.5949441577391,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6"
+   ]
+  },
+  "r2_all4_nearest_ch1_1M": {
+   "bytes": 1048576,
+   "time_us_per_rank": [
+    45.738558769226074,
+    45.68319797515869,
+    45.75808048248291,
+    45.09791851043701,
+    45.09727954864502,
+    45.74624061584473,
+    45.689921379089355,
+    45.739197731018066
+   ],
+   "gbyte_per_s": 22.91564656872824,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6"
+   ]
+  },
+  "r2_all4_nearest_ch1_64M": {
+   "bytes": 67108864,
+   "time_us_per_rank": [
+    1421.4277648925781,
+    1420.9954833984375,
+    1421.5769958496094,
+    1421.4524841308594,
+    1421.5193176269531,
+    1421.0263061523438,
+    1421.5827941894531,
+    1421.5216064453125
+   ],
+   "gbyte_per_s": 47.20714422986781,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6"
+   ]
+  },
+  "r2_all4_nearest_ch4_1G": {
+   "bytes": 1073741824,
+   "time_us_per_rank": [
+    22289.70947265625,
+    22289.66064453125,
+    22289.9658203125,
+    22291.474609375,
+    22291.0205078125,
+    22290.05859375,
+    22291.4892578125,
+    22291.2841796875
+   ],
+   "gbyte_per_s": 48.16824087352915,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6"
+   ]
+  },
+  "r2_all4_nearest_ch4_1M": {
+   "bytes": 1048576,
+   "time_us_per_rank": [
+    178.8444709777832,
+    176.38879776000977,
+    179.24224853515625,
+    177.0262336730957,
+    178.58463287353516,
+    184.5337677001953,
+    179.15103912353516,
+    187.09983825683594
+   ],
+   "gbyte_per_s": 5.6043661489466245,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6"
+   ]
+  },
+  "r2_all4_nearest_ch4_64M": {
+   "bytes": 67108864,
+   "time_us_per_rank": [
+    1394.2997741699219,
+    1394.2828369140625,
+    1394.7145080566406,
+    1394.3379211425781,
+    1394.3814086914062,
+    1394.6861267089844,
+    1394.3385314941406,
+    1394.3878173828125
+   ],
+   "gbyte_per_s": 48.11655977789158,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6"
+   ]
+  },
+  "r2_pair_gpu0_nearest_ch1_1G": {
+   "bytes": 1073741824,
+   "time_us_per_rank": [
+    22383.857421875,
+    22383.88427734375
+   ],
+   "gbyte_per_s": 47.96941454378439,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_2"
+   ]
+  },
+  "r2_pair_gpu0_nearest_ch1_1M": {
+   "bytes": 1048576,
+   "time_us_per_rank": [
+    45.08927822113037,
+    45.08607864379883
+   ],
+   "gbyte_per_s": 23.255550795412855,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_2"
+   ]
+  },
+  "r2_pair_gpu0_nearest_ch1_64M": {
+   "bytes": 67108864,
+   "time_us_per_rank": [
+    1420.3488159179688,
+    1420.3372192382812
+   ],
+   "gbyte_per_s": 47.24815710613147,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_2"
+   ]
+  },
+  "r2_pair_gpu0_nearest_ch4_1G": {
+   "bytes": 1073741824,
+   "time_us_per_rank": [
+    21825.4296875,
+    21825.42236328125
+   ],
+   "gbyte_per_s": 49.19682404305471,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_2"
+   ]
+  },
+  "r2_pair_gpu0_nearest_ch4_1M": {
+   "bytes": 1048576,
+   "time_us_per_rank": [
+    49.633917808532715,
+    49.72447872161865
+   ],
+   "gbyte_per_s": 21.087722324258614,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_2"
+   ]
+  },
+  "r2_pair_gpu0_nearest_ch4_64M": {
+   "bytes": 67108864,
+   "time_us_per_rank": [
+    1392.9107666015625,
+    1392.9139709472656
+   ],
+   "gbyte_per_s": 48.178757195149615,
+   "status": "ok",
+   "ib_devices": [
+    "mlx5_0",
+    "mlx5_2"
+   ]
+  }
+ },
+ "errors": [
+  "perftest dmabuf_attempt_gpu0: no result: making it the current CUDA Ctx | destroying current CUDA Ctx | srun: error: alphagpu06: task 0: Exited with exit code 1",
+  "perftest r1_write_all4_bidir_gpu2: no result: Couldn't connect to alphagpu04:18517 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r1_write_all4_bidir_gpu3: no result: srun: error: alphagpu06: task 0: Exited with exit code 1 |  WARNING: BW peak won't be measured in this run. | Perftest doesn't supports CUDA tests with inline messages: inline size set to 0",
+  "perftest r1_write_all4_gpu2: no result: srun: error: alphagpu06: task 0: Exited with exit code 1 |  WARNING: BW peak won't be measured in this run. | Perftest doesn't supports CUDA tests with inline messages: inline size set to 0",
+  "perftest r1_write_all4_gpu3: no result: Couldn't connect to alphagpu04:18518 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r1_write_alone_gpu2: no result: Couldn't connect to alphagpu04:18515 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r1_write_alone_gpu3: no result: Couldn't connect to alphagpu04:18515 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r1_write_farnic_gpu0: no result: Couldn't connect to alphagpu04:18515 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r2_write_all4_bidir_gpu2: no result: Couldn't connect to alphagpu04:18517 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r2_write_all4_bidir_gpu3: no result: Couldn't connect to alphagpu04:18518 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r2_write_all4_gpu2: no result: Couldn't connect to alphagpu04:18517 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r2_write_all4_gpu3: no result: Couldn't connect to alphagpu04:18518 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r2_write_alone_gpu2: no result: Couldn't connect to alphagpu04:18515 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r2_write_alone_gpu3: no result: Couldn't connect to alphagpu04:18515 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r2_write_farnic_gpu0: no result: Couldn't connect to alphagpu04:18515 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r3_write_all4_bidir_gpu2: no result: Couldn't connect to alphagpu04:18517 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r3_write_all4_bidir_gpu3: no result: Couldn't connect to alphagpu04:18518 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r3_write_all4_gpu2: no result: Couldn't connect to alphagpu04:18517 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r3_write_all4_gpu3: no result: Couldn't connect to alphagpu04:18518 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r3_write_alone_gpu2: no result: Couldn't connect to alphagpu04:18515 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r3_write_alone_gpu3: no result: Couldn't connect to alphagpu04:18515 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "perftest r3_write_farnic_gpu0: no result: Couldn't connect to alphagpu04:18515 | Unable to open file descriptor for socket connection |  Unable to init the socket connection",
+  "mscclpp mscclpp_r1_all4_default_ch1_1G: failed",
+  "mscclpp mscclpp_r1_all4_default_ch4_1G: failed",
+  "mscclpp mscclpp_r2_all4_default_ch1_1G: failed",
+  "mscclpp mscclpp_r2_all4_default_ch4_1G: failed"
+ ]
+}

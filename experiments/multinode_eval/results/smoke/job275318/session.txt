@@ -1,0 +1,8 @@
+job=275318 nodes=alphagpu[05-06] gpus_per_node=4 start_utc=2026-12-14T00:22:10Z
+probe_rdma exit=1 utc=2026-12-14T00:22:21Z
+nccl_allreduce_2nodes exit=0 utc=2026-12-14T00:22:44Z
+plan_allgather exit=0 utc=2026-12-14T00:23:13Z
+mscclpp_allgather_2nodes exit=134 utc=2026-12-14T00:24:20Z
+plan_sendrecv exit=0 utc=2026-12-14T00:24:45Z
+mscclpp_sendrecv_2nodes exit=134 utc=2026-12-14T00:25:44Z
+end_utc=2026-12-14T00:25:44Z

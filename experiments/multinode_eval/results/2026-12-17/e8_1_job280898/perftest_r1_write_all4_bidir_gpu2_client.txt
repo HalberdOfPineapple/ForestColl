@@ -1,0 +1,6 @@
+ WARNING: BW peak won't be measured in this run.
+Perftest doesn't supports CUDA tests with inline messages: inline size set to 0
+srun: error: alphagpu06: task 0: Exited with exit code 1
+Couldn't connect to alphagpu04:18517
+Unable to open file descriptor for socket connection
+ Unable to init the socket connection

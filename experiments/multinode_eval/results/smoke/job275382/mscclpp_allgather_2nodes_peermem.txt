@@ -1,0 +1,393 @@
+[alphagpu05:1012048] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu05:1012021] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu06:1113392] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu06:1113436] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu06:1113487] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu06:1113489] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu05:1012235] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu05:1012236] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[1797208462.367162] [alphagpu06:1113489:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113392/fd/78 flags=0x0) failed: Permission denied
+[1797208462.371011] [alphagpu06:1113489:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113392/fd/78 flags=0x0) failed: Permission denied
+[1797208462.391780] [alphagpu05:1012021:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012235/fd/78 flags=0x0) failed: Permission denied
+[1797208462.395653] [alphagpu05:1012021:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012235/fd/78 flags=0x0) failed: Permission denied
+[1797208462.394811] [alphagpu06:1113436:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113487/fd/78 flags=0x0) failed: Permission denied
+[1797208462.398262] [alphagpu06:1113392:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113436/fd/78 flags=0x0) failed: Permission denied
+[1797208462.398698] [alphagpu06:1113436:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113487/fd/78 flags=0x0) failed: Permission denied
+[1797208462.399948] [alphagpu06:1113487:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113489/fd/78 flags=0x0) failed: Permission denied
+[1797208462.401774] [alphagpu06:1113489:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113436/fd/78 flags=0x0) failed: Permission denied
+[1797208462.402073] [alphagpu06:1113392:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113436/fd/78 flags=0x0) failed: Permission denied
+[1797208462.403794] [alphagpu06:1113487:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113489/fd/78 flags=0x0) failed: Permission denied
+[1797208462.405302] [alphagpu06:1113489:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113436/fd/78 flags=0x0) failed: Permission denied
+[1797208462.408246] [alphagpu05:1012235:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012236/fd/78 flags=0x0) failed: Permission denied
+[1797208462.410113] [alphagpu05:1012236:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012048/fd/78 flags=0x0) failed: Permission denied
+[1797208462.412206] [alphagpu05:1012235:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012236/fd/78 flags=0x0) failed: Permission denied
+[1797208462.413997] [alphagpu05:1012236:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012048/fd/78 flags=0x0) failed: Permission denied
+[1797208462.415210] [alphagpu05:1012048:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012021/fd/78 flags=0x0) failed: Permission denied
+[1797208462.419120] [alphagpu05:1012048:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012021/fd/78 flags=0x0) failed: Permission denied
+[1797208462.425891] [alphagpu06:1113436:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113489/fd/78 flags=0x0) failed: Permission denied
+[1797208462.427666] [alphagpu05:1012021:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012236/fd/78 flags=0x0) failed: Permission denied
+[1797208462.428817] [alphagpu06:1113392:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113487/fd/78 flags=0x0) failed: Permission denied
+[1797208462.429817] [alphagpu06:1113436:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113489/fd/78 flags=0x0) failed: Permission denied
+[1797208462.431235] [alphagpu05:1012021:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012236/fd/78 flags=0x0) failed: Permission denied
+[1797208462.431626] [alphagpu06:1113487:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113392/fd/78 flags=0x0) failed: Permission denied
+[1797208462.432334] [alphagpu06:1113392:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113487/fd/78 flags=0x0) failed: Permission denied
+[1797208462.435194] [alphagpu06:1113487:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113392/fd/78 flags=0x0) failed: Permission denied
+[1797208462.442672] [alphagpu05:1012235:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012048/fd/78 flags=0x0) failed: Permission denied
+[1797208462.444990] [alphagpu05:1012236:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012021/fd/78 flags=0x0) failed: Permission denied
+[1797208462.446409] [alphagpu05:1012235:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012048/fd/78 flags=0x0) failed: Permission denied
+[1797208462.448538] [alphagpu05:1012236:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012021/fd/78 flags=0x0) failed: Permission denied
+[1797208462.448513] [alphagpu06:1113489:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113487/fd/78 flags=0x0) failed: Permission denied
+[1797208462.450729] [alphagpu05:1012048:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012235/fd/78 flags=0x0) failed: Permission denied
+[1797208462.452042] [alphagpu06:1113489:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113487/fd/78 flags=0x0) failed: Permission denied
+[1797208462.454270] [alphagpu05:1012048:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012235/fd/78 flags=0x0) failed: Permission denied
+[1797208462.456330] [alphagpu06:1113392:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113489/fd/78 flags=0x0) failed: Permission denied
+[1797208462.459908] [alphagpu06:1113392:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113489/fd/78 flags=0x0) failed: Permission denied
+[1797208462.468716] [alphagpu06:1113436:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113392/fd/78 flags=0x0) failed: Permission denied
+[1797208462.472250] [alphagpu06:1113436:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113392/fd/78 flags=0x0) failed: Permission denied
+[1797208462.478745] [alphagpu05:1012021:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012048/fd/78 flags=0x0) failed: Permission denied
+[1797208462.482252] [alphagpu05:1012021:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012048/fd/78 flags=0x0) failed: Permission denied
+[1797208462.492031] [alphagpu05:1012236:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012235/fd/78 flags=0x0) failed: Permission denied
+[1797208462.495530] [alphagpu05:1012236:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012235/fd/78 flags=0x0) failed: Permission denied
+[1797208464.198029] [alphagpu06:1113489:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113392/fd/223 flags=0x0) failed: Permission denied
+[1797208464.199452] [alphagpu05:1012021:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012235/fd/223 flags=0x0) failed: Permission denied
+[1797208464.198414] [alphagpu06:1113487:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113489/fd/223 flags=0x0) failed: Permission denied
+[1797208464.200229] [alphagpu05:1012236:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012048/fd/223 flags=0x0) failed: Permission denied
+[1797208464.200077] [alphagpu05:1012048:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012021/fd/223 flags=0x0) failed: Permission denied
+[1797208464.198814] [alphagpu06:1113436:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113487/fd/223 flags=0x0) failed: Permission denied
+[1797208464.199253] [alphagpu06:1113392:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113436/fd/223 flags=0x0) failed: Permission denied
+[1797208464.200756] [alphagpu05:1012021:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012235/fd/223 flags=0x0) failed: Permission denied
+[1797208464.200579] [alphagpu05:1012235:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012236/fd/223 flags=0x0) failed: Permission denied
+[1797208464.199645] [alphagpu06:1113489:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113392/fd/223 flags=0x0) failed: Permission denied
+[1797208464.200057] [alphagpu06:1113487:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113489/fd/223 flags=0x0) failed: Permission denied
+[1797208464.201838] [alphagpu05:1012236:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012048/fd/223 flags=0x0) failed: Permission denied
+[1797208464.201729] [alphagpu05:1012048:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012021/fd/223 flags=0x0) failed: Permission denied
+[1797208464.200433] [alphagpu06:1113436:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113487/fd/223 flags=0x0) failed: Permission denied
+[1797208464.203845] [alphagpu05:1012235:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1012236/fd/223 flags=0x0) failed: Permission denied
+[1797208464.202864] [alphagpu06:1113392:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1113436/fd/223 flags=0x0) failed: Permission denied
+2026-12-14 00:34:24 MSCCLPP 1012021 INFO ENV env.cpp:43 MSCCLPP_LOG_LEVEL=INFO
+2026-12-14 00:34:25 MSCCLPP 1012021 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 1
+2026-12-14 00:34:32 MSCCLPP 1012021 INFO EXEC executor.cc:530 Starting execution with plan: allgather_2nodes, collective: allgather
+2026-12-14 00:34:32 MSCCLPP 1012021 INFO CONN connection.cc:96 CudaIpc transport selected: fabric handles NOT available (CudaIpc is restricted to intra-node ranks on this system)
+2026-12-14 00:34:32 MSCCLPP 1012021 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:32 MSCCLPP 1012021 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:32 MSCCLPP 1012021 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:32 MSCCLPP 1012021 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:32 MSCCLPP 1012021 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de000008
+2026-12-14 00:34:33 MSCCLPP 1012021 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de200008
+2026-12-14 00:34:33 MSCCLPP 1012021 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de400010
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+2026-12-14 00:34:24 MSCCLPP 1012236 INFO ENV env.cpp:43 MSCCLPP_LOG_LEVEL=INFO
+2026-12-14 00:34:25 MSCCLPP 1012236 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 1
+2026-12-14 00:34:32 MSCCLPP 1012236 INFO EXEC executor.cc:530 Starting execution with plan: allgather_2nodes, collective: allgather
+2026-12-14 00:34:32 MSCCLPP 1012236 INFO CONN connection.cc:96 CudaIpc transport selected: fabric handles NOT available (CudaIpc is restricted to intra-node ranks on this system)
+2026-12-14 00:34:32 MSCCLPP 1012236 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550cbe00000: error=1 (invalid argument)
+2026-12-14 00:34:32 MSCCLPP 1012236 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550cbe00000: error=1 (invalid argument)
+2026-12-14 00:34:32 MSCCLPP 1012236 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550cbe00000: error=1 (invalid argument)
+2026-12-14 00:34:32 MSCCLPP 1012236 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550cbe00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1012236 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550d6000000
+2026-12-14 00:34:33 MSCCLPP 1012236 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550d6200000
+2026-12-14 00:34:33 MSCCLPP 1012236 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550d6400000
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+2026-12-14 00:34:24 MSCCLPP 1012235 INFO ENV env.cpp:43 MSCCLPP_LOG_LEVEL=INFO
+2026-12-14 00:34:25 MSCCLPP 1012235 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 1
+2026-12-14 00:34:32 MSCCLPP 1012235 INFO EXEC executor.cc:530 Starting execution with plan: allgather_2nodes, collective: allgather
+2026-12-14 00:34:32 MSCCLPP 1012235 INFO CONN connection.cc:96 CudaIpc transport selected: fabric handles NOT available (CudaIpc is restricted to intra-node ranks on this system)
+2026-12-14 00:34:32 MSCCLPP 1012235 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:32 MSCCLPP 1012235 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:32 MSCCLPP 1012235 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:32 MSCCLPP 1012235 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:32 MSCCLPP 1012235 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de000010
+2026-12-14 00:34:33 MSCCLPP 1012235 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de200010
+2026-12-14 00:34:33 MSCCLPP 1012235 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de400010
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+2026-12-14 00:34:24 MSCCLPP 1012048 INFO ENV env.cpp:43 MSCCLPP_LOG_LEVEL=INFO
+2026-12-14 00:34:25 MSCCLPP 1012048 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 1
+2026-12-14 00:34:32 MSCCLPP 1012048 INFO EXEC executor.cc:530 Starting execution with plan: allgather_2nodes, collective: allgather
+2026-12-14 00:34:32 MSCCLPP 1012048 INFO CONN connection.cc:96 CudaIpc transport selected: fabric handles NOT available (CudaIpc is restricted to intra-node ranks on this system)
+2026-12-14 00:34:33 MSCCLPP 1012048 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1012048 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1012048 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1012048 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1012048 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de000000
+2026-12-14 00:34:33 MSCCLPP 1012048 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de200008
+2026-12-14 00:34:33 MSCCLPP 1012048 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de400008
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+2026-12-14 00:34:24 MSCCLPP 1113436 INFO ENV env.cpp:43 MSCCLPP_LOG_LEVEL=INFO
+2026-12-14 00:34:25 MSCCLPP 1113436 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 1
+2026-12-14 00:34:32 MSCCLPP 1113436 INFO EXEC executor.cc:530 Starting execution with plan: allgather_2nodes, collective: allgather
+2026-12-14 00:34:33 MSCCLPP 1113436 INFO CONN connection.cc:96 CudaIpc transport selected: fabric handles NOT available (CudaIpc is restricted to intra-node ranks on this system)
+2026-12-14 00:34:33 MSCCLPP 1113436 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550cbe00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113436 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550cbe00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113436 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550cbe00000: error=1 (invalid argument)
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+2026-12-14 00:34:33 MSCCLPP 1113436 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550cbe00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113436 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550d6000000
+2026-12-14 00:34:33 MSCCLPP 1113436 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550d6200000
+2026-12-14 00:34:33 MSCCLPP 1113436 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550d6400000
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+2026-12-14 00:34:24 MSCCLPP 1113487 INFO ENV env.cpp:43 MSCCLPP_LOG_LEVEL=INFO
+2026-12-14 00:34:25 MSCCLPP 1113487 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 1
+2026-12-14 00:34:33 MSCCLPP 1113487 INFO EXEC executor.cc:530 Starting execution with plan: allgather_2nodes, collective: allgather
+2026-12-14 00:34:33 MSCCLPP 1113487 INFO CONN connection.cc:96 CudaIpc transport selected: fabric handles NOT available (CudaIpc is restricted to intra-node ranks on this system)
+2026-12-14 00:34:33 MSCCLPP 1113487 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113487 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113487 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113487 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113487 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de000000
+2026-12-14 00:34:33 MSCCLPP 1113487 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de200008
+2026-12-14 00:34:33 MSCCLPP 1113487 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de400008
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+2026-12-14 00:34:24 MSCCLPP 1113392 INFO ENV env.cpp:43 MSCCLPP_LOG_LEVEL=INFO
+2026-12-14 00:34:25 MSCCLPP 1113392 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 1
+2026-12-14 00:34:32 MSCCLPP 1113392 INFO EXEC executor.cc:530 Starting execution with plan: allgather_2nodes, collective: allgather
+2026-12-14 00:34:32 MSCCLPP 1113392 INFO CONN connection.cc:96 CudaIpc transport selected: fabric handles NOT available (CudaIpc is restricted to intra-node ranks on this system)
+2026-12-14 00:34:33 MSCCLPP 1113392 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113392 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113392 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113392 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113392 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de000010
+2026-12-14 00:34:33 MSCCLPP 1113392 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de200010
+2026-12-14 00:34:33 MSCCLPP 1113392 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de400010
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+2026-12-14 00:34:24 MSCCLPP 1113489 INFO ENV env.cpp:43 MSCCLPP_LOG_LEVEL=INFO
+2026-12-14 00:34:25 MSCCLPP 1113489 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 1
+2026-12-14 00:34:32 MSCCLPP 1113489 INFO EXEC executor.cc:530 Starting execution with plan: allgather_2nodes, collective: allgather
+2026-12-14 00:34:32 MSCCLPP 1113489 INFO CONN connection.cc:96 CudaIpc transport selected: fabric handles NOT available (CudaIpc is restricted to intra-node ranks on this system)
+2026-12-14 00:34:33 MSCCLPP 1113489 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113489 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113489 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113489 WARN GPU gpu_ipc_mem.cc:280 Failed to create runtime CUDA IPC handle for pointer 0x1550d3e00000: error=1 (invalid argument)
+2026-12-14 00:34:33 MSCCLPP 1113489 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de000008
+2026-12-14 00:34:33 MSCCLPP 1113489 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de200008
+2026-12-14 00:34:33 MSCCLPP 1113489 INFO GPU registered_memory.cc:185 Opened CUDA IPC handle at pointer 0x1550de400010
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1113489.sock (System failure: No such file or directory)')
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1012021.sock (System failure: No such file or directory)')
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1012236.sock (System failure: No such file or directory)')
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1113392.sock (System failure: No such file or directory)')
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1113487.sock (System failure: No such file or directory)')
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1113436.sock (System failure: No such file or directory)')
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1012048.sock (System failure: No such file or directory)')
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1012235.sock (System failure: No such file or directory)')
+terminate called without an active exception
+[alphagpu05:1012021] *** Process received signal ***
+[alphagpu05:1012021] Signal: Aborted (6)
+[alphagpu05:1012021] Signal code:  (-6)
+terminate called without an active exception
+[alphagpu05:1012048] *** Process received signal ***
+[alphagpu05:1012048] Signal: Aborted (6)
+[alphagpu05:1012048] Signal code:  (-6)
+[alphagpu05:1012021] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu05:1012021] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu05:1012021] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu05:1012021] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu05:1012021] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550cd14ff5]
+[alphagpu05:1012021] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550cd2a0da]
+[alphagpu05:1012021] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550cd14a55]
+[alphagpu05:1012021] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14514c)[0x1554c19b814c]
+[alphagpu05:1012021] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu05:1012021] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu05:1012021] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu05:1012021] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu05:1012021] [12] python(_start+0x25)[0x657ce5]
+[alphagpu05:1012021] *** End of error message ***
+[alphagpu05:1012048] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu05:1012048] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu05:1012048] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu05:1012048] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu05:1012048] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550c114ff5]
+[alphagpu05:1012048] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550c12a0da]
+[alphagpu05:1012048] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550c114a55]
+[alphagpu05:1012048] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14514c)[0x1554c15b814c]
+[alphagpu05:1012048] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu05:1012048] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu05:1012048] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu05:1012048] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu05:1012048] [12] python(_start+0x25)[0x657ce5]
+[alphagpu05:1012048] *** End of error message ***
+terminate called without an active exception
+[alphagpu05:1012236] *** Process received signal ***
+[alphagpu05:1012236] Signal: Aborted (6)
+[alphagpu05:1012236] Signal code:  (-6)
+terminate called without an active exception
+[alphagpu05:1012235] *** Process received signal ***
+[alphagpu05:1012235] Signal: Aborted (6)
+[alphagpu05:1012235] Signal code:  (-6)
+[alphagpu05:1012236] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu05:1012236] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu05:1012236] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu05:1012236] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu05:1012236] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550c914ff5]
+[alphagpu05:1012236] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550c92a0da]
+[alphagpu05:1012236] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550c914a55]
+[alphagpu05:1012236] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14514c)[0x1554c17b814c]
+[alphagpu05:1012236] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu05:1012236] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu05:1012236] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu05:1012236] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu05:1012235] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu05:1012236] [12] python(_start+0x25)[0x657ce5]
+[alphagpu05:1012236] *** End of error message ***
+[alphagpu05:1012235] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu05:1012235] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu05:1012235] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu05:1012235] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550cf14ff5]
+[alphagpu05:1012235] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550cf2a0da]
+[alphagpu05:1012235] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550cf14a55]
+[alphagpu05:1012235] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14514c)[0x1554c1bb814c]
+[alphagpu05:1012235] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu05:1012235] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu05:1012235] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu05:1012235] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu05:1012235] [12] python(_start+0x25)[0x657ce5]
+[alphagpu05:1012235] *** End of error message ***
+terminate called without an active exception
+[alphagpu06:1113487] *** Process received signal ***
+[alphagpu06:1113487] Signal: Aborted (6)
+[alphagpu06:1113487] Signal code:  (-6)
+terminate called without an active exception
+[alphagpu06:1113392] *** Process received signal ***
+[alphagpu06:1113392] Signal: Aborted (6)
+[alphagpu06:1113392] Signal code:  (-6)
+[alphagpu06:1113487] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu06:1113487] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu06:1113487] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu06:1113487] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu06:1113487] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550c914ff5]
+[alphagpu06:1113487] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550c92a0da]
+[alphagpu06:1113487] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550c914a55]
+[alphagpu06:1113487] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14514c)[0x1554c17b814c]
+[alphagpu06:1113487] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu06:1113487] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu06:1113487] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu06:1113487] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu06:1113487] [12] python(_start+0x25)[0x657ce5]
+[alphagpu06:1113487] *** End of error message ***
+terminate called without an active exception
+[alphagpu06:1113436] *** Process received signal ***
+[alphagpu06:1113436] Signal: Aborted (6)
+[alphagpu06:1113436] Signal code:  (-6)
+[alphagpu06:1113392] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu06:1113392] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu06:1113392] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu06:1113392] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+terminate called without an active exception
+[alphagpu06:1113489] *** Process received signal ***
+[alphagpu06:1113489] Signal: Aborted (6)
+[alphagpu06:1113489] Signal code:  (-6)
+[alphagpu06:1113392] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550d514ff5]
+[alphagpu06:1113392] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550d52a0da]
+[alphagpu06:1113392] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550d514a55]
+[alphagpu06:1113392] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14514c)[0x1554c1db814c]
+[alphagpu06:1113392] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu06:1113392] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu06:1113392] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu06:1113392] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu06:1113392] [12] python(_start+0x25)[0x657ce5]
+[alphagpu06:1113392] *** End of error message ***
+[alphagpu06:1113436] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu06:1113436] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu06:1113436] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu06:1113436] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu06:1113436] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550cf14ff5]
+[alphagpu06:1113436] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550cf2a0da]
+[alphagpu06:1113436] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550cf14a55]
+[alphagpu06:1113436] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14514c)[0x1554c1bb814c]
+[alphagpu06:1113436] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu06:1113436] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu06:1113436] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu06:1113436] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu06:1113436] [12] python(_start+0x25)[0x657ce5]
+[alphagpu06:1113436] *** End of error message ***
+[alphagpu06:1113489] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu06:1113489] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu06:1113489] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu06:1113489] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu06:1113489] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550bf14ff5]
+[alphagpu06:1113489] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550bf2a0da]
+[alphagpu06:1113489] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550bf14a55]
+[alphagpu06:1113489] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x14514c)[0x1554c15b814c]
+[alphagpu06:1113489] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu06:1113489] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu06:1113489] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu06:1113489] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu06:1113489] [12] python(_start+0x25)[0x657ce5]
+[alphagpu06:1113489] *** End of error message ***
+srun: error: alphagpu05: tasks 1,3: Aborted (core dumped)
+srun: error: alphagpu06: task 4: Aborted (core dumped)
+srun: error: alphagpu05: task 0: Aborted (core dumped)
+srun: error: alphagpu06: task 7: Aborted (core dumped)
+srun: error: alphagpu06: task 6: Aborted (core dumped)
+srun: error: alphagpu06: task 5: Aborted (core dumped)
+srun: error: alphagpu05: task 2: Aborted (core dumped)

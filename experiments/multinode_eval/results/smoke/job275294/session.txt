@@ -1,0 +1,7 @@
+job=275294 node=alphagpu24 gpus=4 visible=0,1,2,3 start_utc=2026-12-14T00:08:57Z
+in_image_gpus exit=0 utc=2026-12-14T00:09:00Z
+symm_mem_check exit=0 utc=2026-12-14T00:09:15Z
+nccl_allreduce_pmix exit=0 utc=2026-12-14T00:09:24Z
+mscclpp_plan exit=0 utc=2026-12-14T00:09:31Z
+mscclpp_executor exit=134 utc=2026-12-14T00:09:55Z
+end_utc=2026-12-14T00:09:56Z

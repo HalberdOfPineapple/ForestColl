@@ -1,0 +1,330 @@
+# host=alphagpu24 label=after utc_ns=1797206996397732333
+## nvlink data
+GPU 0: NVIDIA H200 (UUID: GPU-4d794ccc-1fd3-e6e5-12a6-1a742b3d29ff)
+	 Link 0: Data Tx: 91689614917 KiB
+	 Link 0: Data Rx: 90579126709 KiB
+	 Link 1: Data Tx: 91689486250 KiB
+	 Link 1: Data Rx: 90588837726 KiB
+	 Link 2: Data Tx: 90123997679 KiB
+	 Link 2: Data Rx: 90397271468 KiB
+	 Link 3: Data Tx: 90128958575 KiB
+	 Link 3: Data Rx: 90398205188 KiB
+	 Link 4: Data Tx: 90599157969 KiB
+	 Link 4: Data Rx: 90110290112 KiB
+	 Link 5: Data Tx: 90598266811 KiB
+	 Link 5: Data Rx: 90108064789 KiB
+	 Link 6: Data Tx: 90411881538 KiB
+	 Link 6: Data Rx: 91173612608 KiB
+	 Link 7: Data Tx: 90412815655 KiB
+	 Link 7: Data Rx: 90579291428 KiB
+	 Link 8: Data Tx: 90773905555 KiB
+	 Link 8: Data Rx: 90265657853 KiB
+	 Link 9: Data Tx: 90774907932 KiB
+	 Link 9: Data Rx: 90271436326 KiB
+	 Link 10: Data Tx: 91185506962 KiB
+	 Link 10: Data Rx: 91673024578 KiB
+	 Link 11: Data Tx: 91187187164 KiB
+	 Link 11: Data Rx: 91173858135 KiB
+	 Link 12: Data Tx: 90286267938 KiB
+	 Link 12: Data Rx: 91468001084 KiB
+	 Link 13: Data Tx: 90280312769 KiB
+	 Link 13: Data Rx: 91471390147 KiB
+	 Link 14: Data Tx: 91490090696 KiB
+	 Link 14: Data Rx: 90584676978 KiB
+	 Link 15: Data Tx: 91480358111 KiB
+	 Link 15: Data Rx: 91677884278 KiB
+	 Link 16: Data Tx: 90600856916 KiB
+	 Link 16: Data Rx: 90764089029 KiB
+	 Link 17: Data Tx: 90600160527 KiB
+	 Link 17: Data Rx: 90761599054 KiB
+GPU 1: NVIDIA H200 (UUID: GPU-6e1c2366-2e7c-61d3-9ed7-8e3df7e05359)
+	 Link 0: Data Tx: 91685937646 KiB
+	 Link 0: Data Rx: 90783800410 KiB
+	 Link 1: Data Tx: 91685805352 KiB
+	 Link 1: Data Rx: 90781305997 KiB
+	 Link 2: Data Tx: 90120388737 KiB
+	 Link 2: Data Rx: 91198278805 KiB
+	 Link 3: Data Tx: 90125351956 KiB
+	 Link 3: Data Rx: 91695982513 KiB
+	 Link 4: Data Tx: 90595472177 KiB
+	 Link 4: Data Rx: 90604850075 KiB
+	 Link 5: Data Tx: 90594582132 KiB
+	 Link 5: Data Rx: 90605736199 KiB
+	 Link 6: Data Tx: 90408398628 KiB
+	 Link 6: Data Rx: 90135713949 KiB
+	 Link 7: Data Tx: 90409333725 KiB
+	 Link 7: Data Rx: 90133682228 KiB
+	 Link 8: Data Tx: 90770281594 KiB
+	 Link 8: Data Rx: 91495476310 KiB
+	 Link 9: Data Tx: 90771284767 KiB
+	 Link 9: Data Rx: 91492164422 KiB
+	 Link 10: Data Tx: 91181626451 KiB
+	 Link 10: Data Rx: 91699599299 KiB
+	 Link 11: Data Tx: 91183304230 KiB
+	 Link 11: Data Rx: 91193817951 KiB
+	 Link 12: Data Tx: 90282428936 KiB
+	 Link 12: Data Rx: 90292639865 KiB
+	 Link 13: Data Tx: 90276470146 KiB
+	 Link 13: Data Rx: 90290180990 KiB
+	 Link 14: Data Tx: 91486319891 KiB
+	 Link 14: Data Rx: 90418363236 KiB
+	 Link 15: Data Tx: 91476584906 KiB
+	 Link 15: Data Rx: 90422791580 KiB
+	 Link 16: Data Tx: 90597423737 KiB
+	 Link 16: Data Rx: 90604877863 KiB
+	 Link 17: Data Tx: 90596724620 KiB
+	 Link 17: Data Rx: 90612567256 KiB
+GPU 2: NVIDIA H200 (UUID: GPU-9f2f576f-b528-0216-9cef-44eb4d3229f7)
+	 Link 0: Data Tx: 91906683340 KiB
+	 Link 0: Data Rx: 90824227904 KiB
+	 Link 1: Data Tx: 91906406555 KiB
+	 Link 1: Data Rx: 90825120295 KiB
+	 Link 2: Data Tx: 90343274941 KiB
+	 Link 2: Data Rx: 90825865652 KiB
+	 Link 3: Data Tx: 90348385977 KiB
+	 Link 3: Data Rx: 90821672537 KiB
+	 Link 4: Data Tx: 90816955126 KiB
+	 Link 4: Data Rx: 91907248638 KiB
+	 Link 5: Data Tx: 90816063264 KiB
+	 Link 5: Data Rx: 91910695596 KiB
+	 Link 6: Data Tx: 90632134894 KiB
+	 Link 6: Data Rx: 91702947489 KiB
+	 Link 7: Data Tx: 90633065392 KiB
+	 Link 7: Data Rx: 90992471986 KiB
+	 Link 8: Data Tx: 90991522148 KiB
+	 Link 8: Data Rx: 90631090532 KiB
+	 Link 9: Data Tx: 90992525801 KiB
+	 Link 9: Data Rx: 90623818819 KiB
+	 Link 10: Data Tx: 91401568004 KiB
+	 Link 10: Data Rx: 91404581608 KiB
+	 Link 11: Data Tx: 91403246765 KiB
+	 Link 11: Data Rx: 91706014724 KiB
+	 Link 12: Data Tx: 90502772287 KiB
+	 Link 12: Data Rx: 90504215054 KiB
+	 Link 13: Data Tx: 90496811606 KiB
+	 Link 13: Data Rx: 90506677316 KiB
+	 Link 14: Data Tx: 91706589142 KiB
+	 Link 14: Data Rx: 90351760964 KiB
+	 Link 15: Data Tx: 91696857823 KiB
+	 Link 15: Data Rx: 90345699218 KiB
+	 Link 16: Data Tx: 90820677827 KiB
+	 Link 16: Data Rx: 91410574241 KiB
+	 Link 17: Data Tx: 90819980611 KiB
+	 Link 17: Data Rx: 90993644691 KiB
+GPU 3: NVIDIA H200 (UUID: GPU-d3ce4da5-f11e-fcec-ddc3-d236d79c30f3)
+	 Link 0: Data Tx: 91898523518 KiB
+	 Link 0: Data Rx: 90628321638 KiB
+	 Link 1: Data Tx: 91898246967 KiB
+	 Link 1: Data Rx: 90620398232 KiB
+	 Link 2: Data Tx: 90333043183 KiB
+	 Link 2: Data Rx: 91690350706 KiB
+	 Link 3: Data Tx: 90338154005 KiB
+	 Link 3: Data Rx: 91695486685 KiB
+	 Link 4: Data Tx: 90809662123 KiB
+	 Link 4: Data Rx: 90812766597 KiB
+	 Link 5: Data Tx: 90808769223 KiB
+	 Link 5: Data Rx: 90810615088 KiB
+	 Link 6: Data Tx: 90623114017 KiB
+	 Link 6: Data Rx: 90338548246 KiB
+	 Link 7: Data Tx: 90624042823 KiB
+	 Link 7: Data Rx: 90336666321 KiB
+	 Link 8: Data Tx: 90983101984 KiB
+	 Link 8: Data Rx: 90490431407 KiB
+	 Link 9: Data Tx: 90984105834 KiB
+	 Link 9: Data Rx: 90492895499 KiB
+	 Link 10: Data Tx: 91395482684 KiB
+	 Link 10: Data Rx: 91395007517 KiB
+	 Link 11: Data Tx: 91397162251 KiB
+	 Link 11: Data Rx: 91391575635 KiB
+	 Link 12: Data Tx: 90495338432 KiB
+	 Link 12: Data Rx: 90806159387 KiB
+	 Link 13: Data Tx: 90489378664 KiB
+	 Link 13: Data Rx: 90810548427 KiB
+	 Link 14: Data Tx: 91700442209 KiB
+	 Link 14: Data Rx: 90985040415 KiB
+	 Link 15: Data Tx: 91690711745 KiB
+	 Link 15: Data Rx: 90982547707 KiB
+	 Link 16: Data Tx: 90809086674 KiB
+	 Link 16: Data Rx: 91899811492 KiB
+	 Link 17: Data Tx: 90808390037 KiB
+	 Link 17: Data Rx: 91900093236 KiB
+## nvlink raw
+GPU 0: NVIDIA H200 (UUID: GPU-4d794ccc-1fd3-e6e5-12a6-1a742b3d29ff)
+	 Link 0: Raw Tx: 128322831965 KiB
+	 Link 0: Raw Rx: 131619543781 KiB
+	 Link 1: Raw Tx: 128329083350 KiB
+	 Link 1: Raw Rx: 131647769025 KiB
+	 Link 2: Raw Tx: 127796375807 KiB
+	 Link 2: Raw Rx: 131430778578 KiB
+	 Link 3: Raw Tx: 127793375175 KiB
+	 Link 3: Raw Rx: 131437956169 KiB
+	 Link 4: Raw Tx: 127831271480 KiB
+	 Link 4: Raw Rx: 131419487562 KiB
+	 Link 5: Raw Tx: 127851414444 KiB
+	 Link 5: Raw Rx: 131422489039 KiB
+	 Link 6: Raw Tx: 128124869011 KiB
+	 Link 6: Raw Rx: 131675629573 KiB
+	 Link 7: Raw Tx: 127854026317 KiB
+	 Link 7: Raw Rx: 131483503362 KiB
+	 Link 8: Raw Tx: 127940867793 KiB
+	 Link 8: Raw Rx: 131441986612 KiB
+	 Link 9: Raw Tx: 127929602732 KiB
+	 Link 9: Raw Rx: 131432324497 KiB
+	 Link 10: Raw Tx: 128450021407 KiB
+	 Link 10: Raw Rx: 131925352408 KiB
+	 Link 11: Raw Tx: 128320727914 KiB
+	 Link 11: Raw Rx: 131811722362 KiB
+	 Link 12: Raw Tx: 128092607889 KiB
+	 Link 12: Raw Rx: 131731799501 KiB
+	 Link 13: Raw Tx: 128123818814 KiB
+	 Link 13: Raw Rx: 131730915258 KiB
+	 Link 14: Raw Tx: 128285656855 KiB
+	 Link 14: Raw Rx: 131616134870 KiB
+	 Link 15: Raw Tx: 128534371545 KiB
+	 Link 15: Raw Rx: 131911116461 KiB
+	 Link 16: Raw Tx: 127998411202 KiB
+	 Link 16: Raw Rx: 131583737236 KiB
+	 Link 17: Raw Tx: 128247886033 KiB
+	 Link 17: Raw Rx: 131586108469 KiB
+GPU 1: NVIDIA H200 (UUID: GPU-6e1c2366-2e7c-61d3-9ed7-8e3df7e05359)
+	 Link 0: Raw Tx: 129692233930 KiB
+	 Link 0: Raw Rx: 133234891528 KiB
+	 Link 1: Raw Tx: 129656564796 KiB
+	 Link 1: Raw Rx: 133222968928 KiB
+	 Link 2: Raw Tx: 129296335021 KiB
+	 Link 2: Raw Rx: 133222355710 KiB
+	 Link 3: Raw Tx: 129435834808 KiB
+	 Link 3: Raw Rx: 133341318003 KiB
+	 Link 4: Raw Tx: 129190269074 KiB
+	 Link 4: Raw Rx: 133067052548 KiB
+	 Link 5: Raw Tx: 129236089081 KiB
+	 Link 5: Raw Rx: 133073144691 KiB
+	 Link 6: Raw Tx: 129149416360 KiB
+	 Link 6: Raw Rx: 132979992240 KiB
+	 Link 7: Raw Tx: 129053864331 KiB
+	 Link 7: Raw Rx: 132975826055 KiB
+	 Link 8: Raw Tx: 129575205743 KiB
+	 Link 8: Raw Rx: 133349328099 KiB
+	 Link 9: Raw Tx: 129549253354 KiB
+	 Link 9: Raw Rx: 133356453450 KiB
+	 Link 10: Raw Tx: 129763080721 KiB
+	 Link 10: Raw Rx: 133525394934 KiB
+	 Link 11: Raw Tx: 129622170190 KiB
+	 Link 11: Raw Rx: 133391220063 KiB
+	 Link 12: Raw Tx: 129046844750 KiB
+	 Link 12: Raw Rx: 132957458257 KiB
+	 Link 13: Raw Tx: 129080643332 KiB
+	 Link 13: Raw Rx: 132956075229 KiB
+	 Link 14: Raw Tx: 129570981393 KiB
+	 Link 14: Raw Rx: 133192838338 KiB
+	 Link 15: Raw Tx: 129500720327 KiB
+	 Link 15: Raw Rx: 133192522879 KiB
+	 Link 16: Raw Tx: 129249288344 KiB
+	 Link 16: Raw Rx: 133126797214 KiB
+	 Link 17: Raw Tx: 129573546538 KiB
+	 Link 17: Raw Rx: 133145277262 KiB
+GPU 2: NVIDIA H200 (UUID: GPU-9f2f576f-b528-0216-9cef-44eb4d3229f7)
+	 Link 0: Raw Tx: 128915232831 KiB
+	 Link 0: Raw Rx: 132293522891 KiB
+	 Link 1: Raw Tx: 128870447056 KiB
+	 Link 1: Raw Rx: 132285943618 KiB
+	 Link 2: Raw Tx: 128399377807 KiB
+	 Link 2: Raw Rx: 132187296373 KiB
+	 Link 3: Raw Tx: 128414662078 KiB
+	 Link 3: Raw Rx: 132202567462 KiB
+	 Link 4: Raw Tx: 128768795532 KiB
+	 Link 4: Raw Rx: 132532276134 KiB
+	 Link 5: Raw Tx: 128827806445 KiB
+	 Link 5: Raw Rx: 132522534117 KiB
+	 Link 6: Raw Tx: 128740936692 KiB
+	 Link 6: Raw Rx: 132470634601 KiB
+	 Link 7: Raw Tx: 128473676007 KiB
+	 Link 7: Raw Rx: 132238097504 KiB
+	 Link 8: Raw Tx: 128534142534 KiB
+	 Link 8: Raw Rx: 132161816845 KiB
+	 Link 9: Raw Tx: 128518887324 KiB
+	 Link 9: Raw Rx: 132157854094 KiB
+	 Link 10: Raw Tx: 128867392635 KiB
+	 Link 10: Raw Rx: 132483677921 KiB
+	 Link 11: Raw Tx: 128937906044 KiB
+	 Link 11: Raw Rx: 132584066364 KiB
+	 Link 12: Raw Tx: 128314895324 KiB
+	 Link 12: Raw Rx: 132094569040 KiB
+	 Link 13: Raw Tx: 128370623807 KiB
+	 Link 13: Raw Rx: 132089440018 KiB
+	 Link 14: Raw Tx: 128773178588 KiB
+	 Link 14: Raw Rx: 132230119621 KiB
+	 Link 15: Raw Tx: 128686729315 KiB
+	 Link 15: Raw Rx: 132207056697 KiB
+	 Link 16: Raw Tx: 128690955092 KiB
+	 Link 16: Raw Rx: 132428657935 KiB
+	 Link 17: Raw Tx: 128867826013 KiB
+	 Link 17: Raw Rx: 132292353095 KiB
+GPU 3: NVIDIA H200 (UUID: GPU-d3ce4da5-f11e-fcec-ddc3-d236d79c30f3)
+	 Link 0: Raw Tx: 126972722420 KiB
+	 Link 0: Raw Rx: 130158548454 KiB
+	 Link 1: Raw Tx: 126935967270 KiB
+	 Link 1: Raw Rx: 130148622734 KiB
+	 Link 2: Raw Tx: 126725275708 KiB
+	 Link 2: Raw Rx: 130242065240 KiB
+	 Link 3: Raw Tx: 126767801414 KiB
+	 Link 3: Raw Rx: 130303257411 KiB
+	 Link 4: Raw Tx: 126617034372 KiB
+	 Link 4: Raw Rx: 130104049073 KiB
+	 Link 5: Raw Tx: 126640010030 KiB
+	 Link 5: Raw Rx: 130096466663 KiB
+	 Link 6: Raw Tx: 126571931440 KiB
+	 Link 6: Raw Rx: 129997071596 KiB
+	 Link 7: Raw Tx: 126487041668 KiB
+	 Link 7: Raw Rx: 129995532725 KiB
+	 Link 8: Raw Tx: 126633632777 KiB
+	 Link 8: Raw Rx: 130012721395 KiB
+	 Link 9: Raw Tx: 126621085208 KiB
+	 Link 9: Raw Rx: 130021886416 KiB
+	 Link 10: Raw Tx: 126980122391 KiB
+	 Link 10: Raw Rx: 130327836827 KiB
+	 Link 11: Raw Tx: 126969756811 KiB
+	 Link 11: Raw Rx: 130337571239 KiB
+	 Link 12: Raw Tx: 126523486889 KiB
+	 Link 12: Raw Rx: 130017591937 KiB
+	 Link 13: Raw Tx: 126572321775 KiB
+	 Link 13: Raw Rx: 130028931377 KiB
+	 Link 14: Raw Tx: 127007448376 KiB
+	 Link 14: Raw Rx: 130231497048 KiB
+	 Link 15: Raw Tx: 126942675199 KiB
+	 Link 15: Raw Rx: 130200292759 KiB
+	 Link 16: Raw Tx: 126916387948 KiB
+	 Link 16: Raw Rx: 130386328487 KiB
+	 Link 17: Raw Tx: 127163976739 KiB
+	 Link 17: Raw Rx: 130396105262 KiB
+## nic
+mlx5_0 1 port_xmit_data 3484275
+mlx5_0 1 port_rcv_data 1764466647073
+mlx5_0 1 rate 400 Gb/sec (4X NDR)
+mlx5_1 1 port_xmit_data 3469464
+mlx5_1 1 port_rcv_data 1763413951110
+mlx5_1 1 rate 400 Gb/sec (4X NDR)
+mlx5_2 1 port_xmit_data 3468384
+mlx5_2 1 port_rcv_data 3168864
+mlx5_2 1 rate 400 Gb/sec (4X NDR)
+mlx5_3 1 port_xmit_data 3468240
+mlx5_3 1 port_rcv_data 3168720
+mlx5_3 1 rate 400 Gb/sec (4X NDR)
+mlx5_4 1 port_xmit_data 3309561530
+mlx5_4 1 port_rcv_data 4002104580
+mlx5_4 1 rate 400 Gb/sec (4X NDR)
+mlx5_5 1 port_xmit_data 3467952
+mlx5_5 1 port_rcv_data 1324912755
+mlx5_5 1 rate 400 Gb/sec (4X NDR)
+mlx5_6 1 port_xmit_data 3368664
+mlx5_6 1 port_rcv_data 1324003390
+mlx5_6 1 rate 400 Gb/sec (4X NDR)
+mlx5_7 1 port_xmit_data 4057848
+mlx5_7 1 port_rcv_data 3759192
+mlx5_7 1 rate 400 Gb/sec (4X NDR)
+mlx5_8 1 port_xmit_data 4057776
+mlx5_8 1 port_rcv_data 3758976
+mlx5_8 1 rate 400 Gb/sec (4X NDR)
+mlx5_9 1 port_xmit_data 0
+mlx5_9 1 port_rcv_data 0
+mlx5_9 1 rate 400 Gb/sec (4X NDR)

@@ -154,6 +154,8 @@ None.
 |---|---|---|
 | Pruned time ÷ multimem-aware optimum | Between 1 and ForestColl's ratio | How much of the gain pruning recovers |
 
+2026-12-17: rerun with 1 to 10 trees per root and measured costs ([`run_pruning.py`](run_pruning.py)), because the first run used only one tree per root and ForestColl's best number. Result: with the number chosen after pruning, one tree per root comes within 4% of the optimum on 2 H100 servers with 400 Gb/s NICs and equals it on 4.
+
 ## E1.6 Greedy construction
 
 ### Motivation
@@ -290,6 +292,8 @@ None.
 | Metric | Expected | Separates |
 |---|---|---|
 | M2 | Above 1 where NVLink binds | Heterogeneous regimes |
+
+2026-12-16: `general_lp.py` and `general_colgen.py` did not let two GPUs of one server exchange data through their NICs, although ForestColl's graph allows it. The baseline was therefore too slow on some unequal systems. Both are fixed, and E1.10 was rerun with [`run_unequal.py`](run_unequal.py) against two baselines: ForestColl (main method, from its own code) and ForestColl + Joint Planning (its Appendix G).
 
 ## Addition (2026-12-09): store and draw the trees of the constructed schedules
 

@@ -1,0 +1,4 @@
+job=276331 nodes=alphagpu[13,17] gpus_per_node=2 start_utc=2026-12-14T06:37:36Z
+mscclpp=tags/v0.10.0-0-g6231b4f3-dirty branch=alpha-peermem-vmm
+probe_rdma exit=0 utc=2026-12-14T06:37:44Z
+plan_sendrecv_2nodes exit=0 utc=2026-12-14T06:37:51Z

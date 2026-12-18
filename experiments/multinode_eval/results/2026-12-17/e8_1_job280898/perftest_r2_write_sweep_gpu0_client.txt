@@ -1,0 +1,60 @@
+Perftest doesn't supports CUDA tests with inline messages: inline size set to 0
+initializing CUDA
+Listing all CUDA devices in system:
+CUDA device 0: PCIe address is 18:00
+CUDA device 1: PCIe address is 29:00
+CUDA device 2: PCIe address is 3A:00
+CUDA device 3: PCIe address is 5C:00
+
+Picking device No. 0
+[pid = 2297079, dev = 0] device name = [NVIDIA H100 80GB HBM3]
+creating CUDA Ctx
+making it the current CUDA Ctx
+CUDA device integrated: 0
+allocated GPU buffer of a 16777216 address at 0x55555559aae0 for type CUDA_MEM_DEVICE
+---------------------------------------------------------------------------------------
+                    RDMA_Write BW Test
+ Dual-port       : OFF		Device         : mlx5_0
+ Number of qps   : 1		Transport type : IB
+ Connection type : RC		Using SRQ      : OFF
+ PCIe relax order: ON		Lock-free      : OFF
+ ibv_wr* API     : ON		Using Enhanced Reorder      : OFF
+ TX depth        : 128
+ CQ Moderation   : 100
+ CQE Poll Batch  : Dynamic
+ Mtu             : 4096[B]
+ Link type       : IB
+ Max inline data : 0[B]
+ rdma_cm QPs	 : OFF
+ Data ex. method : Ethernet
+---------------------------------------------------------------------------------------
+ local address: LID 0x42 QPN 0x0b07 PSN 0xdf4c4f RKey 0x1fff66 VAddr 0x00155337000000
+ remote address: LID 0x48 QPN 0x08df PSN 0x742852 RKey 0x1fff88 VAddr 0x00155337000000
+---------------------------------------------------------------------------------------
+ #bytes     #iterations    BW peak[Gb/sec]    BW average[Gb/sec]   MsgRate[Mpps]
+ 2          5000           0.035249            0.034736            2.171017
+ 4          5000           0.076827            0.076743            2.398223
+ 8          5000             0.16               0.16   		     2.426171
+ 16         5000             0.31               0.31   		     2.427624
+ 32         5000             0.62               0.62   		     2.429549
+ 64         5000             1.24               1.23   		     2.394651
+ 128        5000             2.49               2.48   		     2.426651
+ 256        5000             4.97               4.97   		     2.424941
+ 512        5000             9.46               9.46   		     2.308842
+ 1024       5000             19.94              19.89  		     2.428486
+ 2048       5000             39.83              39.72  		     2.424547
+ 4096       5000             77.70              77.64  		     2.369373
+ 8192       5000             160.52             160.24 		     2.445003
+ 16384      5000             304.20             303.48 		     2.315400
+ 32768      5000             368.77             368.60 		     1.406116
+ 65536      5000             381.25             381.16 		     0.727002
+ 131072     5000             389.55             389.55 		     0.371506
+ 262144     5000             391.01             390.99 		     0.186438
+ 524288     5000             391.74             391.73 		     0.093396
+ 1048576    5000             392.27             392.27 		     0.046762
+ 2097152    5000             392.43             392.42 		     0.023390
+ 4194304    5000             392.47             392.47 		     0.011696
+ 8388608    5000             392.52             392.51 		     0.005849
+---------------------------------------------------------------------------------------
+deallocating GPU buffer 0000155336800000
+destroying current CUDA Ctx

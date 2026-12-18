@@ -39,7 +39,8 @@ def buildArcs(gpus, nicCapacity, multimemDomains, semantics):
     for source, destination in itertools.permutations(gpus, 2):
         if source[0] == destination[0]:
             unicast.append((source, destination, "nvl"))
-        if nicCapacity[source] > 0 and nicCapacity[destination] > 0 and source[0] != destination[0]:
+        # The scale-out network joins all NICs, so two GPUs of one server can also exchange data through it.
+        if nicCapacity[source] > 0 and nicCapacity[destination] > 0:
             unicast.append((source, destination, "nic"))
     hyperarcs = []  # (issuer, team without issuer)
     if semantics == "h100":

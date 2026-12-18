@@ -1,0 +1,305 @@
+[alphagpu05:1004654] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu06:1106215] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu06:1106271] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu05:1004724] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu05:1004712] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu06:1106341] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu06:1106340] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu05:1004726] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[1797207914.454563] [alphagpu06:1106215:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106340/fd/78 flags=0x0) failed: Permission denied
+[1797207914.458009] [alphagpu06:1106215:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106340/fd/78 flags=0x0) failed: Permission denied
+[1797207914.462172] [alphagpu06:1106341:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106215/fd/78 flags=0x0) failed: Permission denied
+[1797207914.466034] [alphagpu06:1106341:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106215/fd/78 flags=0x0) failed: Permission denied
+[1797207914.466111] [alphagpu06:1106340:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106271/fd/78 flags=0x0) failed: Permission denied
+[1797207914.469995] [alphagpu06:1106340:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106271/fd/78 flags=0x0) failed: Permission denied
+[1797207914.485574] [alphagpu06:1106215:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106271/fd/78 flags=0x0) failed: Permission denied
+[1797207914.489136] [alphagpu06:1106271:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106341/fd/78 flags=0x0) failed: Permission denied
+[1797207914.489150] [alphagpu06:1106215:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106271/fd/78 flags=0x0) failed: Permission denied
+[1797207914.493050] [alphagpu06:1106271:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106341/fd/78 flags=0x0) failed: Permission denied
+[1797207914.494735] [alphagpu06:1106341:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106340/fd/78 flags=0x0) failed: Permission denied
+[1797207914.498297] [alphagpu06:1106341:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106340/fd/78 flags=0x0) failed: Permission denied
+[1797207914.499378] [alphagpu06:1106340:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106341/fd/78 flags=0x0) failed: Permission denied
+[1797207914.502914] [alphagpu06:1106340:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106341/fd/78 flags=0x0) failed: Permission denied
+[1797207914.517277] [alphagpu05:1004712:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004654/fd/78 flags=0x0) failed: Permission denied
+[1797207914.519323] [alphagpu05:1004712:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004654/fd/78 flags=0x0) failed: Permission denied
+[1797207914.522378] [alphagpu06:1106271:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106215/fd/78 flags=0x0) failed: Permission denied
+[1797207914.525942] [alphagpu06:1106271:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106215/fd/78 flags=0x0) failed: Permission denied
+[1797207914.535227] [alphagpu06:1106215:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106341/fd/78 flags=0x0) failed: Permission denied
+[1797207914.538732] [alphagpu06:1106215:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106341/fd/78 flags=0x0) failed: Permission denied
+[1797207914.539916] [alphagpu06:1106341:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106271/fd/78 flags=0x0) failed: Permission denied
+[1797207914.541836] [alphagpu05:1004654:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004726/fd/78 flags=0x0) failed: Permission denied
+[1797207914.543428] [alphagpu06:1106341:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106271/fd/78 flags=0x0) failed: Permission denied
+[1797207914.545765] [alphagpu05:1004654:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004726/fd/78 flags=0x0) failed: Permission denied
+[1797207914.547876] [alphagpu05:1004712:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004726/fd/78 flags=0x0) failed: Permission denied
+[1797207914.550159] [alphagpu05:1004726:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004724/fd/78 flags=0x0) failed: Permission denied
+[1797207914.550231] [alphagpu05:1004724:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004712/fd/78 flags=0x0) failed: Permission denied
+[1797207914.551382] [alphagpu05:1004712:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004726/fd/78 flags=0x0) failed: Permission denied
+[1797207914.553953] [alphagpu05:1004726:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004724/fd/78 flags=0x0) failed: Permission denied
+[1797207914.554175] [alphagpu05:1004724:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004712/fd/78 flags=0x0) failed: Permission denied
+[1797207914.567575] [alphagpu06:1106271:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106340/fd/78 flags=0x0) failed: Permission denied
+[1797207914.571110] [alphagpu06:1106271:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106340/fd/78 flags=0x0) failed: Permission denied
+[1797207914.576684] [alphagpu05:1004654:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004724/fd/78 flags=0x0) failed: Permission denied
+[1797207914.580213] [alphagpu05:1004654:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004724/fd/78 flags=0x0) failed: Permission denied
+[1797207914.585442] [alphagpu05:1004724:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004654/fd/78 flags=0x0) failed: Permission denied
+[1797207914.588997] [alphagpu05:1004724:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004654/fd/78 flags=0x0) failed: Permission denied
+[1797207914.598595] [alphagpu05:1004712:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004724/fd/78 flags=0x0) failed: Permission denied
+[1797207914.602091] [alphagpu05:1004712:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004724/fd/78 flags=0x0) failed: Permission denied
+[1797207914.646469] [alphagpu05:1004724:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004726/fd/78 flags=0x0) failed: Permission denied
+[1797207914.648348] [alphagpu05:1004724:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004726/fd/78 flags=0x0) failed: Permission denied
+[1797207914.649479] [alphagpu05:1004726:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004654/fd/78 flags=0x0) failed: Permission denied
+[1797207914.651898] [alphagpu05:1004726:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004654/fd/78 flags=0x0) failed: Permission denied
+[1797207916.375686] [alphagpu05:1004726:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004724/fd/223 flags=0x0) failed: Permission denied
+[1797207916.374838] [alphagpu06:1106215:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106340/fd/223 flags=0x0) failed: Permission denied
+[1797207916.376022] [alphagpu05:1004654:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004726/fd/223 flags=0x0) failed: Permission denied
+[1797207916.375110] [alphagpu06:1106341:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106215/fd/223 flags=0x0) failed: Permission denied
+[1797207916.375886] [alphagpu06:1106271:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106341/fd/223 flags=0x0) failed: Permission denied
+[1797207916.375792] [alphagpu06:1106340:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106271/fd/223 flags=0x0) failed: Permission denied
+[1797207916.376821] [alphagpu05:1004712:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004654/fd/223 flags=0x0) failed: Permission denied
+[1797207916.376137] [alphagpu06:1106215:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106340/fd/223 flags=0x0) failed: Permission denied
+[1797207916.376670] [alphagpu05:1004724:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004712/fd/223 flags=0x0) failed: Permission denied
+[1797207916.376405] [alphagpu06:1106341:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106215/fd/223 flags=0x0) failed: Permission denied
+[1797207916.377321] [alphagpu05:1004726:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004724/fd/223 flags=0x0) failed: Permission denied
+[1797207916.377644] [alphagpu05:1004654:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004726/fd/223 flags=0x0) failed: Permission denied
+[1797207916.377719] [alphagpu06:1106340:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106271/fd/223 flags=0x0) failed: Permission denied
+[1797207916.379426] [alphagpu05:1004712:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004654/fd/223 flags=0x0) failed: Permission denied
+[1797207916.378779] [alphagpu06:1106271:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1106341/fd/223 flags=0x0) failed: Permission denied
+[1797207916.380253] [alphagpu05:1004724:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1004712/fd/223 flags=0x0) failed: Permission denied
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1004712.sock (System failure: No such file or directory)')
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1106340.sock (System failure: No such file or directory)')
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1106271.sock (System failure: No such file or directory)')
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.Error: (3, '2026-12-14 00:25:25 MSCCLPP 1004726 ERROR NET ib.cc:141 DMABUF is required but is not supported in this platform. (mscclpp failure: InvalidUsage)')
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.SysError: (2, 'connect() failed for unix socket to /tmp/mscclpp_bootstrap_1004724.sock (System failure: No such file or directory)')
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+Traceback (most recent call last):
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.Error: (3, '2026-12-14 00:25:25 MSCCLPP 1106341 ERROR NET ib.cc:141 DMABUF is required but is not supported in this platform. (mscclpp failure: InvalidUsage)')
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.Error: (3, '2026-12-14 00:25:25 MSCCLPP 1106215 ERROR NET ib.cc:141 DMABUF is required but is not supported in this platform. (mscclpp failure: InvalidUsage)')
+    main(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/mnt/home/wli10/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.Error: (3, '2026-12-14 00:25:25 MSCCLPP 1004654 ERROR NET ib.cc:141 DMABUF is required but is not supported in this platform. (mscclpp failure: InvalidUsage)')
+terminate called without an active exception
+[alphagpu06:1106271] *** Process received signal ***
+[alphagpu06:1106271] Signal: Aborted (6)
+[alphagpu06:1106271] Signal code:  (-6)
+terminate called without an active exception
+[alphagpu06:1106341] *** Process received signal ***
+[alphagpu06:1106341] Signal: Aborted (6)
+[alphagpu06:1106341] Signal code:  (-6)
+[alphagpu06:1106271] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu06:1106271] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu06:1106271] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu06:1106271] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu06:1106271] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550c514ff5]
+[alphagpu06:1106271] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550c52a0da]
+[alphagpu06:1106271] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550c514a55]
+[alphagpu06:1106271] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x144b8c)[0x1554c17b8b8c]
+[alphagpu06:1106271] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu06:1106271] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu06:1106271] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu06:1106271] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu06:1106271] [12] python(_start+0x25)[0x657ce5]
+[alphagpu06:1106271] *** End of error message ***
+terminate called without an active exception
+[alphagpu06:1106215] *** Process received signal ***
+[alphagpu06:1106215] Signal: Aborted (6)
+[alphagpu06:1106215] Signal code:  (-6)
+terminate called without an active exception
+[alphagpu06:1106340] *** Process received signal ***
+[alphagpu06:1106340] Signal: Aborted (6)
+[alphagpu06:1106340] Signal code:  (-6)
+[alphagpu06:1106341] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu06:1106341] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu06:1106341] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu06:1106341] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu06:1106341] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550d314ff5]
+[alphagpu06:1106341] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550d32a0da]
+[alphagpu06:1106341] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550d314a55]
+[alphagpu06:1106341] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x144b8c)[0x1554c1db8b8c]
+[alphagpu06:1106341] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu06:1106341] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu06:1106341] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu06:1106341] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu06:1106341] [12] python(_start+0x25)[0x657ce5]
+[alphagpu06:1106341] *** End of error message ***
+[alphagpu06:1106215] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu06:1106215] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu06:1106215] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu06:1106215] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu06:1106340] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu06:1106215] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550d114ff5]
+[alphagpu06:1106340] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu06:1106340] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu06:1106215] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550d12a0da]
+[alphagpu06:1106340] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu06:1106215] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550d114a55]
+[alphagpu06:1106340] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550c514ff5]
+[alphagpu06:1106215] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x144b8c)[0x1554c1bb8b8c]
+[alphagpu06:1106215] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu06:1106215] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu06:1106340] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550c52a0da]
+[alphagpu06:1106215] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu06:1106215] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu06:1106340] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550c514a55]
+[alphagpu06:1106215] [12] python(_start+0x25)[0x657ce5]
+[alphagpu06:1106215] *** End of error message ***
+[alphagpu06:1106340] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x144b8c)[0x1554c17b8b8c]
+[alphagpu06:1106340] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu06:1106340] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu06:1106340] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu06:1106340] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu06:1106340] [12] python(_start+0x25)[0x657ce5]
+[alphagpu06:1106340] *** End of error message ***
+terminate called without an active exception
+[alphagpu05:1004654] *** Process received signal ***
+[alphagpu05:1004654] Signal: Aborted (6)
+[alphagpu05:1004654] Signal code:  (-6)
+terminate called without an active exception
+[alphagpu05:1004724] *** Process received signal ***
+[alphagpu05:1004724] Signal: Aborted (6)
+[alphagpu05:1004724] Signal code:  (-6)
+[alphagpu05:1004654] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu05:1004654] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu05:1004654] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu05:1004654] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu05:1004654] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550d114ff5]
+[alphagpu05:1004654] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550d12a0da]
+[alphagpu05:1004654] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550d114a55]
+terminate called without an active exception
+[alphagpu05:1004726] *** Process received signal ***
+[alphagpu05:1004726] Signal: Aborted (6)
+[alphagpu05:1004726] Signal code:  (-6)
+[alphagpu05:1004654] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x144b8c)[0x1554c1bb8b8c]
+[alphagpu05:1004654] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu05:1004654] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu05:1004654] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu05:1004654] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu05:1004654] [12] python(_start+0x25)[0x657ce5]
+[alphagpu05:1004654] *** End of error message ***
+[alphagpu05:1004724] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu05:1004724] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu05:1004724] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu05:1004724] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu05:1004724] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550d114ff5]
+[alphagpu05:1004724] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550d12a0da]
+[alphagpu05:1004724] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550d114a55]
+[alphagpu05:1004724] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x144b8c)[0x1554c1bb8b8c]
+[alphagpu05:1004724] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu05:1004724] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu05:1004724] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu05:1004724] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu05:1004724] [12] python(_start+0x25)[0x657ce5]
+[alphagpu05:1004724] *** End of error message ***
+[alphagpu05:1004726] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu05:1004726] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu05:1004726] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu05:1004726] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu05:1004726] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550d114ff5]
+[alphagpu05:1004726] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550d12a0da]
+[alphagpu05:1004726] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550d114a55]
+[alphagpu05:1004726] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x144b8c)[0x1554c1bb8b8c]
+[alphagpu05:1004726] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu05:1004726] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu05:1004726] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu05:1004726] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu05:1004726] [12] python(_start+0x25)[0x657ce5]
+[alphagpu05:1004726] *** End of error message ***
+terminate called without an active exception
+[alphagpu05:1004712] *** Process received signal ***
+[alphagpu05:1004712] Signal: Aborted (6)
+[alphagpu05:1004712] Signal code:  (-6)
+[alphagpu05:1004712] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu05:1004712] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu05:1004712] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu05:1004712] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu05:1004712] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550cf14ff5]
+[alphagpu05:1004712] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550cf2a0da]
+[alphagpu05:1004712] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550cf14a55]
+[alphagpu05:1004712] [ 7] /mnt/home/wli10/mscclpp/build-x86_64-pt2506/install/lib/libmscclpp.so.0(+0x144b8c)[0x1554c1bb8b8c]
+[alphagpu05:1004712] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu05:1004712] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu05:1004712] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu05:1004712] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu05:1004712] [12] python(_start+0x25)[0x657ce5]
+[alphagpu05:1004712] *** End of error message ***
+srun: error: alphagpu06: tasks 4,7: Aborted (core dumped)
+srun: error: alphagpu05: task 3: Aborted (core dumped)
+srun: error: alphagpu05: task 2: Aborted (core dumped)
+srun: error: alphagpu05: task 0: Aborted (core dumped)
+srun: error: alphagpu06: task 6: Aborted (core dumped)
+srun: error: alphagpu05: task 1: Aborted (core dumped)
+srun: error: alphagpu06: task 5: Aborted (core dumped)

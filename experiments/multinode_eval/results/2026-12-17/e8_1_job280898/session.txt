@@ -1,0 +1,56 @@
+job=280898 host_a=alphagpu04 host_b=alphagpu06 gpus_per_node=4 start_utc=2026-12-17T01:57:10Z
+mscclpp_commit=5021b19b4762256ac72b49861bc205a00896a5fd branch=multimem-synthesis
+forestcoll_commit=ed333a716b644f4a62b38120c368c744ca58ce71
+perftest=Version: 6.28
+inventory exit=0 utc=2026-12-17T01:57:14Z
+nics_a=mlx5_2 mlx5_4 mlx5_5 mlx5_6 nics_b=mlx5_0 mlx5_1 mlx5_2 mlx5_4
+probe_rdma exit=0 utc=2026-12-17T01:57:55Z
+perftest_dmabuf_attempt exit=0 utc=2026-12-17T01:58:02Z
+plan_pairs4_ch1 exit=0 utc=2026-12-17T01:58:26Z
+plan_pair1_ch1 exit=0 utc=2026-12-17T01:58:49Z
+plan_pairs4_ch4 exit=0 utc=2026-12-17T01:59:12Z
+plan_pair1_ch4 exit=0 utc=2026-12-17T01:59:35Z
+perftest_repeat_1 exit=0 utc=2026-12-17T02:02:21Z
+nccl_r1_pair_gpu0 exit=0 utc=2026-12-17T02:02:38Z
+nccl_r1_all4 exit=0 utc=2026-12-17T02:02:57Z
+mscclpp_r1_all4_nearest_ch1_1M exit=0 utc=2026-12-17T02:03:46Z
+mscclpp_r1_all4_default_ch1_1M exit=0 utc=2026-12-17T02:04:32Z
+mscclpp_r1_pair_gpu0_nearest_ch1_1M exit=0 utc=2026-12-17T02:05:13Z
+mscclpp_r1_all4_nearest_ch4_1M exit=0 utc=2026-12-17T02:06:00Z
+mscclpp_r1_all4_default_ch4_1M exit=0 utc=2026-12-17T02:06:46Z
+mscclpp_r1_pair_gpu0_nearest_ch4_1M exit=0 utc=2026-12-17T02:07:28Z
+mscclpp_r1_all4_nearest_ch1_64M exit=0 utc=2026-12-17T02:08:15Z
+mscclpp_r1_all4_default_ch1_64M exit=0 utc=2026-12-17T02:09:03Z
+mscclpp_r1_pair_gpu0_nearest_ch1_64M exit=0 utc=2026-12-17T02:09:44Z
+mscclpp_r1_all4_nearest_ch4_64M exit=0 utc=2026-12-17T02:10:31Z
+mscclpp_r1_all4_default_ch4_64M exit=0 utc=2026-12-17T02:11:18Z
+mscclpp_r1_pair_gpu0_nearest_ch4_64M exit=0 utc=2026-12-17T02:12:00Z
+mscclpp_r1_all4_nearest_ch1_1G exit=0 utc=2026-12-17T02:12:49Z
+mscclpp_r1_all4_default_ch1_1G exit=137 utc=2026-12-17T02:17:16Z
+mscclpp_r1_pair_gpu0_nearest_ch1_1G exit=0 utc=2026-12-17T02:18:01Z
+mscclpp_r1_all4_nearest_ch4_1G exit=0 utc=2026-12-17T02:18:51Z
+mscclpp_r1_all4_default_ch4_1G exit=137 utc=2026-12-17T02:23:17Z
+mscclpp_r1_pair_gpu0_nearest_ch4_1G exit=0 utc=2026-12-17T02:24:02Z
+perftest_repeat_2 exit=0 utc=2026-12-17T02:26:48Z
+nccl_r2_pair_gpu0 exit=0 utc=2026-12-17T02:27:05Z
+nccl_r2_all4 exit=0 utc=2026-12-17T02:27:24Z
+mscclpp_r2_all4_nearest_ch1_1M exit=0 utc=2026-12-17T02:28:12Z
+mscclpp_r2_all4_default_ch1_1M exit=0 utc=2026-12-17T02:28:59Z
+mscclpp_r2_pair_gpu0_nearest_ch1_1M exit=0 utc=2026-12-17T02:29:40Z
+mscclpp_r2_all4_nearest_ch4_1M exit=0 utc=2026-12-17T02:30:26Z
+mscclpp_r2_all4_default_ch4_1M exit=0 utc=2026-12-17T02:31:14Z
+mscclpp_r2_pair_gpu0_nearest_ch4_1M exit=0 utc=2026-12-17T02:31:55Z
+mscclpp_r2_all4_nearest_ch1_64M exit=0 utc=2026-12-17T02:32:42Z
+mscclpp_r2_all4_default_ch1_64M exit=0 utc=2026-12-17T02:33:29Z
+mscclpp_r2_pair_gpu0_nearest_ch1_64M exit=0 utc=2026-12-17T02:34:10Z
+mscclpp_r2_all4_nearest_ch4_64M exit=0 utc=2026-12-17T02:34:56Z
+mscclpp_r2_all4_default_ch4_64M exit=0 utc=2026-12-17T02:35:44Z
+mscclpp_r2_pair_gpu0_nearest_ch4_64M exit=0 utc=2026-12-17T02:36:26Z
+mscclpp_r2_all4_nearest_ch1_1G exit=0 utc=2026-12-17T02:37:15Z
+mscclpp_r2_all4_default_ch1_1G exit=124 utc=2026-12-17T02:42:11Z
+mscclpp_r2_pair_gpu0_nearest_ch1_1G exit=0 utc=2026-12-17T02:42:55Z
+mscclpp_r2_all4_nearest_ch4_1G exit=0 utc=2026-12-17T02:43:45Z
+mscclpp_r2_all4_default_ch4_1G exit=124 utc=2026-12-17T02:48:40Z
+mscclpp_r2_pair_gpu0_nearest_ch4_1G exit=0 utc=2026-12-17T02:49:24Z
+perftest_repeat_3 exit=0 utc=2026-12-17T02:52:10Z
+end_utc=2026-12-17T02:52:10Z

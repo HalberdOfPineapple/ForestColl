@@ -1,0 +1,5 @@
+job=275382 nodes=alphagpu[05-06] mscclpp=tags/v0.10.0-dirty start_utc=2026-12-14T00:32:31Z
+nccl_cumem_nodmabuf exit=0
+sendrecv_2nodes exit=134
+allgather_2nodes exit=134
+end_utc=2026-12-14T00:34:54Z

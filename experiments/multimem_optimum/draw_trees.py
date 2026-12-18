@@ -24,7 +24,7 @@ FIXED = dict(ink="#17212b", muted="#5a6876", line="#d5dce3", panel="#ffffff", mu
 THEMED = dict(ink="var(--ink)", muted="var(--muted)", line="var(--line)", panel="var(--panel)", multimem="var(--opt)", nic="var(--hier)", nvlink="var(--alt)")
 
 # (file below results/2026-12-09, system, schedule, experiments of the presentation that show it)
-OPT, FCO, HIER, FCT, FCP, GREEDY = ("Multimem-aware optimum", "ForestColl's optimum (no multimem)", "Hierarchical schedule",
+OPT, FCO, HIER, FCT, FCP, GREEDY = ("Multimem-aware optimum", "ForestColl (no multimem)", "Hierarchical schedule",
                                     "ForestColl's own trees, one per root", "ForestColl's own trees, pruned (as H100 behaves)", "Greedy construction")
 REGISTRY = [("schedules/forestcollopt_k1_n8_b50", "1 H100 server", FCO, [1, 2]), ("schedules/optimum_k1_n8_b50", "1 H100 server", OPT, [1, 2, 5, 7]),
             ("schedules/forestcoll_k1tree_k1_n8_b50", "1 H100 server", FCT, [5]), ("schedules/forestcoll_pruned_k1_n8_b50", "1 H100 server", FCP, [5])]

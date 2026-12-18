@@ -43,16 +43,17 @@ def buildArcs(description):
         for destination in gpus:
             if source == destination:
                 continue
+            usages = []
             if source[0] == destination[0]:
-                usage = {(source, "nvl_out"): 1.0, (destination, "nvl_in"): 1.0}
-            elif nicCapacity[source] > 0 and nicCapacity[destination] > 0:
-                usage = {(source, "nic_out"): 1.0, (destination, "nic_in"): 1.0}
-            else:
-                continue
-            broadcast.append((source, (destination,), usage))
-            # reduction: source sends its partial sum to destination; as an out-tree arc of the
-            # reversed graph it points from destination to source
-            reduction.append((destination, (source,), usage))
+                usages.append({(source, "nvl_out"): 1.0, (destination, "nvl_in"): 1.0})
+            # The scale-out network joins all NICs, so two GPUs of one server can also exchange data through it.
+            if nicCapacity[source] > 0 and nicCapacity[destination] > 0:
+                usages.append({(source, "nic_out"): 1.0, (destination, "nic_in"): 1.0})
+            for usage in usages:
+                broadcast.append((source, (destination,), usage))
+                # reduction: source sends its partial sum to destination; as an out-tree arc of the
+                # reversed graph it points from destination to source
+                reduction.append((destination, (source,), usage))
     for domain in sorted(multimemDomains):
         members = [gpu for gpu in gpus if gpu[0] == domain]
         if len(members) < 2:
@@ -157,6 +158,7 @@ def cheapestTree(gpus, arcs, prices, root, timeLimit=120):
     LAST_TREE.clear()
     LAST_TREE["unicast"] = []
     LAST_TREE["hyperarcs"] = []
+    LAST_TREE["nicInsideServer"] = []  # the entries of "unicast" that join two GPUs of one server through their NICs
     reached = {}
     for edgeIndex, (arcIndex, head) in enumerate(headEdges):
         if result.x[eOffset + edgeIndex] > 0.5:
@@ -165,6 +167,9 @@ def cheapestTree(gpus, arcs, prices, root, timeLimit=120):
         tail, allHeads, _ = arcs[arcIndex]
         if len(allHeads) == 1:
             LAST_TREE["unicast"].append([_plain(tail), _plain(heads[0])])
+            usesNic = (tail, "nic_out") in arcs[arcIndex][2] or (heads[0], "nic_out") in arcs[arcIndex][2]
+            if usesNic and tail[0] == heads[0][0]:
+                LAST_TREE["nicInsideServer"].append([_plain(tail), _plain(heads[0])])
         else:
             LAST_TREE["hyperarcs"].append({"issuer": _plain(tail), "headsReached": [_plain(head) for head in heads]})
     return usage, cost, result.status == 0
@@ -231,6 +236,8 @@ CASES = {
     "h100_box_plus_6gpu_box_b50": [dict(gpus=8, nvlink=478.0, nic=50.0, multimem=True), dict(gpus=6, nvlink=478.0, nic=50.0, multimem=True)],
     "h100_box_plus_7gpu_box_b100": [dict(gpus=8, nvlink=478.0, nic=100.0, multimem=True), dict(gpus=7, nvlink=478.0, nic=100.0, multimem=True)],
     "h100_box_with_two_nicless_gpus": [dict(gpus=8, nvlink=478.0, nic=[50, 50, 50, 50, 50, 50, 0, 0], multimem=True), dict(gpus=8, nvlink=478.0, nic=50.0, multimem=True)],
+    "h100_box_plus_6gpu_box_b100": [dict(gpus=8, nvlink=478.0, nic=100.0, multimem=True), dict(gpus=6, nvlink=478.0, nic=100.0, multimem=True)],
+    "h100_box_plus_4gpu_box_b100": [dict(gpus=8, nvlink=478.0, nic=100.0, multimem=True), dict(gpus=4, nvlink=478.0, nic=100.0, multimem=True)],
     "two_h100_boxes_b50": [dict(gpus=8, nvlink=478.0, nic=50.0, multimem=True), dict(gpus=8, nvlink=478.0, nic=50.0, multimem=True)],
 }
 

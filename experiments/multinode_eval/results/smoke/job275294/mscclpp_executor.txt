@@ -1,0 +1,149 @@
+[alphagpu24:3656898] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu24:3656986] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu24:3657193] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu24:3657048] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[1797206980.794396] [alphagpu24:3657048:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657193/fd/78 flags=0x0) failed: Permission denied
+[1797206980.794460] [alphagpu24:3656898:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657048/fd/78 flags=0x0) failed: Permission denied
+[1797206980.794526] [alphagpu24:3657193:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656986/fd/78 flags=0x0) failed: Permission denied
+[1797206980.794583] [alphagpu24:3656986:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656898/fd/78 flags=0x0) failed: Permission denied
+[1797206980.795358] [alphagpu24:3657048:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657193/fd/78 flags=0x0) failed: Permission denied
+[1797206980.795442] [alphagpu24:3656898:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657048/fd/78 flags=0x0) failed: Permission denied
+[1797206980.795527] [alphagpu24:3657193:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656986/fd/78 flags=0x0) failed: Permission denied
+[1797206980.795574] [alphagpu24:3656986:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656898/fd/78 flags=0x0) failed: Permission denied
+[1797206980.807512] [alphagpu24:3656898:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657193/fd/78 flags=0x0) failed: Permission denied
+[1797206980.807596] [alphagpu24:3657193:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656898/fd/78 flags=0x0) failed: Permission denied
+[1797206980.807662] [alphagpu24:3656986:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657048/fd/78 flags=0x0) failed: Permission denied
+[1797206980.808459] [alphagpu24:3656898:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657193/fd/78 flags=0x0) failed: Permission denied
+[1797206980.808535] [alphagpu24:3656986:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657048/fd/78 flags=0x0) failed: Permission denied
+[1797206980.808581] [alphagpu24:3657193:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656898/fd/78 flags=0x0) failed: Permission denied
+[1797206980.817721] [alphagpu24:3657048:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656986/fd/78 flags=0x0) failed: Permission denied
+[1797206980.818593] [alphagpu24:3657048:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656986/fd/78 flags=0x0) failed: Permission denied
+[1797206980.819734] [alphagpu24:3656986:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657193/fd/78 flags=0x0) failed: Permission denied
+[1797206980.820597] [alphagpu24:3656986:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657193/fd/78 flags=0x0) failed: Permission denied
+[1797206980.824741] [alphagpu24:3656898:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656986/fd/78 flags=0x0) failed: Permission denied
+[1797206980.825610] [alphagpu24:3656898:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656986/fd/78 flags=0x0) failed: Permission denied
+[1797206981.540133] [alphagpu24:3657193:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656986/fd/223 flags=0x0) failed: Permission denied
+[1797206981.540129] [alphagpu24:3656898:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657048/fd/223 flags=0x0) failed: Permission denied
+[1797206981.540139] [alphagpu24:3656986:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656898/fd/223 flags=0x0) failed: Permission denied
+[1797206981.540192] [alphagpu24:3657048:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657193/fd/223 flags=0x0) failed: Permission denied
+[1797206981.541023] [alphagpu24:3656898:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657048/fd/223 flags=0x0) failed: Permission denied
+[1797206981.541032] [alphagpu24:3657193:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656986/fd/223 flags=0x0) failed: Permission denied
+[1797206981.541029] [alphagpu24:3656986:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3656898/fd/223 flags=0x0) failed: Permission denied
+[1797206981.541091] [alphagpu24:3657048:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/3657193/fd/223 flags=0x0) failed: Permission denied
+Traceback (most recent call last):
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 306, in <module>
+Traceback (most recent call last):
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 306, in <module>
+Traceback (most recent call last):
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 306, in <module>
+Traceback (most recent call last):
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 306, in <module>
+    main(
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 257, in main
+    main(
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 257, in main
+    main(
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.Error: (3, '2026-12-14 00:09:45 MSCCLPP 3657048 ERROR NET ib.cc:141 DMABUF is required but is not supported in this platform. (mscclpp failure: InvalidUsage)')
+    bench_correctness(
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.Error: (3, '2026-12-14 00:09:45 MSCCLPP 3656898 ERROR NET ib.cc:141 DMABUF is required but is not supported in this platform. (mscclpp failure: InvalidUsage)')
+    bench_correctness(
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.Error: (3, '2026-12-14 00:09:45 MSCCLPP 3656986 ERROR NET ib.cc:141 DMABUF is required but is not supported in this platform. (mscclpp failure: InvalidUsage)')
+    main(
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 257, in main
+    bench_correctness(
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 116, in bench_correctness
+    funcs[idx](stream)
+  File "/projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/src/mscclpp/python/test/executor_test.py", line 241, in <lambda>
+    lambda stream, inp=inp, res=res: executor.execute(
+                                     ^^^^^^^^^^^^^^^^^
+mscclpp._mscclpp.Error: (3, '2026-12-14 00:09:45 MSCCLPP 3657193 ERROR NET ib.cc:141 DMABUF is required but is not supported in this platform. (mscclpp failure: InvalidUsage)')
+terminate called without an active exception
+[alphagpu24:3656986] *** Process received signal ***
+[alphagpu24:3656986] Signal: Aborted (6)
+[alphagpu24:3656986] Signal code:  (-6)
+[alphagpu24:3656986] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu24:3656986] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu24:3656986] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu24:3656986] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu24:3656986] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550c114ff5]
+[alphagpu24:3656986] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550c12a0da]
+[alphagpu24:3656986] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550c114a55]
+[alphagpu24:3656986] [ 7] /projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/mscclpp/lib/libmscclpp.so.0(+0x144b8c)[0x1554c15b7b8c]
+[alphagpu24:3656986] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu24:3656986] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu24:3656986] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu24:3656986] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu24:3656986] [12] python(_start+0x25)[0x657ce5]
+[alphagpu24:3656986] *** End of error message ***
+terminate called without an active exception
+[alphagpu24:3656898] *** Process received signal ***
+[alphagpu24:3656898] Signal: Aborted (6)
+[alphagpu24:3656898] Signal code:  (-6)
+[alphagpu24:3656898] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu24:3656898] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu24:3656898] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu24:3656898] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu24:3656898] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550bb14ff5]
+[alphagpu24:3656898] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550bb2a0da]
+[alphagpu24:3656898] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550bb14a55]
+[alphagpu24:3656898] [ 7] /projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/mscclpp/lib/libmscclpp.so.0(+0x144b8c)[0x1554c11b7b8c]
+[alphagpu24:3656898] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu24:3656898] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu24:3656898] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu24:3656898] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu24:3656898] [12] python(_start+0x25)[0x657ce5]
+[alphagpu24:3656898] *** End of error message ***
+terminate called without an active exception
+[alphagpu24:3657193] *** Process received signal ***
+[alphagpu24:3657193] Signal: Aborted (6)
+[alphagpu24:3657193] Signal code:  (-6)
+terminate called without an active exception
+[alphagpu24:3657048] *** Process received signal ***
+[alphagpu24:3657048] Signal: Aborted (6)
+[alphagpu24:3657048] Signal code:  (-6)
+[alphagpu24:3657193] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu24:3657193] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu24:3657193] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu24:3657193] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu24:3657048] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x15555520a330]
+[alphagpu24:3657193] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550bd14ff5]
+[alphagpu24:3657048] [ 1] /lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x155555263b2c]
+[alphagpu24:3657193] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550bd2a0da]
+[alphagpu24:3657048] [ 2] /lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x15555520a27e]
+[alphagpu24:3657048] [ 3] /lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x1555551ed8ff]
+[alphagpu24:3657193] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550bd14a55]
+[alphagpu24:3657193] [ 7] /projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/mscclpp/lib/libmscclpp.so.0(+0x144b8c)[0x1554c13b7b8c]
+[alphagpu24:3657048] [ 4] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xa5ff5)[0x15550bd14ff5]
+[alphagpu24:3657193] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu24:3657193] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu24:3657048] [ 5] /lib/x86_64-linux-gnu/libstdc++.so.6(+0xbb0da)[0x15550bd2a0da]
+[alphagpu24:3657193] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu24:3657193] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu24:3657048] [ 6] /lib/x86_64-linux-gnu/libstdc++.so.6(_ZSt10unexpectedv+0x0)[0x15550bd14a55]
+[alphagpu24:3657193] [12] python(_start+0x25)[0x657ce5]
+[alphagpu24:3657193] *** End of error message ***
+[alphagpu24:3657048] [ 7] /projects/co/jlin4/agenticllm/wli10/envs/x86_64/forestcoll-eval-pt2506/mscclpp/lib/libmscclpp.so.0(+0x144b8c)[0x1554c13b7b8c]
+[alphagpu24:3657048] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x47a76)[0x15555520ca76]
+[alphagpu24:3657048] [ 9] /lib/x86_64-linux-gnu/libc.so.6(+0x47bbe)[0x15555520cbbe]
+[alphagpu24:3657048] [10] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1d1)[0x1555551ef1d1]
+[alphagpu24:3657048] [11] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x1555551ef28b]
+[alphagpu24:3657048] [12] python(_start+0x25)[0x657ce5]
+[alphagpu24:3657048] *** End of error message ***
+srun: error: alphagpu24: tasks 0-3: Aborted (core dumped)

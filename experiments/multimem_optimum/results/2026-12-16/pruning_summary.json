@@ -1,0 +1,290 @@
+[
+ {
+  "cost": "measured",
+  "nic": 46.0,
+  "servers": [
+   8,
+   8
+  ],
+  "forestColl": 221.02456140350873,
+  "forestCollTrees": 3937,
+  "prunedChosenBefore": 220.79999999999995,
+  "treesChosenBefore": 3,
+  "prunedChosenAfter": 275.1166789486613,
+  "treesChosenAfter": 1,
+  "prunedExtendedBest": 275.1166789486613,
+  "prunedExtendedEvenBest": 275.11667894866133,
+  "hierarchical": 278.11634923321446,
+  "optimum": 285.86653706150673,
+  "seedSpread": 2.220446049250313e-16,
+  "notFinished": []
+ },
+ {
+  "cost": "measured",
+  "nic": 92.0,
+  "servers": [
+   8,
+   8
+  ],
+  "forestColl": 245.55789473684212,
+  "forestCollTrees": 729,
+  "prunedChosenBefore": 245.33333333333334,
+  "treesChosenBefore": 1,
+  "prunedChosenAfter": 245.55789473684212,
+  "treesChosenAfter": 729,
+  "prunedExtendedBest": 245.55789473684212,
+  "prunedExtendedEvenBest": 275.1166789486613,
+  "hierarchical": 278.11634923321446,
+  "optimum": 314.1034814566675,
+  "seedSpread": 0.0,
+  "notFinished": []
+ },
+ {
+  "cost": "measured",
+  "nic": 46.0,
+  "servers": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "forestColl": 213.89473684210526,
+  "forestCollTrees": 127,
+  "prunedChosenBefore": 214.66666666666657,
+  "treesChosenBefore": 7,
+  "prunedChosenAfter": 245.33333333333334,
+  "treesChosenAfter": 1,
+  "prunedExtendedBest": 245.33333333333334,
+  "prunedExtendedEvenBest": 245.33333333333334,
+  "hierarchical": 245.33333333333334,
+  "optimum": 245.33333333333334,
+  "seedSpread": 0.0,
+  "notFinished": []
+ },
+ {
+  "cost": "measured",
+  "nic": 92.0,
+  "servers": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "forestColl": 237.6366723259761,
+  "forestCollTrees": 2187,
+  "prunedChosenBefore": 237.41935483870958,
+  "treesChosenBefore": 5,
+  "prunedChosenAfter": 245.33333333333334,
+  "treesChosenAfter": 1,
+  "prunedExtendedBest": 245.33333333333334,
+  "prunedExtendedEvenBest": 275.11667894866133,
+  "hierarchical": 278.11634923321446,
+  "optimum": 303.9711110870976,
+  "seedSpread": 0.0,
+  "notFinished": []
+ },
+ {
+  "cost": "ideal",
+  "nic": 50.0,
+  "servers": [
+   8,
+   8
+  ],
+  "forestColl": 281.5999999999999,
+  "forestCollTrees": 88,
+  "prunedChosenBefore": 285.71428571428567,
+  "treesChosenBefore": 5,
+  "prunedChosenAfter": 400.0,
+  "treesChosenAfter": 1,
+  "prunedExtendedBest": 400.0,
+  "prunedExtendedEvenBest": 400.00000000000006,
+  "hierarchical": 400.0,
+  "optimum": 400.0,
+  "seedSpread": 0.0,
+  "notFinished": []
+ },
+ {
+  "cost": "ideal",
+  "nic": 100.0,
+  "servers": [
+   8,
+   8
+  ],
+  "forestColl": 308.26666666666665,
+  "forestCollTrees": 289,
+  "prunedChosenBefore": 307.69230769230757,
+  "treesChosenBefore": 5,
+  "prunedChosenAfter": 400.0,
+  "treesChosenAfter": 1,
+  "prunedExtendedBest": 400.0,
+  "prunedExtendedEvenBest": 424.8888888888891,
+  "hierarchical": 424.8888888888889,
+  "optimum": 449.89629629629627,
+  "seedSpread": 0.0,
+  "notFinished": []
+ },
+ {
+  "cost": "ideal",
+  "nic": 50.0,
+  "servers": [
+   8,
+   7
+  ],
+  "forestColl": 282.8571428571428,
+  "forestCollTrees": 132,
+  "prunedChosenBefore": 291.6666666666667,
+  "treesChosenBefore": 7,
+  "prunedChosenAfter": 312.5,
+  "treesChosenAfter": 5,
+  "prunedExtendedBest": 312.5,
+  "prunedExtendedEvenBest": 350.00000000000006,
+  "hierarchical": null,
+  "optimum": 350.0,
+  "seedSpread": 0.0,
+  "notFinished": []
+ },
+ {
+  "cost": "ideal",
+  "nic": 100.0,
+  "servers": [
+   8,
+   7
+  ],
+  "forestColl": 309.6428571428571,
+  "forestCollTrees": 289,
+  "prunedChosenBefore": 312.5,
+  "treesChosenBefore": 5,
+  "prunedChosenAfter": 375.0,
+  "treesChosenAfter": 1,
+  "prunedExtendedBest": 375.0,
+  "prunedExtendedEvenBest": 418.25000000000017,
+  "hierarchical": null,
+  "optimum": 445.265873015873,
+  "seedSpread": 0.0,
+  "notFinished": []
+ },
+ {
+  "cost": "ideal",
+  "nic": 50.0,
+  "servers": [
+   8,
+   6
+  ],
+  "forestColl": 262.5,
+  "forestCollTrees": 3,
+  "prunedChosenBefore": 262.5,
+  "treesChosenBefore": 3,
+  "prunedChosenAfter": 262.5,
+  "treesChosenAfter": 3,
+  "prunedExtendedBest": 300.0,
+  "prunedExtendedEvenBest": 300.00000000000006,
+  "hierarchical": null,
+  "optimum": 299.9999999999999,
+  "seedSpread": 0.0,
+  "notFinished": []
+ },
+ {
+  "cost": "ideal",
+  "nic": 100.0,
+  "servers": [
+   8,
+   6
+  ],
+  "forestColl": 311.2307692307691,
+  "forestCollTrees": 289,
+  "prunedChosenBefore": 311.11111111111114,
+  "treesChosenBefore": 4,
+  "prunedChosenAfter": 350.0,
+  "treesChosenAfter": 1,
+  "prunedExtendedBest": 350.0,
+  "prunedExtendedEvenBest": 409.7142857142859,
+  "hierarchical": null,
+  "optimum": 440.2148962148964,
+  "seedSpread": 0.0,
+  "notFinished": []
+ },
+ {
+  "cost": "ideal",
+  "nic": 50.0,
+  "servers": [
+   8,
+   4
+  ],
+  "forestColl": 150.0,
+  "forestCollTrees": 1,
+  "prunedChosenBefore": 150.0,
+  "treesChosenBefore": 1,
+  "prunedChosenAfter": 150.0,
+  "treesChosenAfter": 1,
+  "prunedExtendedBest": 150.0,
+  "prunedExtendedEvenBest": 200.00000000000003,
+  "hierarchical": null,
+  "optimum": 200.0,
+  "seedSpread": 0.0,
+  "notFinished": []
+ },
+ {
+  "cost": "ideal",
+  "nic": 100.0,
+  "servers": [
+   8,
+   4
+  ],
+  "forestColl": 300.0,
+  "forestCollTrees": 1,
+  "prunedChosenBefore": 300.0,
+  "treesChosenBefore": 1,
+  "prunedChosenAfter": 300.0,
+  "treesChosenAfter": 1,
+  "prunedExtendedBest": 348.83720930232545,
+  "prunedExtendedEvenBest": 382.40000000000015,
+  "hierarchical": null,
+  "optimum": 386.79999999999984,
+  "seedSpread": 0.0,
+  "notFinished": []
+ },
+ {
+  "cost": "ideal",
+  "nic": 50.0,
+  "servers": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "forestColl": 266.6666666666667,
+  "forestCollTrees": 1,
+  "prunedChosenBefore": 266.6666666666667,
+  "treesChosenBefore": 1,
+  "prunedChosenAfter": 266.6666666666667,
+  "treesChosenAfter": 1,
+  "prunedExtendedBest": 266.6666666666667,
+  "prunedExtendedEvenBest": 266.6666666666667,
+  "hierarchical": 266.6666666666667,
+  "optimum": 266.6666666666667,
+  "seedSpread": 0.0,
+  "notFinished": []
+ },
+ {
+  "cost": "ideal",
+  "nic": 100.0,
+  "servers": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "forestColl": 298.32258064516105,
+  "forestCollTrees": 289,
+  "prunedChosenBefore": 299.9999999999999,
+  "treesChosenBefore": 3,
+  "prunedChosenAfter": 320.0,
+  "treesChosenAfter": 1,
+  "prunedExtendedBest": 320.0,
+  "prunedExtendedEvenBest": 400.0,
+  "hierarchical": 424.8888888888889,
+  "optimum": 435.3835125448029,
+  "seedSpread": 0.0,
+  "notFinished": []
+ }
+]

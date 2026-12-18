@@ -1,0 +1,60 @@
+job=277307 host_a=alphagpu01 host_b=alphagpu08 gpus_per_node=2 start_utc=2026-12-14T20:03:49Z
+mscclpp_commit=5021b19b4762256ac72b49861bc205a00896a5fd branch=multimem-synthesis
+forestcoll_commit=ed333a716b644f4a62b38120c368c744ca58ce71
+perftest=Version: 6.28
+inventory exit=0 utc=2026-12-14T20:03:52Z
+nearest_a=mlx5_2 mlx5_4 nearest_b=mlx5_2 mlx5_4 verbs_order_a=mlx5_0 mlx5_1 mlx5_2 mlx5_3 mlx5_4 mlx5_5 mlx5_6 mlx5_7 mlx5_8 mlx5_9 verbs_order_b=mlx5_0 mlx5_1 mlx5_2 mlx5_3 mlx5_4 mlx5_5 mlx5_6 mlx5_7 mlx5_8 mlx5_9
+probe_rdma exit=0 utc=2026-12-14T20:04:02Z
+plan_pairs_ch1 exit=0 utc=2026-12-14T20:04:25Z
+plan_pairs_ch4 exit=0 utc=2026-12-14T20:04:48Z
+plan_hier_in1 exit=0 utc=2026-12-14T20:05:11Z
+plan_hier_in4 exit=0 utc=2026-12-14T20:05:33Z
+perftest_r1 exit=0 utc=2026-12-14T20:06:40Z
+mscclpp_r1_pairs_nearest_ch1_64M exit=0 utc=2026-12-14T20:07:22Z
+mscclpp_r1_pairs_default_ch1_64M exit=0 utc=2026-12-14T20:08:04Z
+mscclpp_r1_pairs_nearest_ch4_64M exit=0 utc=2026-12-14T20:08:45Z
+mscclpp_r1_pairs_default_ch4_64M exit=0 utc=2026-12-14T20:09:27Z
+mscclpp_r1_pairs_nearest_ch1_256M exit=0 utc=2026-12-14T20:10:08Z
+mscclpp_r1_pairs_default_ch1_256M exit=0 utc=2026-12-14T20:10:51Z
+mscclpp_r1_pairs_nearest_ch4_256M exit=0 utc=2026-12-14T20:11:34Z
+mscclpp_r1_pairs_default_ch4_256M exit=0 utc=2026-12-14T20:12:17Z
+mscclpp_r1_hier_nearest_in1_64M exit=0 utc=2026-12-14T20:12:59Z
+mscclpp_r1_hier_default_in1_64M exit=0 utc=2026-12-14T20:13:41Z
+mscclpp_r1_hier_nearest_in4_64M exit=0 utc=2026-12-14T20:14:23Z
+mscclpp_r1_hier_default_in4_64M exit=139 utc=2026-12-14T20:15:16Z
+mscclpp_r1_hier_nearest_in1_256M exit=0 utc=2026-12-14T20:15:59Z
+mscclpp_r1_hier_default_in1_256M exit=139 utc=2026-12-14T20:16:54Z
+mscclpp_r1_hier_nearest_in4_256M exit=0 utc=2026-12-14T20:17:38Z
+mscclpp_r1_hier_default_in4_256M exit=139 utc=2026-12-14T20:18:32Z
+mscclpp_r1_hier_nearest_in1_1G exit=0 utc=2026-12-14T20:19:23Z
+mscclpp_r1_hier_default_in1_1G exit=0 utc=2026-12-14T20:20:17Z
+mscclpp_r1_hier_nearest_in4_1G exit=0 utc=2026-12-14T20:21:02Z
+mscclpp_r1_hier_default_in4_1G exit=139 utc=2026-12-14T20:21:59Z
+nccl_r1_allreduce_auto exit=0 utc=2026-12-14T20:22:16Z
+nccl_r1_allreduce_ring exit=0 utc=2026-12-14T20:22:34Z
+nccl_r1_allreduce_tree exit=0 utc=2026-12-14T20:22:51Z
+perftest_r2 exit=0 utc=2026-12-14T20:23:58Z
+mscclpp_r2_pairs_nearest_ch1_64M exit=0 utc=2026-12-14T20:24:40Z
+mscclpp_r2_pairs_default_ch1_64M exit=0 utc=2026-12-14T20:25:23Z
+mscclpp_r2_pairs_nearest_ch4_64M exit=0 utc=2026-12-14T20:26:05Z
+mscclpp_r2_pairs_default_ch4_64M exit=0 utc=2026-12-14T20:26:47Z
+mscclpp_r2_pairs_nearest_ch1_256M exit=0 utc=2026-12-14T20:27:29Z
+mscclpp_r2_pairs_default_ch1_256M exit=139 utc=2026-12-14T20:28:21Z
+mscclpp_r2_pairs_nearest_ch4_256M exit=0 utc=2026-12-14T20:29:04Z
+mscclpp_r2_pairs_default_ch4_256M exit=0 utc=2026-12-14T20:29:47Z
+mscclpp_r2_hier_nearest_in1_64M exit=0 utc=2026-12-14T20:30:30Z
+mscclpp_r2_hier_default_in1_64M exit=0 utc=2026-12-14T20:31:13Z
+mscclpp_r2_hier_nearest_in4_64M exit=0 utc=2026-12-14T20:31:55Z
+mscclpp_r2_hier_default_in4_64M exit=139 utc=2026-12-14T20:32:47Z
+mscclpp_r2_hier_nearest_in1_256M exit=0 utc=2026-12-14T20:33:31Z
+mscclpp_r2_hier_default_in1_256M exit=139 utc=2026-12-14T20:34:25Z
+mscclpp_r2_hier_nearest_in4_256M exit=0 utc=2026-12-14T20:35:08Z
+mscclpp_r2_hier_default_in4_256M exit=0 utc=2026-12-14T20:35:52Z
+mscclpp_r2_hier_nearest_in1_1G exit=0 utc=2026-12-14T20:36:43Z
+mscclpp_r2_hier_default_in1_1G exit=139 utc=2026-12-14T20:37:47Z
+mscclpp_r2_hier_nearest_in4_1G exit=0 utc=2026-12-14T20:38:32Z
+mscclpp_r2_hier_default_in4_1G exit=139 utc=2026-12-14T20:39:31Z
+nccl_r2_allreduce_auto exit=0 utc=2026-12-14T20:39:48Z
+nccl_r2_allreduce_ring exit=0 utc=2026-12-14T20:40:06Z
+nccl_r2_allreduce_tree exit=0 utc=2026-12-14T20:40:24Z
+end_utc=2026-12-14T20:40:24Z

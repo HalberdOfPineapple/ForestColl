@@ -1,0 +1,324 @@
+[alphagpu04:2271691] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu06:2299023] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+# nccl-tests version 2.22.0 (826b3e6) nccl-headers=22703 nccl-library=22703
+# Collective test starting: sendrecv_perf
+# nThread 1 nGpus 1 minBytes 1048576 maxBytes 1073741824 step: 4(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0 unalign: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 2271691 on alphagpu04 device  0 [0000:9a:00] NVIDIA H100 80GB HBM3
+#  Rank  1 Group  0 Pid 2299023 on alphagpu06 device  0 [0000:3a:00] NVIDIA H100 80GB HBM3
+alphagpu04:2271691:2271691 [0] NCCL INFO cudaDriverVersion 13000
+alphagpu04:2271691:2271691 [0] NCCL INFO NCCL version 2.27.3+cuda12.9
+alphagpu06:2299023:2299023 [0] NCCL INFO cudaDriverVersion 13000
+alphagpu06:2299023:2299023 [0] NCCL INFO NCCL version 2.27.3+cuda12.9
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/Plugin: Plugin name set by env to libnccl-net.so
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v10 (v10)
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/Plugin: Loaded collnet plugin NCCL RDMA Plugin v10 (v10)
+alphagpu06:2299023:2299161 [0] NCCL INFO Successfully loaded external plugin libnccl-net.so
+alphagpu06:2299023:2299161 [0] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+alphagpu06:2299023:2299161 [0] NCCL INFO P2P plugin v10 IBext_v10
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : Made virtual device [0] name=mlx5_0 speed=400000 ndevs=1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : Made virtual device [1] name=mlx5_1 speed=400000 ndevs=1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : Made virtual device [2] name=mlx5_2 speed=400000 ndevs=1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : Made virtual device [3] name=mlx5_3 speed=400000 ndevs=1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : Made virtual device [4] name=mlx5_4 speed=400000 ndevs=1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : Made virtual device [5] name=mlx5_5 speed=400000 ndevs=1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : Made virtual device [6] name=mlx5_6 speed=400000 ndevs=1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/Plugin: Plugin name set by env to libnccl-net.so
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v10 (v10)
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/Plugin: Loaded collnet plugin NCCL RDMA Plugin v10 (v10)
+alphagpu04:2271691:2271847 [0] NCCL INFO Successfully loaded external plugin libnccl-net.so
+alphagpu04:2271691:2271847 [0] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+alphagpu04:2271691:2271847 [0] NCCL INFO P2P plugin v10 IBext_v10
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : Made virtual device [7] name=mlx5_7 speed=400000 ndevs=1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : Made virtual device [0] name=mlx5_0 speed=400000 ndevs=1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : Made virtual device [8] name=mlx5_8 speed=400000 ndevs=1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : Made virtual device [1] name=mlx5_1 speed=400000 ndevs=1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : Made virtual device [9] name=mlx5_9 speed=400000 ndevs=1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.12<0>
+alphagpu06:2299023:2299161 [0] NCCL INFO Initialized NET plugin IBext_v10
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : Made virtual device [2] name=mlx5_2 speed=400000 ndevs=1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu06:2299023:2299161 [0] NCCL INFO Assigned NET plugin IBext_v10 to comm
+alphagpu06:2299023:2299161 [0] NCCL INFO Using network IBext_v10
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : Made virtual device [3] name=mlx5_3 speed=400000 ndevs=1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : Made virtual device [4] name=mlx5_4 speed=400000 ndevs=1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : Made virtual device [5] name=mlx5_5 speed=400000 ndevs=1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : Made virtual device [6] name=mlx5_6 speed=400000 ndevs=1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : Made virtual device [7] name=mlx5_7 speed=400000 ndevs=1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : Made virtual device [8] name=mlx5_8 speed=400000 ndevs=1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : Made virtual device [9] name=mlx5_9 speed=400000 ndevs=1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.10<0>
+alphagpu04:2271691:2271847 [0] NCCL INFO Initialized NET plugin IBext_v10
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu04:2271691:2271847 [0] NCCL INFO Assigned NET plugin IBext_v10 to comm
+alphagpu04:2271691:2271847 [0] NCCL INFO Using network IBext_v10
+alphagpu04:2271691:2271847 [0] NCCL INFO ncclCommInitRankConfig comm 0x555559ad6a20 rank 0 nranks 2 cudaDev 0 nvmlDev 2 busId 9a000 commId 0x9380273ad7492434 - Init START
+alphagpu06:2299023:2299161 [0] NCCL INFO ncclCommInitRankConfig comm 0x555559956820 rank 1 nranks 2 cudaDev 0 nvmlDev 2 busId 3a000 commId 0x9380273ad7492434 - Init START
+alphagpu04:2271691:2271847 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+alphagpu06:2299023:2299161 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+alphagpu06:2299023:2299161 [0] NCCL INFO MNNVL busId 0x3a000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+alphagpu04:2271691:2271847 [0] NCCL INFO MNNVL busId 0x9a000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 6 'mlx5_6'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 7 'mlx5_7'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 6 'mlx5_6'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 7 'mlx5_7'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 8 'mlx5_8
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 8 'mlx5_8
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 8 'mlx5_8'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 9 'mlx5_9
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 9 'mlx5_9
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 9 'mlx5_9'
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 8 'mlx5_8
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 8 'mlx5_8
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 9 'mlx5_9
+alphagpu04:2271691:2271847 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 9 'mlx5_9
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 6 'mlx5_6'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 7 'mlx5_7'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 6 'mlx5_6'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 7 'mlx5_7'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 8 'mlx5_8
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 8 'mlx5_8
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 8 'mlx5_8'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 9 'mlx5_9
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 9 'mlx5_9
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 9 'mlx5_9'
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 8 'mlx5_8
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 8 'mlx5_8
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 9 'mlx5_9
+alphagpu06:2299023:2299161 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 9 'mlx5_9
+alphagpu04:2271691:2271847 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 5 (distance 4 <= 5), read 0 mode Default
+alphagpu04:2271691:2271847 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 5 (distance 4 <= 5), read 0 mode Default
+alphagpu06:2299023:2299161 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu06:2299023:2299161 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu06:2299023:2299161 [0] NCCL INFO Setting affinity for GPU 2 to 0-3
+alphagpu04:2271691:2271847 [0] NCCL INFO comm 0x555559ad6a20 rank 0 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
+alphagpu04:2271691:2271847 [0] NCCL INFO Channel 00/04 : 0 1
+alphagpu04:2271691:2271847 [0] NCCL INFO Channel 01/04 : 0 1
+alphagpu04:2271691:2271847 [0] NCCL INFO Channel 02/04 : 0 1
+alphagpu04:2271691:2271847 [0] NCCL INFO Channel 03/04 : 0 1
+alphagpu04:2271691:2271847 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1 [2] -1/-1/-1->0->1 [3] -1/-1/-1->0->1
+alphagpu04:2271691:2271847 [0] NCCL INFO P2P Chunksize set to 131072
+alphagpu06:2299023:2299161 [0] NCCL INFO comm 0x555559956820 rank 1 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
+alphagpu06:2299023:2299161 [0] NCCL INFO Trees [0] -1/-1/-1->1->0 [1] -1/-1/-1->1->0 [2] 0/-1/-1->1->-1 [3] 0/-1/-1->1->-1
+alphagpu06:2299023:2299161 [0] NCCL INFO P2P Chunksize set to 131072
+alphagpu06:2299023:2299161 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+alphagpu06:2299023:2299221 [0] NCCL INFO [Proxy Service] Device 0 CPU core 3
+alphagpu04:2271691:2271847 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+alphagpu04:2271691:2271847 [0] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0
+alphagpu04:2271691:2271899 [0] NCCL INFO [Proxy Service] Device 0 CPU core 5
+alphagpu06:2299023:2299222 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 1
+alphagpu04:2271691:2271900 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 2
+alphagpu06:2299023:2299161 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+alphagpu06:2299023:2299161 [0] NCCL INFO 4 coll channels, 4 collnet channels, 0 nvls channels, 4 p2p channels, 2 p2p channels per peer
+alphagpu06:2299023:2299161 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+alphagpu06:2299023:2299161 [0] NCCL INFO ncclCommInitRankConfig comm 0x555559956820 rank 1 nranks 2 cudaDev 0 nvmlDev 2 busId 3a000 commId 0x9380273ad7492434 - Init COMPLETE
+alphagpu06:2299023:2299161 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 2 total 1.67 (kernels 1.22, alloc 0.35, bootstrap 0.00, allgathers 0.01, topo 0.07, graphs 0.00, connections 0.01, rest 0.01)
+alphagpu04:2271691:2271847 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+alphagpu04:2271691:2271847 [0] NCCL INFO 4 coll channels, 4 collnet channels, 0 nvls channels, 4 p2p channels, 2 p2p channels per peer
+alphagpu04:2271691:2271847 [0] NCCL INFO CC Off, workFifoBytes 1048576
+alphagpu04:2271691:2271847 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+alphagpu04:2271691:2271847 [0] NCCL INFO ncclCommInitRankConfig comm 0x555559ad6a20 rank 0 nranks 2 cudaDev 0 nvmlDev 2 busId 9a000 commId 0x9380273ad7492434 - Init COMPLETE
+alphagpu04:2271691:2271847 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 2 total 1.67 (kernels 1.30, alloc 0.27, bootstrap 0.01, allgathers 0.03, topo 0.05, graphs 0.00, connections 0.01, rest 0.01)
+#
+#                                                              out-of-place                       in-place
+#       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)             (us)  (GB/s)  (GB/s)        
+     1048576        262144     float     sum      -1alphagpu04:2271691:2271901 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 5 (distance 4 <= 5), read 0 mode Default
+alphagpu04:2271691:2271901 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271901 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu06:2299023:2299223 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu06:2299023:2299223 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299223 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu04:2271691:2271899 [0] NCCL INFO New proxy recv connection 0 from local rank 0, transport 2
+alphagpu04:2271691:2271902 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 5
+alphagpu04:2271691:2271901 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x15522c000d20
+alphagpu04:2271691:2271899 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271899 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271901 [0] NCCL INFO Channel 01/1 : 1[2] -> 0[2] [receive] via NET/IBext_v10/5/GDRDMA/Shared
+alphagpu04:2271691:2271901 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 5 (distance 4 <= 5), read 0 mode Default
+alphagpu04:2271691:2271901 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271901 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271899 [0] NCCL INFO New proxy recv connection 1 from local rank 0, transport 2
+alphagpu04:2271691:2271901 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x15522c000d98
+alphagpu04:2271691:2271899 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271899 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271901 [0] NCCL INFO Channel 03/1 : 1[2] -> 0[2] [receive] via NET/IBext_v10/5/GDRDMA/Shared
+alphagpu04:2271691:2271901 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 5 (distance 4 <= 5), read 1 mode Default
+alphagpu04:2271691:2271899 [0] NCCL INFO New proxy send connection 2 from local rank 0, transport 2
+alphagpu04:2271691:2271901 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x15522c000e10
+alphagpu04:2271691:2271899 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271899 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271901 [0] NCCL INFO Channel 01/1 : 0[2] -> 1[2] [send] via NET/IBext_v10/5/GDRDMA/Shared
+alphagpu04:2271691:2271901 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 5 (distance 4 <= 5), read 1 mode Default
+alphagpu04:2271691:2271899 [0] NCCL INFO New proxy send connection 3 from local rank 0, transport 2
+alphagpu04:2271691:2271901 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x15522c000e88
+alphagpu06:2299023:2299221 [0] NCCL INFO New proxy recv connection 0 from local rank 0, transport 2
+alphagpu06:2299023:2299224 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 1
+alphagpu06:2299023:2299223 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155230000d20
+alphagpu06:2299023:2299221 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299221 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299223 [0] NCCL INFO Channel 01/1 : 0[2] -> 1[2] [receive] via NET/IBext_v10/2/GDRDMA/Shared
+alphagpu06:2299023:2299223 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu06:2299023:2299223 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299223 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu04:2271691:2271899 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271899 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu04:2271691:2271901 [0] NCCL INFO Channel 03/1 : 0[2] -> 1[2] [send] via NET/IBext_v10/5/GDRDMA/Shared
+alphagpu06:2299023:2299221 [0] NCCL INFO New proxy recv connection 1 from local rank 0, transport 2
+alphagpu06:2299023:2299223 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155230000d98
+alphagpu06:2299023:2299221 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299221 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299223 [0] NCCL INFO Channel 03/1 : 0[2] -> 1[2] [receive] via NET/IBext_v10/2/GDRDMA/Shared
+alphagpu06:2299023:2299223 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu06:2299023:2299221 [0] NCCL INFO New proxy send connection 2 from local rank 0, transport 2
+alphagpu06:2299023:2299223 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155230000e10
+alphagpu06:2299023:2299221 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299221 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299223 [0] NCCL INFO Channel 01/1 : 1[2] -> 0[2] [send] via NET/IBext_v10/2/GDRDMA/Shared
+alphagpu06:2299023:2299223 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu06:2299023:2299221 [0] NCCL INFO New proxy send connection 3 from local rank 0, transport 2
+alphagpu06:2299023:2299223 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155230000e88
+alphagpu06:2299023:2299221 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299221 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu06:2299023:2299223 [0] NCCL INFO Channel 03/1 : 1[2] -> 0[2] [send] via NET/IBext_v10/2/GDRDMA/Shared
+alphagpu06:2299023:2299221 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2851 mtu 5 LID 92 subnet-prefix 33022  FLID 0 fifoRkey=0x17d897 fifoLkey=0x17d897
+alphagpu04:2271691:2271899 [0] NCCL INFO NET/IB: NCCL Dev 5 IbDev 5 Port 1 qpn 2413 mtu 5 LID 121 subnet-prefix 33022  FLID 0 fifoRkey=0x1f8d4c fifoLkey=0x1f8d4c
+alphagpu04:2271691:2271899 [0] NCCL INFO NET/IB: NCCL Dev 5 IbDev 5 Port 1 qpn 2416 mtu 5 LID 121 subnet-prefix 33022  FLID 0 fifoRkey=0x17eaa9 fifoLkey=0x17eaa9
+alphagpu06:2299023:2299221 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2854 mtu 5 LID 92 subnet-prefix 33022  FLID 0 fifoRkey=0x17a463 fifoLkey=0x17a463
+   110.21    9.51    9.51       0    84.99   12.34   12.34    N/A
+     4194304       1048576     float     sum      -1   233.55   17.96   17.96       0   234.58   17.88   17.88    N/A
+    16777216       4194304     float     sum      -1   780.58   21.49   21.49       0   775.08   21.65   21.65    N/A
+    67108864      16777216     float     sum      -1  2991.56   22.43   22.43       0  2998.80   22.38   22.38    N/A
+   268435456      67108864     float     sum      -1  11809.6   22.73   22.73       0  11798.9   22.75   22.75    N/A
+  1073741824     268435456     float     sum      -1  47458.4   22.62   22.62       0  47582.3   22.57   22.57    N/A
+alphagpu04:2271691:2271691 [0] NCCL INFO comm 0x555559ad6a20 rank 0 nranks 2 cudaDev 0 busId 9a000 - Destroy COMPLETE
+alphagpu06:2299023:2299023 [0] NCCL INFO comm 0x555559956820 rank 1 nranks 2 cudaDev 0 busId 3a000 - Destroy COMPLETE
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 19.6927 
+#
+# Collective test concluded: sendrecv_perf
+#
+

@@ -1,0 +1,64 @@
+[alphagpu18:1107426] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu18:1107538] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu13:1210410] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu13:1210460] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[1797235201.724964] [alphagpu18:1107538:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1107426/fd/70 flags=0x0) failed: Permission denied
+[1797235201.724994] [alphagpu18:1107426:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1107538/fd/70 flags=0x0) failed: Permission denied
+[1797235201.725943] [alphagpu18:1107538:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1107426/fd/70 flags=0x0) failed: Permission denied
+[1797235201.726014] [alphagpu18:1107426:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1107538/fd/70 flags=0x0) failed: Permission denied
+[1797235202.042343] [alphagpu13:1210410:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1210460/fd/70 flags=0x0) failed: Permission denied
+[1797235202.042540] [alphagpu13:1210460:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1210410/fd/70 flags=0x0) failed: Permission denied
+[1797235202.043147] [alphagpu13:1210410:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1210460/fd/70 flags=0x0) failed: Permission denied
+[1797235202.043381] [alphagpu13:1210460:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1210410/fd/70 flags=0x0) failed: Permission denied
+[1797235203.188029] [alphagpu13:1210410:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1210460/fd/215 flags=0x0) failed: Permission denied
+[1797235203.184925] [alphagpu18:1107538:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1107426/fd/215 flags=0x0) failed: Permission denied
+[1797235203.185164] [alphagpu18:1107426:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1107538/fd/215 flags=0x0) failed: Permission denied
+[1797235203.188759] [alphagpu13:1210410:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1210460/fd/215 flags=0x0) failed: Permission denied
+[1797235203.185827] [alphagpu18:1107538:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1107426/fd/215 flags=0x0) failed: Permission denied
+[1797235203.189152] [alphagpu13:1210460:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1210410/fd/215 flags=0x0) failed: Permission denied
+[1797235203.186066] [alphagpu18:1107426:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1107538/fd/215 flags=0x0) failed: Permission denied
+[1797235203.192301] [alphagpu13:1210460:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1210410/fd/215 flags=0x0) failed: Permission denied
+2026-12-14 08:00:05 MSCCLPP 1107426 INFO NET mlx5dv_wrapper.cc:64 libmlx5 loaded successfully
+2026-12-14 08:00:05 MSCCLPP 1107426 INFO NET ib.cc:525 IB device mlx5_0 supports mlx5 Direct Verbs
+2026-12-14 08:00:05 MSCCLPP 1107426 INFO NET ib.cc:550 IB device mlx5_0 does not support Data Direct
+2026-12-14 08:00:05 MSCCLPP 1107538 INFO NET mlx5dv_wrapper.cc:64 libmlx5 loaded successfully
+2026-12-14 08:00:05 MSCCLPP 1107538 INFO NET ib.cc:525 IB device mlx5_1 supports mlx5 Direct Verbs
+2026-12-14 08:00:05 MSCCLPP 1107538 INFO NET ib.cc:550 IB device mlx5_1 does not support Data Direct
+2026-12-14 08:00:07 MSCCLPP 1210410 INFO NET mlx5dv_wrapper.cc:64 libmlx5 loaded successfully
+2026-12-14 08:00:07 MSCCLPP 1210410 INFO NET ib.cc:525 IB device mlx5_0 supports mlx5 Direct Verbs
+2026-12-14 08:00:07 MSCCLPP 1210410 INFO NET ib.cc:550 IB device mlx5_0 does not support Data Direct
+2026-12-14 08:00:07 MSCCLPP 1107426 INFO NET registered_memory.cc:60 IB mr for address 0x10577d00 with size 8 is registered
+2026-12-14 08:00:07 MSCCLPP 1107426 INFO NET registered_memory.cc:60 IB mr for address 0x15510be00008 with size 8 is registered
+2026-12-14 08:00:07 MSCCLPP 1210410 INFO NET registered_memory.cc:60 IB mr for address 0x105738c0 with size 8 is registered
+2026-12-14 08:00:07 MSCCLPP 1210410 INFO NET registered_memory.cc:60 IB mr for address 0x155107e00008 with size 8 is registered
+2026-12-14 08:00:07 MSCCLPP 1210460 INFO NET mlx5dv_wrapper.cc:64 libmlx5 loaded successfully
+2026-12-14 08:00:07 MSCCLPP 1210460 INFO NET ib.cc:525 IB device mlx5_1 supports mlx5 Direct Verbs
+2026-12-14 08:00:07 MSCCLPP 1210460 INFO NET ib.cc:550 IB device mlx5_1 does not support Data Direct
+2026-12-14 08:00:07 MSCCLPP 1210460 INFO NET registered_memory.cc:60 IB mr for address 0x10520bf0 with size 8 is registered
+2026-12-14 08:00:07 MSCCLPP 1107538 INFO NET registered_memory.cc:60 IB mr for address 0x10518770 with size 8 is registered
+2026-12-14 08:00:07 MSCCLPP 1210460 INFO NET registered_memory.cc:60 IB mr for address 0x15510fe00008 with size 8 is registered
+2026-12-14 08:00:07 MSCCLPP 1107538 INFO NET registered_memory.cc:60 IB mr for address 0x15510fe00008 with size 8 is registered
+2026-12-14 08:00:07 MSCCLPP 1210410 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 268435456 is registered
+2026-12-14 08:00:07 MSCCLPP 1107426 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 268435456 is registered
+2026-12-14 08:00:07 MSCCLPP 1210460 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 268435456 is registered
+2026-12-14 08:00:07 MSCCLPP 1107538 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 268435456 is registered
+2026-12-14 08:00:07 MSCCLPP 1210410 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 268435456 is registered
+2026-12-14 08:00:07 MSCCLPP 1210460 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 268435456 is registered
+2026-12-14 08:00:07 MSCCLPP 1107426 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 268435456 is registered
+2026-12-14 08:00:07 MSCCLPP 1107538 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 268435456 is registered
+2026-12-14 08:00:07 MSCCLPP 1210410 INFO NET registered_memory.cc:60 IB mr for address 0x15511e000000 with size 67108864 is registered
+2026-12-14 08:00:07 MSCCLPP 1107426 INFO NET registered_memory.cc:60 IB mr for address 0x155120000000 with size 67108864 is registered
+2026-12-14 08:00:07 MSCCLPP 1210460 INFO NET registered_memory.cc:60 IB mr for address 0x155126000000 with size 67108864 is registered
+2026-12-14 08:00:07 MSCCLPP 1107538 INFO NET registered_memory.cc:60 IB mr for address 0x155126000000 with size 67108864 is registered
+2026-12-14 08:00:07 MSCCLPP 1210410 INFO NET registered_memory.cc:60 IB mr for address 0x15511e000000 with size 67108864 is registered
+2026-12-14 08:00:07 MSCCLPP 1107426 INFO NET registered_memory.cc:60 IB mr for address 0x155120000000 with size 67108864 is registered
+2026-12-14 08:00:07 MSCCLPP 1107538 INFO NET registered_memory.cc:60 IB mr for address 0x155126000000 with size 67108864 is registered
+2026-12-14 08:00:07 MSCCLPP 1210460 INFO NET registered_memory.cc:60 IB mr for address 0x155126000000 with size 67108864 is registered
+2026-12-14 08:00:07 MSCCLPP 1107426 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 268435456 is registered
+2026-12-14 08:00:07 MSCCLPP 1210410 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 268435456 is registered
+2026-12-14 08:00:07 MSCCLPP 1210460 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 268435456 is registered
+2026-12-14 08:00:07 MSCCLPP 1107538 INFO NET registered_memory.cc:60 IB mr for address 0x402000000 with size 268435456 is registered
+Rank: 2 Execution time: 22636.5087890625 us, data size: 268435456 bytes data type: float16 bandwidth: 11.04 GB/s, packet type: mscclpp._mscclpp.CppPacketType.LL16
+Rank: 0 Execution time: 22636.13037109375 us, data size: 268435456 bytes data type: float16 bandwidth: 11.04 GB/s, packet type: mscclpp._mscclpp.CppPacketType.LL16
+Rank: 3 Execution time: 22636.5673828125 us, data size: 268435456 bytes data type: float16 bandwidth: 11.04 GB/s, packet type: mscclpp._mscclpp.CppPacketType.LL16
+Rank: 1 Execution time: 22636.17431640625 us, data size: 268435456 bytes data type: float16 bandwidth: 11.04 GB/s, packet type: mscclpp._mscclpp.CppPacketType.LL16

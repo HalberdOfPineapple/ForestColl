@@ -1,0 +1,3 @@
+---------------------------------------------------------------------------------------
+srun: error: alphagpu06: task 0: Exited with exit code 1
+Perftest doesn't support CUDA latency test with write (without immediate) verb

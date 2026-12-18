@@ -1,0 +1,1486 @@
+[alphagpu01:969789] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu08:1437598] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu01:969806] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu08:1437647] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[1797280075.631788] [alphagpu08:1437647:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1437598/fd/70 flags=0x0) failed: Permission denied
+[1797280075.635448] [alphagpu08:1437647:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1437598/fd/70 flags=0x0) failed: Permission denied
+[1797280075.640744] [alphagpu08:1437598:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1437647/fd/70 flags=0x0) failed: Permission denied
+[1797280075.644408] [alphagpu08:1437598:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1437647/fd/70 flags=0x0) failed: Permission denied
+[1797280075.650113] [alphagpu01:969806:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/969789/fd/70 flags=0x0) failed: Permission denied
+[1797280075.651444] [alphagpu01:969789:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/969806/fd/70 flags=0x0) failed: Permission denied
+[1797280075.653788] [alphagpu01:969806:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/969789/fd/70 flags=0x0) failed: Permission denied
+[1797280075.655098] [alphagpu01:969789:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/969806/fd/70 flags=0x0) failed: Permission denied
+[1797280077.186593] [alphagpu08:1437598:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1437647/fd/215 flags=0x0) failed: Permission denied
+[1797280077.185046] [alphagpu01:969789:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/969806/fd/215 flags=0x0) failed: Permission denied
+[1797280077.185241] [alphagpu01:969806:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/969789/fd/215 flags=0x0) failed: Permission denied
+[1797280077.186825] [alphagpu08:1437647:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1437598/fd/215 flags=0x0) failed: Permission denied
+[1797280077.187117] [alphagpu01:969789:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/969806/fd/215 flags=0x0) failed: Permission denied
+[1797280077.188829] [alphagpu08:1437598:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1437647/fd/215 flags=0x0) failed: Permission denied
+[1797280077.190025] [alphagpu08:1437647:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1437598/fd/215 flags=0x0) failed: Permission denied
+[1797280077.188766] [alphagpu01:969806:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/969789/fd/215 flags=0x0) failed: Permission denied
+2026-12-14 20:27:57 MSCCLPP 1437598 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 0
+2026-12-14 20:27:57 MSCCLPP 1437647 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 0
+2026-12-14 20:27:57 MSCCLPP 969806 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 0
+2026-12-14 20:27:57 MSCCLPP 969789 INFO CONN port_channel.cc:40 NUMA node of ProxyService proxy thread is set to 0
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:336 IBConnection via mlx5_1 created with atomic mode
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:336 IBConnection via mlx5_1 created with atomic mode
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:336 IBConnection via mlx5_1 created with atomic mode
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:336 IBConnection via mlx5_1 created with atomic mode
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 0 -> 1
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 1 -> 2
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 0 -> 1
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 1 -> 2
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 0 -> 1
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 1 -> 2
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 0 -> 1
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 1 -> 2
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 2 -> 3
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 2 -> 3
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 3 -> 4
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 3 -> 4
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 2 -> 3
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 2 -> 3
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 3 -> 4
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 3 -> 4
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 4 -> 5
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 5 -> 6
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 4 -> 5
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 5 -> 6
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 4 -> 5
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:04 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 5 -> 6
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 4 -> 5
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:04 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 5 -> 6
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 6 -> 7
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 7 -> 8
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 6 -> 7
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 7 -> 8
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 6 -> 7
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 7 -> 8
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 6 -> 7
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 7 -> 8
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 8 -> 9
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 9 -> 10
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 8 -> 9
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 9 -> 10
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:336 IBConnection via mlx5_0 created with atomic mode
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:336 IBConnection via mlx5_0 created with atomic mode
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 8 -> 9
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 8 -> 9
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 9 -> 10
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 9 -> 10
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:336 IBConnection via mlx5_0 created with atomic mode
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:336 IBConnection via mlx5_0 created with atomic mode
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 0 -> 1
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 1 -> 2
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 0 -> 1
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 1 -> 2
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 0 -> 1
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 1 -> 2
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 0 -> 1
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 1 -> 2
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 2 -> 3
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 2 -> 3
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 3 -> 4
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 3 -> 4
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 2 -> 3
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 3 -> 4
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 2 -> 3
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 3 -> 4
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 4 -> 5
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 5 -> 6
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 4 -> 5
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 5 -> 6
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 4 -> 5
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 5 -> 6
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 4 -> 5
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 5 -> 6
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 6 -> 7
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 7 -> 8
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 6 -> 7
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 7 -> 8
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 6 -> 7
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 7 -> 8
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 6 -> 7
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 7 -> 8
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 8 -> 9
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 9 -> 10
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 8 -> 9
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 9 -> 10
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 8 -> 9
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 9 -> 10
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 8 -> 9
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 9 -> 10
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 10 -> 11
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 11 -> 12
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 10 -> 11
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 11 -> 12
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 10 -> 11
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 11 -> 12
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 10 -> 11
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 11 -> 12
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 10 -> 11
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 11 -> 12
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 10 -> 11
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 11 -> 12
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 10 -> 11
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 11 -> 12
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 10 -> 11
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 11 -> 12
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 12 -> 13
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 12 -> 13
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 13 -> 14
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 13 -> 14
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 12 -> 13
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 13 -> 14
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 12 -> 13
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 13 -> 14
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 12 -> 13
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 13 -> 14
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 12 -> 13
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 13 -> 14
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 12 -> 13
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 13 -> 14
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 12 -> 13
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 13 -> 14
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 14 -> 15
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 15 -> 16
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 14 -> 15
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 15 -> 16
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 14 -> 15
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 15 -> 16
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 14 -> 15
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 15 -> 16
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 14 -> 15
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 15 -> 16
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 14 -> 15
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 15 -> 16
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 14 -> 15
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 15 -> 16
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 14 -> 15
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 15 -> 16
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 16 -> 17
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 17 -> 18
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 16 -> 17
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 16 -> 17
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 17 -> 18
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 16 -> 17
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 17 -> 18
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 17 -> 18
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 16 -> 17
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 16 -> 17
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 17 -> 18
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 16 -> 17
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 17 -> 18
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 17 -> 18
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 16 -> 17
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 17 -> 18
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 18 -> 19
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 18 -> 19
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 19 -> 20
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 19 -> 20
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 18 -> 19
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 19 -> 20
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 18 -> 19
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 19 -> 20
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 18 -> 19
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 19 -> 20
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 18 -> 19
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 19 -> 20
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 18 -> 19
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 19 -> 20
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 18 -> 19
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 19 -> 20
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 20 -> 21
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 21 -> 22
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 20 -> 21
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 21 -> 22
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 20 -> 21
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 21 -> 22
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 20 -> 21
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 21 -> 22
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 20 -> 21
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 21 -> 22
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 20 -> 21
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 21 -> 22
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 20 -> 21
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 21 -> 22
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 20 -> 21
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 21 -> 22
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 22 -> 23
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 23 -> 24
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 22 -> 23
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 23 -> 24
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 22 -> 23
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 23 -> 24
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 22 -> 23
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 23 -> 24
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 22 -> 23
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 23 -> 24
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 22 -> 23
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 23 -> 24
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 22 -> 23
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 23 -> 24
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 22 -> 23
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 23 -> 24
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 24 -> 25
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 25 -> 26
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 24 -> 25
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 25 -> 26
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 24 -> 25
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 25 -> 26
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 24 -> 25
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 25 -> 26
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 24 -> 25
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 25 -> 26
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 24 -> 25
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 25 -> 26
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 24 -> 25
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 25 -> 26
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 24 -> 25
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 25 -> 26
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 26 -> 27
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 27 -> 28
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 26 -> 27
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 27 -> 28
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 26 -> 27
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 26 -> 27
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 27 -> 28
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 27 -> 28
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 26 -> 27
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 26 -> 27
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 27 -> 28
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 27 -> 28
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 26 -> 27
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 26 -> 27
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 27 -> 28
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 27 -> 28
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 28 -> 29
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 29 -> 30
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 28 -> 29
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 29 -> 30
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 28 -> 29
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 28 -> 29
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 29 -> 30
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 28 -> 29
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 29 -> 30
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 28 -> 29
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 29 -> 30
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 29 -> 30
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 30 -> 31
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 31 -> 32
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 30 -> 31
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 31 -> 32
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 28 -> 29
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 29 -> 30
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 28 -> 29
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 29 -> 30
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 30 -> 31
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 31 -> 32
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 30 -> 31
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 31 -> 32
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 30 -> 31
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 31 -> 32
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 30 -> 31
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 31 -> 32
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 32 -> 33
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 33 -> 34
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 32 -> 33
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 33 -> 34
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 30 -> 31
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 31 -> 32
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 30 -> 31
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 31 -> 32
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 32 -> 33
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 33 -> 34
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 32 -> 33
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 33 -> 34
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 32 -> 33
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 33 -> 34
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 32 -> 33
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 33 -> 34
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 34 -> 35
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 35 -> 36
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 34 -> 35
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 35 -> 36
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 32 -> 33
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 33 -> 34
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 32 -> 33
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 33 -> 34
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 34 -> 35
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 35 -> 36
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 34 -> 35
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 35 -> 36
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 34 -> 35
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 35 -> 36
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 34 -> 35
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 35 -> 36
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 36 -> 37
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 37 -> 38
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 36 -> 37
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 37 -> 38
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 34 -> 35
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 35 -> 36
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 34 -> 35
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 35 -> 36
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 36 -> 37
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 37 -> 38
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 36 -> 37
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 37 -> 38
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 36 -> 37
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 37 -> 38
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 36 -> 37
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 37 -> 38
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 38 -> 39
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 39 -> 40
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 38 -> 39
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 39 -> 40
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 36 -> 37
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 37 -> 38
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 36 -> 37
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 37 -> 38
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 38 -> 39
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 39 -> 40
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 38 -> 39
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 39 -> 40
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 38 -> 39
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 39 -> 40
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 38 -> 39
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 39 -> 40
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 40 -> 41
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 41 -> 42
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 40 -> 41
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 41 -> 42
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 38 -> 39
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 39 -> 40
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 38 -> 39
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 39 -> 40
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 40 -> 41
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 41 -> 42
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 40 -> 41
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 41 -> 42
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 40 -> 41
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 41 -> 42
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 40 -> 41
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 41 -> 42
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 42 -> 43
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 43 -> 44
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 42 -> 43
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 43 -> 44
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 40 -> 41
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 41 -> 42
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 40 -> 41
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 41 -> 42
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 42 -> 43
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 43 -> 44
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 42 -> 43
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 43 -> 44
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 42 -> 43
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 43 -> 44
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 42 -> 43
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 43 -> 44
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 44 -> 45
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 45 -> 46
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 44 -> 45
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 45 -> 46
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 42 -> 43
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 43 -> 44
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 42 -> 43
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 43 -> 44
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 44 -> 45
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 45 -> 46
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 44 -> 45
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 45 -> 46
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 44 -> 45
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 45 -> 46
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 44 -> 45
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 45 -> 46
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 46 -> 47
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 46 -> 47
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 47 -> 48
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 47 -> 48
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 44 -> 45
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 45 -> 46
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 44 -> 45
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 45 -> 46
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 46 -> 47
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 47 -> 48
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 46 -> 47
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 47 -> 48
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 46 -> 47
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 47 -> 48
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 46 -> 47
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 47 -> 48
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 48 -> 49
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 46 -> 47
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 47 -> 48
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 48 -> 49
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 49 -> 50
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 46 -> 47
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 47 -> 48
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 49 -> 50
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 48 -> 49
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 48 -> 49
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 49 -> 50
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 48 -> 49
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 49 -> 50
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 49 -> 50
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 48 -> 49
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 49 -> 50
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 48 -> 49
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 50 -> 51
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 49 -> 50
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 48 -> 49
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 49 -> 50
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 51 -> 52
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 50 -> 51
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 51 -> 52
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 50 -> 51
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 51 -> 52
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 50 -> 51
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 51 -> 52
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 50 -> 51
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 51 -> 52
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 50 -> 51
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 51 -> 52
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 50 -> 51
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 51 -> 52
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 50 -> 51
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 51 -> 52
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 52 -> 53
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 53 -> 54
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 52 -> 53
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 53 -> 54
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 52 -> 53
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 53 -> 54
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 52 -> 53
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 53 -> 54
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 52 -> 53
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 53 -> 54
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 52 -> 53
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 53 -> 54
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 52 -> 53
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 53 -> 54
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 52 -> 53
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 53 -> 54
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 54 -> 55
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 55 -> 56
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 54 -> 55
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 55 -> 56
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 54 -> 55
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 55 -> 56
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 54 -> 55
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 55 -> 56
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 54 -> 55
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 55 -> 56
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 54 -> 55
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 55 -> 56
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 54 -> 55
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 55 -> 56
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 54 -> 55
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 55 -> 56
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 56 -> 57
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 57 -> 58
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 56 -> 57
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 57 -> 58
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 56 -> 57
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 57 -> 58
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 56 -> 57
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 57 -> 58
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 56 -> 57
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 57 -> 58
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 56 -> 57
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:05 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 57 -> 58
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 56 -> 57
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 57 -> 58
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 56 -> 57
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 57 -> 58
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 58 -> 59
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 58 -> 59
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 59 -> 60
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 59 -> 60
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 58 -> 59
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 59 -> 60
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 58 -> 59
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 59 -> 60
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 58 -> 59
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 59 -> 60
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 58 -> 59
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 59 -> 60
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 58 -> 59
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 59 -> 60
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 58 -> 59
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 59 -> 60
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 60 -> 61
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 61 -> 62
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 60 -> 61
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 61 -> 62
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 60 -> 61
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 61 -> 62
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 60 -> 61
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 61 -> 62
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 60 -> 61
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 61 -> 62
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 60 -> 61
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 61 -> 62
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 60 -> 61
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 61 -> 62
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 60 -> 61
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 61 -> 62
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 62 -> 63
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 63 -> 64
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 62 -> 63
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 63 -> 64
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 62 -> 63
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 63 -> 64
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 62 -> 63
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 63 -> 64
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 62 -> 63
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 63 -> 64
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 62 -> 63
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 63 -> 64
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 62 -> 63
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 63 -> 64
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 62 -> 63
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 63 -> 64
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 64 -> 65
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 65 -> 66
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 64 -> 65
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 65 -> 66
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 64 -> 65
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 65 -> 66
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 64 -> 65
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 65 -> 66
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 64 -> 65
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 65 -> 66
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 64 -> 65
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 65 -> 66
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 64 -> 65
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 65 -> 66
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 64 -> 65
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 65 -> 66
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 66 -> 67
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 67 -> 68
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 66 -> 67
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 67 -> 68
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 66 -> 67
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 67 -> 68
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 66 -> 67
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 67 -> 68
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 66 -> 67
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 67 -> 68
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 66 -> 67
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 67 -> 68
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 66 -> 67
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 67 -> 68
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 66 -> 67
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 67 -> 68
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 68 -> 69
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 69 -> 70
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 68 -> 69
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 69 -> 70
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 68 -> 69
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 69 -> 70
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 68 -> 69
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 69 -> 70
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 68 -> 69
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 69 -> 70
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 68 -> 69
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 69 -> 70
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 68 -> 69
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 69 -> 70
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 68 -> 69
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 69 -> 70
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 70 -> 71
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 71 -> 72
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 70 -> 71
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 71 -> 72
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 70 -> 71
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 71 -> 72
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 70 -> 71
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 71 -> 72
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 70 -> 71
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 71 -> 72
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 70 -> 71
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 71 -> 72
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 70 -> 71
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 71 -> 72
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 70 -> 71
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 71 -> 72
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 72 -> 73
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 73 -> 74
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 72 -> 73
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 73 -> 74
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 72 -> 73
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 73 -> 74
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 72 -> 73
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 73 -> 74
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 72 -> 73
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 73 -> 74
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 72 -> 73
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 73 -> 74
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 72 -> 73
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 73 -> 74
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 72 -> 73
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 73 -> 74
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 74 -> 75
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 75 -> 76
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 74 -> 75
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 75 -> 76
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 74 -> 75
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 75 -> 76
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 74 -> 75
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 75 -> 76
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 74 -> 75
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 75 -> 76
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 74 -> 75
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 75 -> 76
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 74 -> 75
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 75 -> 76
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 74 -> 75
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 75 -> 76
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 76 -> 77
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 77 -> 78
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 76 -> 77
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 77 -> 78
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 76 -> 77
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 77 -> 78
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 76 -> 77
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 77 -> 78
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 76 -> 77
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 77 -> 78
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 76 -> 77
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 77 -> 78
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 76 -> 77
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 77 -> 78
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 76 -> 77
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 77 -> 78
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 78 -> 79
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 79 -> 80
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 78 -> 79
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 79 -> 80
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 78 -> 79
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 79 -> 80
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 78 -> 79
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 79 -> 80
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 78 -> 79
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 79 -> 80
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 78 -> 79
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 79 -> 80
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 78 -> 79
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 79 -> 80
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 78 -> 79
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 79 -> 80
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 80 -> 81
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 81 -> 82
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 80 -> 81
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 81 -> 82
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 80 -> 81
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 81 -> 82
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 80 -> 81
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 81 -> 82
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 80 -> 81
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 81 -> 82
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 80 -> 81
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 81 -> 82
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 80 -> 81
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 82 -> 83
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 82 -> 83
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 83 -> 84
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 83 -> 84
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 81 -> 82
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 80 -> 81
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 81 -> 82
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 82 -> 83
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 83 -> 84
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 82 -> 83
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 83 -> 84
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 82 -> 83
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 83 -> 84
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 82 -> 83
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 83 -> 84
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 84 -> 85
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 85 -> 86
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 84 -> 85
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 85 -> 86
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 82 -> 83
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 83 -> 84
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 82 -> 83
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 83 -> 84
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 84 -> 85
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 85 -> 86
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 84 -> 85
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 85 -> 86
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 84 -> 85
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 85 -> 86
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 84 -> 85
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 85 -> 86
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 86 -> 87
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 87 -> 88
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 86 -> 87
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 87 -> 88
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 84 -> 85
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 85 -> 86
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 84 -> 85
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 85 -> 86
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 86 -> 87
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 87 -> 88
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 86 -> 87
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 87 -> 88
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 86 -> 87
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 87 -> 88
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 86 -> 87
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 87 -> 88
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 88 -> 89
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 89 -> 90
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 88 -> 89
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 89 -> 90
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 86 -> 87
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 87 -> 88
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 86 -> 87
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 87 -> 88
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 88 -> 89
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 89 -> 90
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 88 -> 89
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 89 -> 90
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 88 -> 89
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 89 -> 90
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 88 -> 89
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 89 -> 90
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 90 -> 91
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 91 -> 92
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 90 -> 91
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 91 -> 92
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 88 -> 89
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 89 -> 90
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 88 -> 89
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 89 -> 90
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 90 -> 91
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 91 -> 92
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 90 -> 91
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 91 -> 92
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 90 -> 91
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 91 -> 92
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 90 -> 91
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 91 -> 92
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 92 -> 93
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 93 -> 94
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 92 -> 93
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 93 -> 94
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 90 -> 91
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 91 -> 92
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 90 -> 91
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 91 -> 92
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 92 -> 93
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 93 -> 94
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 92 -> 93
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 93 -> 94
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 92 -> 93
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 93 -> 94
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 92 -> 93
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 93 -> 94
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 94 -> 95
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 95 -> 96
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 94 -> 95
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 95 -> 96
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 92 -> 93
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 93 -> 94
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 92 -> 93
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 93 -> 94
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 94 -> 95
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 95 -> 96
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 94 -> 95
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 95 -> 96
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 94 -> 95
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 95 -> 96
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 94 -> 95
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 95 -> 96
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 96 -> 97
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 97 -> 98
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 96 -> 97
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 97 -> 98
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 94 -> 95
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 95 -> 96
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 94 -> 95
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 95 -> 96
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 96 -> 97
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 97 -> 98
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 96 -> 97
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 97 -> 98
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 96 -> 97
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 97 -> 98
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 96 -> 97
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 97 -> 98
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 98 -> 99
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 99 -> 100
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 98 -> 99
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 99 -> 100
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 96 -> 97
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 97 -> 98
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 96 -> 97
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 97 -> 98
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 98 -> 99
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 99 -> 100
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 98 -> 99
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 99 -> 100
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 98 -> 99
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 99 -> 100
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 98 -> 99
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 99 -> 100
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 100 -> 101
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 101 -> 102
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 100 -> 101
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 101 -> 102
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 98 -> 99
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 99 -> 100
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 98 -> 99
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 99 -> 100
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 100 -> 101
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 101 -> 102
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 100 -> 101
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 101 -> 102
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 100 -> 101
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 101 -> 102
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 100 -> 101
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 101 -> 102
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 102 -> 103
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 103 -> 104
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 102 -> 103
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 103 -> 104
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 100 -> 101
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 101 -> 102
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 100 -> 101
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 101 -> 102
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 102 -> 103
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 103 -> 104
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 102 -> 103
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 103 -> 104
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 102 -> 103
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 103 -> 104
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 102 -> 103
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 103 -> 104
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 104 -> 105
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 105 -> 106
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 104 -> 105
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 105 -> 106
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 102 -> 103
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 103 -> 104
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 102 -> 103
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 103 -> 104
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 104 -> 105
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 105 -> 106
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 104 -> 105
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 105 -> 106
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 104 -> 105
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 105 -> 106
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 104 -> 105
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 105 -> 106
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 106 -> 107
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 107 -> 108
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 106 -> 107
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 107 -> 108
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 104 -> 105
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 105 -> 106
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 104 -> 105
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 105 -> 106
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 106 -> 107
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 107 -> 108
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 106 -> 107
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 107 -> 108
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 106 -> 107
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 107 -> 108
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 106 -> 107
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 107 -> 108
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 108 -> 109
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 109 -> 110
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 108 -> 109
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 109 -> 110
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 106 -> 107
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 107 -> 108
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 106 -> 107
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 107 -> 108
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 108 -> 109
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 109 -> 110
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 108 -> 109
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 109 -> 110
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 108 -> 109
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 109 -> 110
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 108 -> 109
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 109 -> 110
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 110 -> 111
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 111 -> 112
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 110 -> 111
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 111 -> 112
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 108 -> 109
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 109 -> 110
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 108 -> 109
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 109 -> 110
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 110 -> 111
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 111 -> 112
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 110 -> 111
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 111 -> 112
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 110 -> 111
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 111 -> 112
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 110 -> 111
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 111 -> 112
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 112 -> 113
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 113 -> 114
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 112 -> 113
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 113 -> 114
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 110 -> 111
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 111 -> 112
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 110 -> 111
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 111 -> 112
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 112 -> 113
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 113 -> 114
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 112 -> 113
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 113 -> 114
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 112 -> 113
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 113 -> 114
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 112 -> 113
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 113 -> 114
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 114 -> 115
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 115 -> 116
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 114 -> 115
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 115 -> 116
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 112 -> 113
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 113 -> 114
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 112 -> 113
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 113 -> 114
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 114 -> 115
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 115 -> 116
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 114 -> 115
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 115 -> 116
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 114 -> 115
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 115 -> 116
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 114 -> 115
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 115 -> 116
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 116 -> 117
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 117 -> 118
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 116 -> 117
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 117 -> 118
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 114 -> 115
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 115 -> 116
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 114 -> 115
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 115 -> 116
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 116 -> 117
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 117 -> 118
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 116 -> 117
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 117 -> 118
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 116 -> 117
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 117 -> 118
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 116 -> 117
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 117 -> 118
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 118 -> 119
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106e8b50 to 0x1550fbe00000, 119 -> 120
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 118 -> 119
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106ec6d0 to 0x1550f7e00000, 119 -> 120
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 116 -> 117
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 117 -> 118
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 116 -> 117
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 117 -> 118
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 118 -> 119
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106f2800 to 0x1550f7e00008, 119 -> 120
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 118 -> 119
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:450 IBConnection atomic write: from 0x106eebf0 to 0x1550fbe00008, 119 -> 120
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 118 -> 119
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x10519bb0 to 0x1550ffe00000, 119 -> 120
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 118 -> 119
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x402000000 to 0x422000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1051cc50 to 0x1550ffe00000, 119 -> 120
+Rank: 0 Execution time: 14992.044677734375 us, data size: 268435456 bytes data type: float16 bandwidth: 16.68 GB/s, packet type: mscclpp._mscclpp.CppPacketType.LL16
+Rank: 2 Execution time: 14991.953125 us, data size: 268435456 bytes data type: float16 bandwidth: 16.68 GB/s, packet type: mscclpp._mscclpp.CppPacketType.LL16
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 118 -> 119
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:450 IBConnection atomic write: from 0x1053a2c0 to 0x1550ffe00008, 119 -> 120
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 118 -> 119
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:403 IBConnection write: from 0x412000000 to 0x432000000, size 268435456
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:450 IBConnection atomic write: from 0x108761b0 to 0x1550ffe00008, 119 -> 120
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:375 IBConnection stopSignalForwarding
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:375 IBConnection stopSignalForwarding
+2026-12-14 20:28:06 MSCCLPP 969789 INFO CONN connection.cc:375 IBConnection stopSignalForwarding
+2026-12-14 20:28:06 MSCCLPP 1437598 INFO CONN connection.cc:375 IBConnection stopSignalForwarding
+Rank: 3 Execution time: 15146.9482421875 us, data size: 268435456 bytes data type: float16 bandwidth: 16.50 GB/s, packet type: mscclpp._mscclpp.CppPacketType.LL16
+Rank: 1 Execution time: 15147.119140625 us, data size: 268435456 bytes data type: float16 bandwidth: 16.50 GB/s, packet type: mscclpp._mscclpp.CppPacketType.LL16
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:375 IBConnection stopSignalForwarding
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:375 IBConnection stopSignalForwarding
+2026-12-14 20:28:06 MSCCLPP 969806 INFO CONN connection.cc:375 IBConnection stopSignalForwarding
+2026-12-14 20:28:06 MSCCLPP 1437647 INFO CONN connection.cc:375 IBConnection stopSignalForwarding
+timeout: the monitored command dumped core
+srun: error: alphagpu01: task 0: Segmentation fault (core dumped)

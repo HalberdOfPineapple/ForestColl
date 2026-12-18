@@ -1,0 +1,3 @@
+numa_sched_setaffinity_v2_int() failed: Invalid argument
+sched_setaffinity: Invalid argument
+srun: error: alphagpu04: task 0: Exited with exit code 1

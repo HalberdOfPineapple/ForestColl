@@ -1,0 +1,1551 @@
+[alphagpu01:979243] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu01:979267] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu08:1446795] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[alphagpu08:1446811] PMIX ERROR: ERROR in file gds_ds12_lock_pthread.c at line 168
+[1797280781.019336] [alphagpu01:979267:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/979243/fd/70 flags=0x0) failed: Permission denied
+[1797280781.020493] [alphagpu01:979267:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/979243/fd/70 flags=0x0) failed: Permission denied
+[1797280781.039948] [alphagpu08:1446811:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1446795/fd/70 flags=0x0) failed: Permission denied
+[1797280781.043168] [alphagpu08:1446811:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1446795/fd/70 flags=0x0) failed: Permission denied
+[1797280781.042195] [alphagpu01:979243:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/979267/fd/70 flags=0x0) failed: Permission denied
+[1797280781.044144] [alphagpu08:1446795:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1446811/fd/70 flags=0x0) failed: Permission denied
+[1797280781.045390] [alphagpu01:979243:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/979267/fd/70 flags=0x0) failed: Permission denied
+[1797280781.047375] [alphagpu08:1446795:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1446811/fd/70 flags=0x0) failed: Permission denied
+[1797280782.624270] [alphagpu01:979267:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/979243/fd/215 flags=0x0) failed: Permission denied
+[1797280782.624268] [alphagpu01:979243:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/979267/fd/215 flags=0x0) failed: Permission denied
+[1797280782.626249] [alphagpu08:1446811:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1446795/fd/215 flags=0x0) failed: Permission denied
+[1797280782.626645] [alphagpu08:1446795:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1446811/fd/215 flags=0x0) failed: Permission denied
+[1797280782.625339] [alphagpu01:979267:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/979243/fd/215 flags=0x0) failed: Permission denied
+[1797280782.626480] [alphagpu01:979243:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/979267/fd/215 flags=0x0) failed: Permission denied
+[1797280782.628405] [alphagpu08:1446811:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1446795/fd/215 flags=0x0) failed: Permission denied
+[1797280782.629699] [alphagpu08:1446795:0]        mm_posix.c:238  UCX  ERROR   open(file_name=/proc/1446811/fd/215 flags=0x0) failed: Permission denied
+# nccl-tests version 2.22.0 (826b3e6) nccl-headers=22703 nccl-library=22703
+# Collective test starting: all_reduce_perf
+# nThread 1 nGpus 1 minBytes 1048576 maxBytes 1073741824 step: 4(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0 unalign: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 979267 on alphagpu01 device  0 [0000:3a:00] NVIDIA H100 80GB HBM3
+#  Rank  1 Group  0 Pid 979243 on alphagpu01 device  1 [0000:5c:00] NVIDIA H100 80GB HBM3
+#  Rank  2 Group  0 Pid 1446811 on alphagpu08 device  0 [0000:3a:00] NVIDIA H100 80GB HBM3
+#  Rank  3 Group  0 Pid 1446795 on alphagpu08 device  1 [0000:5c:00] NVIDIA H100 80GB HBM3
+alphagpu01:979267:979267 [0] NCCL INFO cudaDriverVersion 13000
+alphagpu01:979267:979267 [0] NCCL INFO NCCL version 2.27.3+cuda12.9
+alphagpu01:979243:979243 [1] NCCL INFO cudaDriverVersion 13000
+alphagpu01:979243:979243 [1] NCCL INFO NCCL version 2.27.3+cuda12.9
+alphagpu08:1446795:1446795 [1] NCCL INFO cudaDriverVersion 13000
+alphagpu08:1446795:1446795 [1] NCCL INFO NCCL version 2.27.3+cuda12.9
+alphagpu08:1446811:1446811 [0] NCCL INFO cudaDriverVersion 13000
+alphagpu08:1446811:1446811 [0] NCCL INFO NCCL version 2.27.3+cuda12.9
+alphagpu01:979267:979319 [0] NCCL INFO NET/Plugin: Plugin name set by env to libnccl-net.so
+alphagpu01:979267:979319 [0] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v10 (v10)
+alphagpu01:979267:979319 [0] NCCL INFO NET/Plugin: Loaded collnet plugin NCCL RDMA Plugin v10 (v10)
+alphagpu01:979267:979319 [0] NCCL INFO Successfully loaded external plugin libnccl-net.so
+alphagpu01:979267:979319 [0] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+alphagpu01:979267:979319 [0] NCCL INFO P2P plugin v10 IBext_v10
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/Plugin: Plugin name set by env to libnccl-net.so
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v10 (v10)
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/Plugin: Loaded collnet plugin NCCL RDMA Plugin v10 (v10)
+alphagpu08:1446795:1446840 [1] NCCL INFO Successfully loaded external plugin libnccl-net.so
+alphagpu08:1446795:1446840 [1] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+alphagpu08:1446795:1446840 [1] NCCL INFO P2P plugin v10 IBext_v10
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/Plugin: Plugin name set by env to libnccl-net.so
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v10 (v10)
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/Plugin: Loaded collnet plugin NCCL RDMA Plugin v10 (v10)
+alphagpu08:1446811:1446841 [0] NCCL INFO Successfully loaded external plugin libnccl-net.so
+alphagpu08:1446811:1446841 [0] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+alphagpu08:1446811:1446841 [0] NCCL INFO P2P plugin v10 IBext_v10
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : Made virtual device [0] name=mlx5_0 speed=400000 ndevs=1
+alphagpu01:979243:979320 [1] NCCL INFO NET/Plugin: Plugin name set by env to libnccl-net.so
+alphagpu01:979243:979320 [1] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v10 (v10)
+alphagpu01:979243:979320 [1] NCCL INFO NET/Plugin: Loaded collnet plugin NCCL RDMA Plugin v10 (v10)
+alphagpu01:979243:979320 [1] NCCL INFO Successfully loaded external plugin libnccl-net.so
+alphagpu01:979243:979320 [1] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+alphagpu01:979243:979320 [1] NCCL INFO P2P plugin v10 IBext_v10
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : Made virtual device [0] name=mlx5_0 speed=400000 ndevs=1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : Made virtual device [0] name=mlx5_0 speed=400000 ndevs=1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : Made virtual device [1] name=mlx5_1 speed=400000 ndevs=1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : Made virtual device [0] name=mlx5_0 speed=400000 ndevs=1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : Made virtual device [2] name=mlx5_2 speed=400000 ndevs=1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : Made virtual device [1] name=mlx5_1 speed=400000 ndevs=1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : Made virtual device [1] name=mlx5_1 speed=400000 ndevs=1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : Made virtual device [3] name=mlx5_3 speed=400000 ndevs=1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : Made virtual device [1] name=mlx5_1 speed=400000 ndevs=1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : Made virtual device [2] name=mlx5_2 speed=400000 ndevs=1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : Made virtual device [2] name=mlx5_2 speed=400000 ndevs=1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : Made virtual device [4] name=mlx5_4 speed=400000 ndevs=1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : Made virtual device [2] name=mlx5_2 speed=400000 ndevs=1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : Made virtual device [5] name=mlx5_5 speed=400000 ndevs=1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : Made virtual device [3] name=mlx5_3 speed=400000 ndevs=1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : Made virtual device [3] name=mlx5_3 speed=400000 ndevs=1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : Made virtual device [3] name=mlx5_3 speed=400000 ndevs=1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : Made virtual device [6] name=mlx5_6 speed=400000 ndevs=1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : Made virtual device [4] name=mlx5_4 speed=400000 ndevs=1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : Made virtual device [4] name=mlx5_4 speed=400000 ndevs=1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : Made virtual device [4] name=mlx5_4 speed=400000 ndevs=1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : Made virtual device [7] name=mlx5_7 speed=400000 ndevs=1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : Made virtual device [5] name=mlx5_5 speed=400000 ndevs=1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : Made virtual device [5] name=mlx5_5 speed=400000 ndevs=1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : Made virtual device [8] name=mlx5_8 speed=400000 ndevs=1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : Made virtual device [5] name=mlx5_5 speed=400000 ndevs=1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : Made virtual device [6] name=mlx5_6 speed=400000 ndevs=1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : Made virtual device [6] name=mlx5_6 speed=400000 ndevs=1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : Made virtual device [9] name=mlx5_9 speed=400000 ndevs=1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.7<0>
+alphagpu01:979267:979319 [0] NCCL INFO Initialized NET plugin IBext_v10
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu01:979267:979319 [0] NCCL INFO Assigned NET plugin IBext_v10 to comm
+alphagpu01:979267:979319 [0] NCCL INFO Using network IBext_v10
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : Made virtual device [6] name=mlx5_6 speed=400000 ndevs=1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : Made virtual device [7] name=mlx5_7 speed=400000 ndevs=1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : Made virtual device [7] name=mlx5_7 speed=400000 ndevs=1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : Made virtual device [7] name=mlx5_7 speed=400000 ndevs=1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : Made virtual device [8] name=mlx5_8 speed=400000 ndevs=1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : Made virtual device [8] name=mlx5_8 speed=400000 ndevs=1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : Made virtual device [8] name=mlx5_8 speed=400000 ndevs=1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : Made virtual device [9] name=mlx5_9 speed=400000 ndevs=1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.14<0>
+alphagpu08:1446795:1446840 [1] NCCL INFO Initialized NET plugin IBext_v10
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : Made virtual device [9] name=mlx5_9 speed=400000 ndevs=1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.14<0>
+alphagpu08:1446811:1446841 [0] NCCL INFO Initialized NET plugin IBext_v10
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu08:1446795:1446840 [1] NCCL INFO Assigned NET plugin IBext_v10 to comm
+alphagpu08:1446795:1446840 [1] NCCL INFO Using network IBext_v10
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu08:1446811:1446841 [0] NCCL INFO Assigned NET plugin IBext_v10 to comm
+alphagpu08:1446811:1446841 [0] NCCL INFO Using network IBext_v10
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : Made virtual device [9] name=mlx5_9 speed=400000 ndevs=1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_1:1/IB/SHARP [2]mlx5_2:1/IB/SHARP [3]mlx5_3:1/RoCE [4]mlx5_4:1/IB/SHARP [5]mlx5_5:1/IB/SHARP [6]mlx5_6:1/IB/SHARP [7]mlx5_7:1/IB/SHARP [8]mlx5_8:1/IB/SHARP [9]mlx5_9:1/RoCE [RO]; OOB ibs1:10.0.1.7<0>
+alphagpu01:979243:979320 [1] NCCL INFO Initialized NET plugin IBext_v10
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu01:979243:979320 [1] NCCL INFO Assigned NET plugin IBext_v10 to comm
+alphagpu01:979243:979320 [1] NCCL INFO Using network IBext_v10
+alphagpu01:979267:979319 [0] NCCL INFO ncclCommInitRankConfig comm 0x555559dec6b0 rank 0 nranks 4 cudaDev 0 nvmlDev 0 busId 3a000 commId 0xc0a56dc208a726d4 - Init START
+alphagpu08:1446811:1446841 [0] NCCL INFO ncclCommInitRankConfig comm 0x555559f6bbf0 rank 2 nranks 4 cudaDev 0 nvmlDev 0 busId 3a000 commId 0xc0a56dc208a726d4 - Init START
+alphagpu01:979243:979320 [1] NCCL INFO ncclCommInitRankConfig comm 0x555559f2f920 rank 1 nranks 4 cudaDev 1 nvmlDev 1 busId 5c000 commId 0xc0a56dc208a726d4 - Init START
+alphagpu01:979243:979320 [1] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+alphagpu08:1446795:1446840 [1] NCCL INFO ncclCommInitRankConfig comm 0x555559f355c0 rank 3 nranks 4 cudaDev 1 nvmlDev 1 busId 5c000 commId 0xc0a56dc208a726d4 - Init START
+alphagpu08:1446811:1446841 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+alphagpu01:979267:979319 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+alphagpu08:1446795:1446840 [1] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+alphagpu08:1446795:1446840 [1] NCCL INFO MNNVL busId 0x5c000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+alphagpu01:979267:979319 [0] NCCL INFO MNNVL busId 0x3a000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+alphagpu01:979243:979320 [1] NCCL INFO MNNVL busId 0x5c000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+alphagpu08:1446811:1446841 [0] NCCL INFO MNNVL busId 0x3a000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu01:979267:979319 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu01:979267:979319 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979319 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu01:979267:979319 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979319 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu01:979267:979319 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu01:979267:979319 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 6 'mlx5_6'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu01:979267:979319 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 7 'mlx5_7'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu01:979267:979319 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979319 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu01:979267:979319 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979319 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu01:979267:979319 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu01:979267:979319 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 6 'mlx5_6'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu01:979267:979319 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 7 'mlx5_7'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 8 'mlx5_8
+alphagpu01:979243:979320 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 8 'mlx5_8
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 8 'mlx5_8'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 9 'mlx5_9
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu01:979243:979320 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 9 'mlx5_9
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu01:979267:979319 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 9 'mlx5_9'
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 8 'mlx5_8
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 8 'mlx5_8
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 9 'mlx5_9
+alphagpu01:979267:979319 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 9 'mlx5_9
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979320 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu01:979243:979320 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979320 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979320 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu01:979243:979320 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 6 'mlx5_6'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu01:979243:979320 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 7 'mlx5_7'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu01:979243:979320 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979320 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu01:979243:979320 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979320 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu01:979243:979320 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu01:979243:979320 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 6 'mlx5_6'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu01:979243:979320 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 7 'mlx5_7'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 8 'mlx5_8
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 6 'mlx5_6'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 6 'mlx5_6'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 8 'mlx5_8
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu01:979243:979320 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 8 'mlx5_8'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 9 'mlx5_9
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 7 'mlx5_7'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 6 'mlx5_6'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 7 'mlx5_7'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 8 'mlx5_8
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/SHARP : GPU Direct RDMA Enabled for HCA 7 'mlx5_7'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 0 'mlx5_0'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 1 'mlx5_1'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 2 'mlx5_2'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 3 'mlx5_3'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 5 'mlx5_5'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 6 'mlx5_6'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 7 'mlx5_7'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 8 'mlx5_8
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 8 'mlx5_8
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 9 'mlx5_9
+alphagpu01:979243:979320 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 9 'mlx5_9'
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 8 'mlx5_8
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 8 'mlx5_8
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 9 'mlx5_9
+alphagpu01:979243:979320 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 9 'mlx5_9
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 8 'mlx5_8
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 8 'mlx5_8'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 9 'mlx5_9
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 8 'mlx5_8'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 9 'mlx5_9
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 9 'mlx5_9
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 9 'mlx5_9'
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 8 'mlx5_8
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 8 'mlx5_8
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 9 'mlx5_9
+alphagpu08:1446795:1446840 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 9 'mlx5_9
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 9 'mlx5_9
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IBext_v10 : GPU Direct RDMA Enabled for HCA 9 'mlx5_9'
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 0 'mlx5_0
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 0 'mlx5_0
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 1 'mlx5_1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 1 'mlx5_1
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 3 'mlx5_3
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 3 'mlx5_3
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 5 'mlx5_5
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 5 'mlx5_5
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 6 'mlx5_6
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 6 'mlx5_6
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 7 'mlx5_7
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 7 'mlx5_7
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 8 'mlx5_8
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 8 'mlx5_8
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 9 'mlx5_9
+alphagpu08:1446811:1446841 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 9 'mlx5_9
+alphagpu01:979267:979319 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979319 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979319 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979319 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979319 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979319 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979319 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979319 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979319 [0] NCCL INFO Setting affinity for GPU 0 to 8-23
+alphagpu01:979243:979320 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979320 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979320 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979320 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446841 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446841 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446841 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446841 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446840 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446840 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446840 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446840 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979320 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979320 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979320 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979320 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979320 [1] NCCL INFO Setting affinity for GPU 1 to 8-23
+alphagpu08:1446811:1446841 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446841 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446841 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446841 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446840 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446840 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446840 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446840 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446841 [0] NCCL INFO Setting affinity for GPU 0 to 8-23
+alphagpu08:1446795:1446840 [1] NCCL INFO Setting affinity for GPU 1 to 8-23
+alphagpu01:979243:979320 [1] NCCL INFO comm 0x555559f2f920 rank 1 nRanks 4 nNodes 2 localRanks 2 localRank 1 MNNVL 0
+alphagpu01:979243:979320 [1] NCCL INFO Trees [0] -1/-1/-1->1->0 [1] 0/3/-1->1->-1 [2] -1/-1/-1->1->0 [3] 0/3/-1->1->-1 [4] -1/-1/-1->1->0 [5] 0/-1/-1->1->3 [6] -1/-1/-1->1->0 [7] 0/-1/-1->1->3
+alphagpu01:979243:979320 [1] NCCL INFO P2P Chunksize set to 131072
+alphagpu01:979267:979319 [0] NCCL INFO comm 0x555559dec6b0 rank 0 nRanks 4 nNodes 2 localRanks 2 localRank 0 MNNVL 0
+alphagpu01:979267:979319 [0] NCCL INFO Channel 00/08 : 0 1 2 3
+alphagpu01:979267:979319 [0] NCCL INFO Channel 01/08 : 0 3 2 1
+alphagpu01:979267:979319 [0] NCCL INFO Channel 02/08 : 0 1 2 3
+alphagpu01:979267:979319 [0] NCCL INFO Channel 03/08 : 0 3 2 1
+alphagpu01:979267:979319 [0] NCCL INFO Channel 04/08 : 0 1 2 3
+alphagpu01:979267:979319 [0] NCCL INFO Channel 05/08 : 0 3 2 1
+alphagpu01:979267:979319 [0] NCCL INFO Channel 06/08 : 0 1 2 3
+alphagpu01:979267:979319 [0] NCCL INFO Channel 07/08 : 0 3 2 1
+alphagpu01:979267:979319 [0] NCCL INFO Trees [0] 1/2/-1->0->-1 [1] -1/-1/-1->0->1 [2] 1/2/-1->0->-1 [3] -1/-1/-1->0->1 [4] 1/-1/-1->0->2 [5] -1/-1/-1->0->1 [6] 1/-1/-1->0->2 [7] -1/-1/-1->0->1
+alphagpu01:979267:979319 [0] NCCL INFO P2P Chunksize set to 131072
+alphagpu08:1446811:1446841 [0] NCCL INFO comm 0x555559f6bbf0 rank 2 nRanks 4 nNodes 2 localRanks 2 localRank 0 MNNVL 0
+alphagpu08:1446811:1446841 [0] NCCL INFO Trees [0] 3/-1/-1->2->0 [1] -1/-1/-1->2->3 [2] 3/-1/-1->2->0 [3] -1/-1/-1->2->3 [4] 3/0/-1->2->-1 [5] -1/-1/-1->2->3 [6] 3/0/-1->2->-1 [7] -1/-1/-1->2->3
+alphagpu08:1446811:1446841 [0] NCCL INFO P2P Chunksize set to 131072
+alphagpu08:1446795:1446840 [1] NCCL INFO comm 0x555559f355c0 rank 3 nRanks 4 nNodes 2 localRanks 2 localRank 1 MNNVL 0
+alphagpu08:1446795:1446840 [1] NCCL INFO Trees [0] -1/-1/-1->3->2 [1] 2/-1/-1->3->1 [2] -1/-1/-1->3->2 [3] 2/-1/-1->3->1 [4] -1/-1/-1->3->2 [5] 2/1/-1->3->-1 [6] -1/-1/-1->3->2 [7] 2/1/-1->3->-1
+alphagpu08:1446795:1446840 [1] NCCL INFO P2P Chunksize set to 131072
+alphagpu08:1446811:1446841 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+alphagpu08:1446795:1446840 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+alphagpu01:979267:979319 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+alphagpu01:979267:979319 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0
+alphagpu01:979243:979320 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+alphagpu01:979243:979346 [1] NCCL INFO [Proxy Service UDS] Device 1 CPU core 8
+alphagpu08:1446811:1446872 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 23
+alphagpu01:979243:979345 [1] NCCL INFO [Proxy Service] Device 1 CPU core 23
+alphagpu08:1446795:1446870 [1] NCCL INFO [Proxy Service UDS] Device 1 CPU core 20
+alphagpu08:1446795:1446869 [1] NCCL INFO [Proxy Service] Device 1 CPU core 19
+alphagpu08:1446811:1446871 [0] NCCL INFO [Proxy Service] Device 0 CPU core 22
+alphagpu01:979267:979348 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 16
+alphagpu01:979267:979347 [0] NCCL INFO [Proxy Service] Device 0 CPU core 15
+alphagpu01:979267:979319 [0] NCCL INFO   Algorithm   |                            Tree                  |                            Ring                  |                   CollNetDirect                  |
+alphagpu01:979267:979319 [0] NCCL INFO   Protocol    |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |
+alphagpu01:979267:979319 [0] NCCL INFO  Max NThreads |            512 |            640 |            512 |            512 |            640 |            512 |              0 |              0 |            640 |
+alphagpu01:979267:979319 [0] NCCL INFO     Broadcast |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    17.4/  39.0 |    30.0/  88.3 |    64.4/  96.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO        Reduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    17.4/  39.0 |    30.0/  88.3 |    64.4/  96.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO     AllGather |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    11.3/  52.0 |    21.8/ 117.8 |    29.2/ 128.0 |     0.8/   0.0 |     0.8/   0.0 |    39.2/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO ReduceScatter |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    11.3/  52.0 |    21.8/ 117.8 |    29.2/ 128.0 |     0.8/   0.0 |     0.8/   0.0 |    39.2/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO     AllReduce |    18.0/  16.6 |    33.5/  62.4 |    44.4/  70.4 |    16.0/  26.0 |    29.6/  58.9 |    50.0/  64.0 |     0.8/   0.0 |     0.8/   0.0 |    39.2/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO   Algorithm   |                    CollNetChain                  |                            NVLS                  |                        NVLSTree                  |
+alphagpu01:979267:979319 [0] NCCL INFO   Protocol    |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |
+alphagpu01:979267:979319 [0] NCCL INFO  Max NThreads |              0 |              0 |            640 |              0 |              0 |            640 |              0 |              0 |            640 |
+alphagpu01:979267:979319 [0] NCCL INFO     Broadcast |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO        Reduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO     AllGather |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    18.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO ReduceScatter |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    18.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO     AllReduce |     0.0/   0.0 |     0.0/   0.0 |    35.6/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    18.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    28.0/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO   Algorithm   |                             PAT                  |
+alphagpu01:979267:979319 [0] NCCL INFO   Protocol    |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |             LL |          LL128 |         Simple |
+alphagpu01:979267:979319 [0] NCCL INFO  Max NThreads |              0 |              0 |              0 |
+alphagpu01:979267:979319 [0] NCCL INFO     Broadcast |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO        Reduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO     AllGather |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+alphagpu01:979243:979320 [1] NCCL INFO threadThresholds 8/8/64 | 32/8/64 | 512 | 512
+alphagpu01:979243:979320 [1] NCCL INFO 8 coll channels, 8 collnet channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+alphagpu01:979267:979319 [0] NCCL INFO ReduceScatter |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO     AllReduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+alphagpu01:979267:979319 [0] NCCL INFO threadThresholds 8/8/64 | 32/8/64 | 512 | 512
+alphagpu01:979267:979319 [0] NCCL INFO 8 coll channels, 8 collnet channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+alphagpu01:979267:979319 [0] NCCL INFO CC Off, workFifoBytes 1048576
+alphagpu08:1446795:1446840 [1] NCCL INFO threadThresholds 8/8/64 | 32/8/64 | 512 | 512
+alphagpu08:1446795:1446840 [1] NCCL INFO 8 coll channels, 8 collnet channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+alphagpu01:979267:979319 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+alphagpu01:979267:979319 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v4 symbol.
+alphagpu01:979267:979319 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v3 symbol.
+alphagpu01:979267:979319 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v2 symbol, using internal tuner instead.
+alphagpu01:979267:979319 [0] NCCL INFO ncclCommInitRankConfig comm 0x555559dec6b0 rank 0 nranks 4 cudaDev 0 nvmlDev 0 busId 3a000 commId 0xc0a56dc208a726d4 - Init COMPLETE
+alphagpu01:979267:979319 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 4 total 1.84 (kernels 1.30, alloc 0.14, bootstrap 0.04, allgathers 0.15, topo 0.04, graphs 0.16, connections 0.00, rest 0.01)
+alphagpu01:979243:979320 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+alphagpu01:979243:979320 [1] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v4 symbol.
+alphagpu01:979243:979320 [1] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v3 symbol.
+alphagpu01:979243:979320 [1] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v2 symbol, using internal tuner instead.
+alphagpu01:979243:979320 [1] NCCL INFO ncclCommInitRankConfig comm 0x555559f2f920 rank 1 nranks 4 cudaDev 1 nvmlDev 1 busId 5c000 commId 0xc0a56dc208a726d4 - Init COMPLETE
+alphagpu01:979243:979320 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 4 total 1.83 (kernels 1.31, alloc 0.15, bootstrap 0.01, allgathers 0.04, topo 0.05, graphs 0.26, connections 0.00, rest 0.01)
+alphagpu08:1446811:1446841 [0] NCCL INFO threadThresholds 8/8/64 | 32/8/64 | 512 | 512
+alphagpu08:1446811:1446841 [0] NCCL INFO 8 coll channels, 8 collnet channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+alphagpu08:1446795:1446840 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+alphagpu08:1446795:1446840 [1] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v4 symbol.
+alphagpu08:1446795:1446840 [1] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v3 symbol.
+alphagpu08:1446795:1446840 [1] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v2 symbol, using internal tuner instead.
+alphagpu08:1446795:1446840 [1] NCCL INFO ncclCommInitRankConfig comm 0x555559f355c0 rank 3 nranks 4 cudaDev 1 nvmlDev 1 busId 5c000 commId 0xc0a56dc208a726d4 - Init COMPLETE
+alphagpu08:1446795:1446840 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 3 nranks 4 total 1.83 (kernels 1.30, alloc 0.16, bootstrap 0.00, allgathers 0.00, topo 0.05, graphs 0.29, connections 0.01, rest 0.01)
+alphagpu08:1446811:1446841 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+alphagpu08:1446811:1446841 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v4 symbol.
+alphagpu08:1446811:1446841 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v3 symbol.
+alphagpu08:1446811:1446841 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v2 symbol, using internal tuner instead.
+alphagpu08:1446811:1446841 [0] NCCL INFO ncclCommInitRankConfig comm 0x555559f6bbf0 rank 2 nranks 4 cudaDev 0 nvmlDev 0 busId 3a000 commId 0xc0a56dc208a726d4 - Init COMPLETE
+alphagpu08:1446811:1446841 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 2 nranks 4 total 1.83 (kernels 1.30, alloc 0.15, bootstrap 0.01, allgathers 0.00, topo 0.05, graphs 0.29, connections 0.01, rest 0.01)
+#
+#                                                              out-of-place                       in-place
+#       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)             (us)  (GB/s)  (GB/s)        
+     1048576        262144     float     sum      -1alphagpu01:979267:979350 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979350 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979350 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 0 from local rank 1, transport 0
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000d20
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 0 from local rank 1, transport 0
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000d20
+alphagpu08:1446811:1446874 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446874 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446874 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 1 from local rank 1, transport 0
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000d98
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 1 from local rank 1, transport 0
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000d98
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 2 from local rank 1, transport 0
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000e10
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 2 from local rank 1, transport 0
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000e10
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 3 from local rank 1, transport 0
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000e88
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 3 from local rank 1, transport 0
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000e88
+alphagpu08:1446795:1446873 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979243:979351 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 0 from local rank 0, transport 2
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 1 from local rank 1, transport 2
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000d20
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000d98
+alphagpu01:979267:979350 [0] NCCL INFO Channel 00/0 : 3[1] -> 0[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu01:979267:979350 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979350 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979350 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 2 from local rank 0, transport 2
+alphagpu01:979267:979352 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 19
+alphagpu01:979243:979351 [1] NCCL INFO Channel 00/0 : 1[1] -> 2[0] [send] via NET/IBext_v10/2(0)/GDRDMA
+alphagpu01:979243:979351 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000e88
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 3 from local rank 1, transport 2
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000e10
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979350 [0] NCCL INFO Channel 02/0 : 3[1] -> 0[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu01:979267:979350 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979350 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979350 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979351 [1] NCCL INFO Channel 02/0 : 1[1] -> 2[0] [send] via NET/IBext_v10/2(0)/GDRDMA
+alphagpu01:979243:979351 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 4 from local rank 0, transport 2
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000f00
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 5 from local rank 1, transport 2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000f78
+alphagpu01:979267:979350 [0] NCCL INFO Channel 04/0 : 3[1] -> 0[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu01:979267:979350 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979350 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979350 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979351 [1] NCCL INFO Channel 04/0 : 1[1] -> 2[0] [send] via NET/IBext_v10/2(0)/GDRDMA
+alphagpu01:979243:979351 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 6 from local rank 0, transport 2
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000ff0
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 7 from local rank 1, transport 2
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001068
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979350 [0] NCCL INFO Channel 06/0 : 3[1] -> 0[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979350 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM
+alphagpu01:979243:979351 [1] NCCL INFO Channel 06/0 : 1[1] -> 2[0] [send] via NET/IBext_v10/2(0)/GDRDMA
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 8 from local rank 0, transport 0
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180010e0
+alphagpu01:979267:979350 [0] NCCL INFO Channel 02/0 : 0[0] -> 1[1] via P2P/CUMEM
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 9 from local rank 0, transport 0
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001158
+alphagpu01:979267:979350 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[1] via P2P/CUMEM
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 10 from local rank 0, transport 0
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180011d0
+alphagpu01:979267:979350 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[1] via P2P/CUMEM
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 11 from local rank 0, transport 0
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001248
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 0 from local rank 0, transport 2
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 1 from local rank 1, transport 2
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000d20
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000d98
+alphagpu08:1446811:1446874 [0] NCCL INFO Channel 00/0 : 1[1] -> 2[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446811:1446875 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 13
+alphagpu08:1446811:1446874 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446874 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446874 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 2 from local rank 0, transport 2
+alphagpu08:1446795:1446873 [1] NCCL INFO Channel 00/0 : 3[1] -> 0[0] [send] via NET/IBext_v10/2(2)/GDRDMA
+alphagpu08:1446795:1446873 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000e10
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 3 from local rank 1, transport 2
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000e88
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446874 [0] NCCL INFO Channel 02/0 : 1[1] -> 2[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446811:1446874 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446874 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446874 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 4 from local rank 0, transport 2
+alphagpu08:1446795:1446873 [1] NCCL INFO Channel 02/0 : 3[1] -> 0[0] [send] via NET/IBext_v10/2(2)/GDRDMA
+alphagpu08:1446795:1446873 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000f00
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 5 from local rank 1, transport 2
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000f78
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446874 [0] NCCL INFO Channel 04/0 : 1[1] -> 2[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446811:1446874 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446874 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446874 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 6 from local rank 0, transport 2
+alphagpu08:1446795:1446873 [1] NCCL INFO Channel 04/0 : 3[1] -> 0[0] [send] via NET/IBext_v10/2(2)/GDRDMA
+alphagpu08:1446795:1446873 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218000ff0
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 7 from local rank 1, transport 2
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001068
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446874 [0] NCCL INFO Channel 06/0 : 1[1] -> 2[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446874 [0] NCCL INFO Channel 00/0 : 2[0] -> 3[1] via P2P/CUMEM
+alphagpu08:1446795:1446873 [1] NCCL INFO Channel 06/0 : 3[1] -> 0[0] [send] via NET/IBext_v10/2(2)/GDRDMA
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 8 from local rank 0, transport 0
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180010e0
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 12 from local rank 0, transport 0
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180012c0
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 13 from local rank 0, transport 0
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001338
+alphagpu08:1446811:1446874 [0] NCCL INFO Channel 02/0 : 2[0] -> 3[1] via P2P/CUMEM
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 9 from local rank 0, transport 0
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001158
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 14 from local rank 0, transport 0
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180013b0
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 15 from local rank 0, transport 0
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001428
+alphagpu08:1446811:1446874 [0] NCCL INFO Channel 04/0 : 2[0] -> 3[1] via P2P/CUMEM
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 10 from local rank 0, transport 0
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180011d0
+alphagpu01:979267:979350 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446811:1446874 [0] NCCL INFO Channel 06/0 : 2[0] -> 3[1] via P2P/CUMEM
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 11 from local rank 0, transport 0
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001248
+alphagpu01:979243:979351 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979351 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979351 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 12 from local rank 0, transport 0
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180012c0
+alphagpu08:1446795:1446873 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446873 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446873 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 13 from local rank 0, transport 0
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001338
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 14 from local rank 0, transport 0
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180013b0
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 15 from local rank 0, transport 0
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001428
+alphagpu08:1446811:1446874 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000f00
+alphagpu01:979267:979350 [0] NCCL INFO Channel 01/0 : 0[0] -> 3[1] [send] via NET/IBext_v10/4(1)/GDRDMA
+alphagpu01:979267:979350 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 4 from local rank 0, transport 2
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 5 from local rank 1, transport 2
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000f78
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000ff0
+alphagpu01:979243:979351 [1] NCCL INFO Channel 01/0 : 2[0] -> 1[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu01:979243:979351 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979351 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979351 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 6 from local rank 0, transport 2
+alphagpu01:979243:979353 [1] NCCL INFO [Proxy Progress] Device 1 CPU core 9
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 7 from local rank 1, transport 2
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001068
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979350 [0] NCCL INFO Channel 03/0 : 0[0] -> 3[1] [send] via NET/IBext_v10/4(1)/GDRDMA
+alphagpu01:979267:979350 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979351 [1] NCCL INFO Channel 03/0 : 2[0] -> 1[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu01:979243:979351 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979351 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979351 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 8 from local rank 0, transport 2
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200010e0
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 9 from local rank 1, transport 2
+alphagpu01:979267:979350 [0] NCCL INFO Channel 05/0 : 0[0] -> 3[1] [send] via NET/IBext_v10/4(1)/GDRDMA
+alphagpu01:979267:979350 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001158
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979351 [1] NCCL INFO Channel 05/0 : 2[0] -> 1[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu01:979243:979351 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979351 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979351 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200011d0
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 10 from local rank 0, transport 2
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 11 from local rank 1, transport 2
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001248
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979350 [0] NCCL INFO Channel 07/0 : 0[0] -> 3[1] [send] via NET/IBext_v10/4(1)/GDRDMA
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979351 [1] NCCL INFO Channel 07/0 : 2[0] -> 1[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu01:979243:979351 [1] NCCL INFO Channel 01/0 : 1[1] -> 0[0] via P2P/CUMEM
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 12 from local rank 1, transport 0
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200012c0
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 4 from local rank 1, transport 2
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000f00
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446873 [1] NCCL INFO Channel 01/0 : 0[0] -> 3[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 5 from local rank 0, transport 2
+alphagpu08:1446795:1446873 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446873 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446873 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979351 [1] NCCL INFO Channel 03/0 : 1[1] -> 0[0] via P2P/CUMEM
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 13 from local rank 1, transport 0
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001338
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000f78
+alphagpu01:979243:979351 [1] NCCL INFO Channel 05/0 : 1[1] -> 0[0] via P2P/CUMEM
+alphagpu08:1446795:1446876 [1] NCCL INFO [Proxy Progress] Device 1 CPU core 21
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 6 from local rank 1, transport 2
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220000ff0
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 14 from local rank 1, transport 0
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200013b0
+alphagpu08:1446811:1446874 [0] NCCL INFO Channel 01/0 : 2[0] -> 1[1] [send] via NET/IBext_v10/4(3)/GDRDMA
+alphagpu08:1446811:1446874 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446873 [1] NCCL INFO Channel 03/0 : 0[0] -> 3[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu08:1446795:1446873 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446873 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446873 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001068
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 7 from local rank 0, transport 2
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 8 from local rank 1, transport 2
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200010e0
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446874 [0] NCCL INFO Channel 03/0 : 2[0] -> 1[1] [send] via NET/IBext_v10/4(3)/GDRDMA
+alphagpu08:1446811:1446874 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446873 [1] NCCL INFO Channel 05/0 : 0[0] -> 3[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu08:1446795:1446873 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446873 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446873 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 9 from local rank 0, transport 2
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001158
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 10 from local rank 1, transport 2
+alphagpu01:979243:979351 [1] NCCL INFO Channel 07/0 : 1[1] -> 0[0] via P2P/CUMEM
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 15 from local rank 1, transport 0
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001428
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200011d0
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446874 [0] NCCL INFO Channel 05/0 : 2[0] -> 1[1] [send] via NET/IBext_v10/4(3)/GDRDMA
+alphagpu08:1446811:1446874 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446873 [1] NCCL INFO Channel 07/0 : 0[0] -> 3[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu08:1446795:1446873 [1] NCCL INFO Channel 01/0 : 3[1] -> 2[0] via P2P/CUMEM
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 11 from local rank 0, transport 2
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001248
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 12 from local rank 1, transport 0
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200012c0
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446874 [0] NCCL INFO Channel 07/0 : 2[0] -> 1[1] [send] via NET/IBext_v10/4(3)/GDRDMA
+alphagpu08:1446795:1446873 [1] NCCL INFO Channel 03/0 : 3[1] -> 2[0] via P2P/CUMEM
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 13 from local rank 1, transport 0
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001338
+alphagpu08:1446795:1446873 [1] NCCL INFO Channel 05/0 : 3[1] -> 2[0] via P2P/CUMEM
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 14 from local rank 1, transport 0
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200013b0
+alphagpu08:1446795:1446873 [1] NCCL INFO Channel 07/0 : 3[1] -> 2[0] via P2P/CUMEM
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 15 from local rank 1, transport 0
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001428
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 16 from local rank 1, transport 0
+alphagpu01:979243:979351 [1] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180014a0
+alphagpu01:979267:979350 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200014a0
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200014a0
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 16 from local rank 0, transport 0
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 16 from local rank 0, transport 0
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 16 from local rank 1, transport 0
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180014a0
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2375 mtu 5 LID 2 subnet-prefix 33022  FLID 0 fifoRkey=0x1f8140 fifoLkey=0x1f8140
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2179 mtu 5 LID 94 subnet-prefix 33022  FLID 0 fifoRkey=0x17a967 fifoLkey=0x17a967
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2180 mtu 5 LID 94 subnet-prefix 33022  FLID 0 fifoRkey=0x1825e6 fifoLkey=0x1825e6
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2091 mtu 5 LID 113 subnet-prefix 33022  FLID 0 fifoRkey=0x174908 fifoLkey=0x174908
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2373 mtu 5 LID 43 subnet-prefix 33022  FLID 0 fifoRkey=0x1ffab9 fifoLkey=0x1ffab9
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2374 mtu 5 LID 43 subnet-prefix 33022  FLID 0 fifoRkey=0x1ffcbb fifoLkey=0x1ffcbb
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2380 mtu 5 LID 2 subnet-prefix 33022  FLID 0 fifoRkey=0x1f9958 fifoLkey=0x1f9958
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2381 mtu 5 LID 2 subnet-prefix 33022  FLID 0 fifoRkey=0x1ff4b3 fifoLkey=0x1ff4b3
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2092 mtu 5 LID 113 subnet-prefix 33022  FLID 0 fifoRkey=0x172fee fifoLkey=0x172fee
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2093 mtu 5 LID 113 subnet-prefix 33022  FLID 0 fifoRkey=0x178948 fifoLkey=0x178948
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2181 mtu 5 LID 94 subnet-prefix 33022  FLID 0 fifoRkey=0x17e8a7 fifoLkey=0x17e8a7
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2182 mtu 5 LID 94 subnet-prefix 33022  FLID 0 fifoRkey=0x17b876 fifoLkey=0x17b876
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2379 mtu 5 LID 43 subnet-prefix 33022  FLID 0 fifoRkey=0x1f6726 fifoLkey=0x1f6726
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2386 mtu 5 LID 2 subnet-prefix 33022  FLID 0 fifoRkey=0x17e5a5 fifoLkey=0x17e5a5
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2100 mtu 5 LID 113 subnet-prefix 33022  FLID 0 fifoRkey=0x17a161 fifoLkey=0x17a161
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2380 mtu 5 LID 43 subnet-prefix 33022  FLID 0 fifoRkey=0x1f5514 fifoLkey=0x1f5514
+alphagpu01:979243:979351 [1] NCCL INFO Connected all rings, use ring PXN 1 GDR 1
+alphagpu01:979267:979350 [0] NCCL INFO Connected all rings, use ring PXN 1 GDR 1
+alphagpu08:1446811:1446874 [0] NCCL INFO Connected all rings, use ring PXN 1 GDR 1
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu08:1446795:1446873 [1] NCCL INFO Connected all rings, use ring PXN 1 GDR 1
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+    69.06   15.18   22.78       0alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1048576 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+    69.65   15.06   22.58       0
+     4194304       1048576     float     sum      -1alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+   107.88   38.88   58.32       0alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 4194304 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+   101.96   41.14   61.71       0
+    16777216       4194304     float     sum      -1alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+   320.00   52.43   78.64       0alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 16777216 Bytes -> Algo RING proto LL128 channel{Lo..Hi}={0..7}
+   334.59   50.14   75.21       0
+    67108864      16777216     float     sum      -1alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+  1126.21   59.59   89.38       0alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 67108864 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+  1123.89   59.71   89.57       0
+   268435456      67108864     float     sum      -1alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+  4235.69   63.37   95.06       0alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 268435456 Bytes -> Algo RING proto SIMPLE channel{Lo..Hi}={0..7}
+  4257.23   63.05   94.58       0
+  1073741824     268435456     float     sum      -1alphagpu01:979267:979355 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[1] via P2P/CUMEM
+alphagpu08:1446811:1446879 [0] NCCL INFO Channel 01/0 : 2[0] -> 3[1] via P2P/CUMEM
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 17 from local rank 0, transport 0
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 17 from local rank 1, transport 0
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 17 from local rank 1, transport 0
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001518
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001518
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001518
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 17 from local rank 0, transport 0
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001518
+alphagpu01:979267:979355 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[1] via P2P/CUMEM
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 18 from local rank 0, transport 0
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001590
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 18 from local rank 1, transport 0
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001590
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 19 from local rank 1, transport 0
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001608
+alphagpu01:979267:979355 [0] NCCL INFO Channel 05/0 : 0[0] -> 1[1] via P2P/CUMEM
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 19 from local rank 0, transport 0
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001608
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 20 from local rank 1, transport 0
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001680
+alphagpu01:979267:979355 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[1] via P2P/CUMEM
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 20 from local rank 0, transport 0
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001680
+alphagpu01:979267:979355 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979355 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979355 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979354 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979354 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979354 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 21 from local rank 1, transport 2
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200016f8
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 21 from local rank 0, transport 2
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180016f8
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979354 [1] NCCL INFO Channel 01/0 : 3[1] -> 1[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu01:979243:979354 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979354 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979354 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979355 [0] NCCL INFO Channel 00/0 : 2[0] -> 0[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu01:979267:979355 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979355 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979355 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 22 from local rank 1, transport 2
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 22 from local rank 0, transport 2
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001770
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001770
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979354 [1] NCCL INFO Channel 03/0 : 3[1] -> 1[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu01:979243:979354 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979354 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979354 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 23 from local rank 1, transport 2
+alphagpu01:979267:979355 [0] NCCL INFO Channel 02/0 : 2[0] -> 0[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu01:979267:979355 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979355 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979355 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200017e8
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 23 from local rank 0, transport 2
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180017e8
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979354 [1] NCCL INFO Channel 05/0 : 3[1] -> 1[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu01:979243:979354 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979243:979354 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979354 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979355 [0] NCCL INFO Channel 04/0 : 2[0] -> 0[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu01:979267:979355 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu01:979267:979355 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979355 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979345 [1] NCCL INFO New proxy recv connection 24 from local rank 1, transport 2
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001860
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 24 from local rank 0, transport 2
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001860
+alphagpu01:979243:979354 [1] NCCL INFO Channel 07/0 : 3[1] -> 1[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu01:979243:979354 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 25 from local rank 1, transport 2
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200018d8
+alphagpu01:979267:979355 [0] NCCL INFO Channel 06/0 : 2[0] -> 0[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu01:979267:979355 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 25 from local rank 0, transport 2
+alphagpu01:979243:979354 [1] NCCL INFO Channel 01/0 : 1[1] -> 3[1] [send] via NET/IBext_v10/4/GDRDMA
+alphagpu01:979243:979354 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180018d8
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 26 from local rank 1, transport 2
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001950
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979355 [0] NCCL INFO Channel 00/0 : 0[0] -> 2[0] [send] via NET/IBext_v10/2/GDRDMA
+alphagpu01:979267:979355 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 26 from local rank 0, transport 2
+alphagpu01:979243:979354 [1] NCCL INFO Channel 03/0 : 1[1] -> 3[1] [send] via NET/IBext_v10/4/GDRDMA
+alphagpu01:979243:979354 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001950
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 27 from local rank 1, transport 2
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200019c8
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979355 [0] NCCL INFO Channel 02/0 : 0[0] -> 2[0] [send] via NET/IBext_v10/2/GDRDMA
+alphagpu01:979267:979355 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979354 [1] NCCL INFO Channel 05/0 : 1[1] -> 3[1] [send] via NET/IBext_v10/4/GDRDMA
+alphagpu01:979243:979354 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 1 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 27 from local rank 0, transport 2
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180019c8
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 28 from local rank 1, transport 2
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001a40
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979355 [0] NCCL INFO Channel 04/0 : 0[0] -> 2[0] [send] via NET/IBext_v10/2/GDRDMA
+alphagpu01:979267:979355 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu01:979243:979354 [1] NCCL INFO Channel 07/0 : 1[1] -> 3[1] [send] via NET/IBext_v10/4/GDRDMA
+alphagpu01:979267:979347 [0] NCCL INFO New proxy send connection 28 from local rank 0, transport 2
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001a40
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu01:979267:979355 [0] NCCL INFO Channel 06/0 : 0[0] -> 2[0] [send] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 18 from local rank 1, transport 0
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001590
+alphagpu08:1446811:1446879 [0] NCCL INFO Channel 03/0 : 2[0] -> 3[1] via P2P/CUMEM
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 18 from local rank 0, transport 0
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001590
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 19 from local rank 1, transport 0
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001608
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 20 from local rank 1, transport 0
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001680
+alphagpu08:1446811:1446879 [0] NCCL INFO Channel 05/0 : 2[0] -> 3[1] via P2P/CUMEM
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 19 from local rank 0, transport 0
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001608
+alphagpu08:1446811:1446879 [0] NCCL INFO Channel 07/0 : 2[0] -> 3[1] via P2P/CUMEM
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 20 from local rank 0, transport 0
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001680
+alphagpu08:1446811:1446879 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446879 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446879 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446878 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446878 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446878 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 21 from local rank 1, transport 2
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 21 from local rank 0, transport 2
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200016f8
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180016f8
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446879 [0] NCCL INFO Channel 00/0 : 0[0] -> 2[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446811:1446879 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446879 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446879 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 22 from local rank 0, transport 2
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446878 [1] NCCL INFO Channel 01/0 : 1[1] -> 3[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu08:1446795:1446878 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446878 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446878 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 22 from local rank 1, transport 2
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001770
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001770
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446879 [0] NCCL INFO Channel 02/0 : 0[0] -> 2[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446811:1446879 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446879 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446879 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446878 [1] NCCL INFO Channel 03/0 : 1[1] -> 3[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu08:1446795:1446878 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446878 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446878 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 23 from local rank 0, transport 2
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 23 from local rank 1, transport 2
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180017e8
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200017e8
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446879 [0] NCCL INFO Channel 04/0 : 0[0] -> 2[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446811:1446879 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446811:1446879 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446879 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 24 from local rank 0, transport 2
+alphagpu08:1446795:1446878 [1] NCCL INFO Channel 05/0 : 1[1] -> 3[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu08:1446795:1446878 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 0 mode Default
+alphagpu08:1446795:1446878 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446878 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001860
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy recv connection 24 from local rank 1, transport 2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001860
+alphagpu08:1446811:1446879 [0] NCCL INFO Channel 06/0 : 0[0] -> 2[0] [receive] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446811:1446879 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446878 [1] NCCL INFO Channel 07/0 : 1[1] -> 3[1] [receive] via NET/IBext_v10/4/GDRDMA
+alphagpu08:1446795:1446878 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 25 from local rank 0, transport 2
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180018d8
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 25 from local rank 1, transport 2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200018d8
+alphagpu08:1446811:1446879 [0] NCCL INFO Channel 00/0 : 2[0] -> 0[0] [send] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446811:1446879 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 26 from local rank 0, transport 2
+alphagpu08:1446795:1446878 [1] NCCL INFO Channel 01/0 : 3[1] -> 1[1] [send] via NET/IBext_v10/4/GDRDMA
+alphagpu08:1446795:1446878 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001950
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 26 from local rank 1, transport 2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001950
+alphagpu08:1446811:1446879 [0] NCCL INFO Channel 02/0 : 2[0] -> 0[0] [send] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446811:1446879 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 27 from local rank 0, transport 2
+alphagpu08:1446795:1446878 [1] NCCL INFO Channel 03/0 : 3[1] -> 1[1] [send] via NET/IBext_v10/4/GDRDMA
+alphagpu08:1446795:1446878 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x1552180019c8
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 27 from local rank 1, transport 2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x1552200019c8
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 29 from local rank 0, transport 0
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001ab8
+alphagpu08:1446811:1446879 [0] NCCL INFO Channel 04/0 : 2[0] -> 0[0] [send] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446811:1446879 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 2 / HCA 2 (distance 4 <= 5), read 1 mode Default
+alphagpu01:979243:979354 [1] NCCL INFO Channel 00/0 : 1[1] -> 0[0] via P2P/CUMEM
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy send connection 28 from local rank 0, transport 2
+alphagpu08:1446795:1446878 [1] NCCL INFO Channel 05/0 : 3[1] -> 1[1] [send] via NET/IBext_v10/4/GDRDMA
+alphagpu08:1446795:1446878 [1] NCCL INFO GPU Direct RDMA Enabled for GPU 3 / HCA 4 (distance 4 <= 5), read 1 mode Default
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001a40
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 28 from local rank 1, transport 2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 2 'mlx5_2
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 2 'mlx5_2
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001a40
+alphagpu08:1446811:1446879 [0] NCCL INFO Channel 06/0 : 2[0] -> 0[0] [send] via NET/IBext_v10/2/GDRDMA
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (nvidia-peermem) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB : GPU Direct RDMA (DMABUF) enabled for HCA 4 'mlx5_4
+alphagpu08:1446795:1446878 [1] NCCL INFO Channel 07/0 : 3[1] -> 1[1] [send] via NET/IBext_v10/4/GDRDMA
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 29 from local rank 0, transport 0
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001ab8
+alphagpu08:1446795:1446878 [1] NCCL INFO Channel 00/0 : 3[1] -> 2[0] via P2P/CUMEM
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 29 from local rank 1, transport 0
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001ab8
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 29 from local rank 1, transport 0
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001ab8
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 30 from local rank 0, transport 0
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001b30
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 30 from local rank 0, transport 0
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001b30
+alphagpu08:1446795:1446878 [1] NCCL INFO Channel 02/0 : 3[1] -> 2[0] via P2P/CUMEM
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 30 from local rank 1, transport 0
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001b30
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 31 from local rank 0, transport 0
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001ba8
+alphagpu08:1446795:1446878 [1] NCCL INFO Channel 04/0 : 3[1] -> 2[0] via P2P/CUMEM
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 31 from local rank 1, transport 0
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001ba8
+alphagpu01:979243:979354 [1] NCCL INFO Channel 02/0 : 1[1] -> 0[0] via P2P/CUMEM
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 30 from local rank 1, transport 0
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001b30
+alphagpu08:1446811:1446871 [0] NCCL INFO New proxy recv connection 32 from local rank 0, transport 0
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001c20
+alphagpu08:1446795:1446878 [1] NCCL INFO Channel 06/0 : 3[1] -> 2[0] via P2P/CUMEM
+alphagpu08:1446795:1446869 [1] NCCL INFO New proxy send connection 32 from local rank 1, transport 0
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001c20
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 31 from local rank 0, transport 0
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001ba8
+alphagpu01:979243:979354 [1] NCCL INFO Channel 04/0 : 1[1] -> 0[0] via P2P/CUMEM
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 31 from local rank 1, transport 0
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001ba8
+alphagpu01:979267:979347 [0] NCCL INFO New proxy recv connection 32 from local rank 0, transport 0
+alphagpu01:979267:979355 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x155218001c20
+alphagpu01:979243:979354 [1] NCCL INFO Channel 06/0 : 1[1] -> 0[0] via P2P/CUMEM
+alphagpu01:979243:979345 [1] NCCL INFO New proxy send connection 32 from local rank 1, transport 0
+alphagpu01:979243:979354 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x155220001c20
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2189 mtu 5 LID 94 subnet-prefix 33022  FLID 0 fifoRkey=0x17c483 fifoLkey=0x17c483
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2387 mtu 5 LID 2 subnet-prefix 33022  FLID 0 fifoRkey=0x17ce8d fifoLkey=0x17ce8d
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2103 mtu 5 LID 113 subnet-prefix 33022  FLID 0 fifoRkey=0x176520 fifoLkey=0x176520
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2383 mtu 5 LID 43 subnet-prefix 33022  FLID 0 fifoRkey=0x17ce8d fifoLkey=0x17ce8d
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2390 mtu 5 LID 2 subnet-prefix 33022  FLID 0 fifoRkey=0x176120 fifoLkey=0x176120
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2192 mtu 5 LID 94 subnet-prefix 33022  FLID 0 fifoRkey=0x1819d7 fifoLkey=0x1819d7
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2386 mtu 5 LID 43 subnet-prefix 33022  FLID 0 fifoRkey=0x1ff8b7 fifoLkey=0x1ff8b7
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2106 mtu 5 LID 113 subnet-prefix 33022  FLID 0 fifoRkey=0x17c584 fifoLkey=0x17c584
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2393 mtu 5 LID 2 subnet-prefix 33022  FLID 0 fifoRkey=0x1ffbba fifoLkey=0x1ffbba
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2389 mtu 5 LID 43 subnet-prefix 33022  FLID 0 fifoRkey=0x177130 fifoLkey=0x177130
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2195 mtu 5 LID 94 subnet-prefix 33022  FLID 0 fifoRkey=0x179c5b fifoLkey=0x179c5b
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2111 mtu 5 LID 113 subnet-prefix 33022  FLID 0 fifoRkey=0x17dc9b fifoLkey=0x17dc9b
+alphagpu08:1446811:1446871 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2198 mtu 5 LID 94 subnet-prefix 33022  FLID 0 fifoRkey=0x178441 fifoLkey=0x178441
+alphagpu08:1446795:1446869 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2112 mtu 5 LID 113 subnet-prefix 33022  FLID 0 fifoRkey=0x17ad6c fifoLkey=0x17ad6c
+alphagpu01:979267:979347 [0] NCCL INFO NET/IB: NCCL Dev 2 IbDev 2 Port 1 qpn 2396 mtu 5 LID 2 subnet-prefix 33022  FLID 0 fifoRkey=0x1fdf9e fifoLkey=0x1fdf9e
+alphagpu01:979243:979345 [1] NCCL INFO NET/IB: NCCL Dev 4 IbDev 4 Port 1 qpn 2392 mtu 5 LID 43 subnet-prefix 33022  FLID 0 fifoRkey=0x17b676 fifoLkey=0x17b676
+alphagpu01:979267:979355 [0] NCCL INFO Connected all trees
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu08:1446811:1446879 [0] NCCL INFO Connected all trees
+alphagpu01:979243:979354 [1] NCCL INFO Connected all trees
+alphagpu08:1446795:1446878 [1] NCCL INFO Connected all trees
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+  11921.6   90.07  135.10       0alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+alphagpu01:979267:979267 [0] NCCL INFO AllReduce: 1073741824 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..7}
+  11894.7   90.27  135.41       0
+alphagpu08:1446795:1446795 [1] NCCL INFO comm 0x555559f355c0 rank 3 nranks 4 cudaDev 1 busId 5c000 - Destroy COMPLETE
+alphagpu01:979243:979243 [1] NCCL INFO comm 0x555559f2f920 rank 1 nranks 4 cudaDev 1 busId 5c000 - Destroy COMPLETE
+alphagpu08:1446811:1446811 [0] NCCL INFO comm 0x555559f6bbf0 rank 2 nranks 4 cudaDev 0 busId 3a000 - Destroy COMPLETE
+alphagpu01:979267:979267 [0] NCCL INFO comm 0x555559dec6b0 rank 0 nranks 4 cudaDev 0 busId 3a000 - Destroy COMPLETE
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 79.8619 
+#
+# Collective test concluded: all_reduce_perf
+#
+

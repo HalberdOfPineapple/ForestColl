@@ -38,7 +38,7 @@ def regimeFigure():
     sizes = [4, 8, 16, 32]
     figure, axes = plt.subplots(2, len(sizes), figsize=(13, 6), sharex=True, sharey="row")
     for column, n in enumerate(sizes):
-        for row, (key, title) in enumerate((("gainOverForestcoll", "over ForestColl's optimum"),
+        for row, (key, title) in enumerate((("gainOverForestcoll", "over ForestColl"),
                                             ("gainOverHierarchical", "over the hierarchical schedule"))):
             axis = axes[row][column]
             for k in (2, 4, 8):
@@ -80,7 +80,7 @@ def measuredFigure():
     rows = [json.loads(line) for line in open(os.path.join(HERE, "results", "2026-12-09", "measured_cost.jsonl"))]
     rows = [r for r in rows if r.get("part") == "several_servers"]
     figure, axes = plt.subplots(1, 3, figsize=(12, 3.6), sharey=True)
-    arms = [("algbwForestcoll", "ForestColl's optimum", "#9c9c9c"), ("algbwHierarchical", "Hierarchical schedule", "#f47230"),
+    arms = [("algbwForestcoll", "ForestColl", "#9c9c9c"), ("algbwHierarchical", "Hierarchical schedule", "#f47230"),
             ("algbwLp", "Multimem-aware optimum", "#257de0")]
     for column, k in enumerate((2, 4, 8)):
         axis = axes[column]
@@ -161,37 +161,36 @@ def checksFigure():
 
 
 def pruneFigure():
-    grid = {}
-    for line in open(os.path.join(DATE_DIR, "grid.jsonl")):
-        record = json.loads(line)
-        if record["family"] == "h100_box" and record["fabric"] == "full":
-            grid[(record["k"], record["b"], record["collective"], record["semantics"])] = record["timePerByte"]
-    rows = [json.loads(line) for line in open(os.path.join(DATE_DIR, "prune.jsonl"))]
-    rows = [r for r in rows if "forestcoll" in r and r["k"] > 1 and 50 <= float(r["b"]) < 200]
-    labels = []
-    series = {"forestcoll": [], "pruned_seq": [], "pruned_ovl": [], "optimum": []}
-    for r in rows:
-        trees = "optimal trees" if r["fixedK"] is None else "1 tree per root"
-        labels.append(f"{r['k']} server{'s' if r['k'] > 1 else ''}\nb = {float(r['b']):.0f}\n{trees}")
-        series["forestcoll"].append(1 / r["forestcoll"] )
-        series["pruned_seq"].append(1 / r["pruned_sequential_h100"] )
-        series["pruned_ovl"].append(1 / r["pruned_overlapped_h100"] )
-        series["optimum"].append(1 / grid[(r["k"], float(r["b"]), "allreduce", "h100")] )
-    names = {"forestcoll": "ForestColl's schedule, unpruned", "pruned_seq": "pruned, the two halves one after the other", "pruned_ovl": "pruned, the two halves overlapped",
-             "optimum": "multimem-aware optimum"}
-    figure, axis = plt.subplots(figsize=(12, 4))
-    for index, key in enumerate(series):
-        axis.bar([p + (index - 1.5) * 0.2 for p in range(len(labels))], series[key], width=0.19, color=ARM_COLORS[key], label=names[key])
-    axis.set_xticks(range(len(labels)))
-    axis.set_xticklabels(labels, fontsize=7)
-    axis.set_ylim(0, 560)
-    axis.set_ylabel("AllReduce algBW (GB/s), idealized links", fontsize=8, color=TEXT)
-    axis.set_title("ForestColl's trees with in-switch pruning against the multimem-aware optimum (H100 servers, B = 478 GB/s)", fontsize=9, color=TEXT)
-    axis.legend(fontsize=7, frameon=False, ncol=4, loc="upper left")
-    styleAxis(axis)
+    """ForestColl with and without pruning, the hierarchical schedule and the optimum (summarize_pruning.py)."""
+    dateDir = os.path.join(HERE, "results", "2026-12-16")
+    rows = json.load(open(os.path.join(dateDir, "pruning_summary.json")))
+    arms = [("forestColl", "ForestColl", ARM_COLORS["forestcoll"]),
+            ("prunedChosenBefore", "ForestColl + pruning, trees per root chosen before pruning", ARM_COLORS["pruned_seq"]),
+            ("prunedChosenAfter", "ForestColl + pruning, trees per root chosen after pruning", "#8c5fd3"),
+            ("hierarchical", "Hierarchical schedule", ARM_COLORS["hierarchical"]),
+            ("optimum", "Multimem-aware optimum", ARM_COLORS["optimum"])]
+    figure, axes = plt.subplots(2, 1, figsize=(13, 8.4), sharey=True)
+    panels = [("Equal servers", [row for row in rows if len(set(row["servers"])) == 1]),
+              ("Unequal servers (no hierarchical schedule defined)", [row for row in rows if len(set(row["servers"])) > 1])]
+    width = 0.17
+    for axis, (title, subset) in zip(axes, panels):
+        for armIndex, (key, label, color) in enumerate(arms):
+            points = [(position + (armIndex - 2) * width, row[key]) for position, row in enumerate(subset) if row[key] is not None]
+            axis.bar([x for x, _ in points], [y for _, y in points], width=width - 0.015, color=color, label=label if axis is axes[0] else None)
+            for x, y in points:
+                axis.annotate(f"{y:.0f}", (x, y), textcoords="offset points", xytext=(0, 2), ha="center", fontsize=6.5, color=TEXT)
+        axis.set_xticks(range(len(subset)))
+        axis.set_xticklabels([f"{' + '.join(map(str, row['servers']))} GPUs\n{'400' if row['nic'] <= 50 else '800'} Gb/s NICs\n"
+                              f"{'measured' if row['cost'] == 'measured' else 'idealized'} costs" for row in subset], fontsize=7)
+        axis.set_ylim(0, 550)
+        axis.set_ylabel("Predicted AllReduce algBW (GB/s)", fontsize=8, color=TEXT)
+        axis.set_title(title, fontsize=9, color=TEXT)
+        styleAxis(axis)
+    axes[0].legend(fontsize=7, frameon=False, loc="upper left", ncols=3)
     figure.tight_layout()
-    figure.savefig(os.path.join(FIGURES, "prune.png"), dpi=150)
-    print("wrote prune.png")
+    os.makedirs(os.path.join(dateDir, "figures"), exist_ok=True)
+    figure.savefig(os.path.join(dateDir, "figures", "pruning.png"), dpi=150)
+    print("wrote pruning.png")
 
 
 def constructionFigure():
@@ -265,26 +264,29 @@ def closedFormFigure():
 
 
 def heteroFigure():
-    rows = [json.loads(line) for line in open(os.path.join(DATE_DIR, "hetero.jsonl"))]
-    partial = [json.loads(line) for line in open(os.path.join(DATE_DIR, "partial.jsonl"))]
-    names = {"two_h100_boxes_b50": "2 H100 servers, b = 50", "h100_box_plus_a100_box": "H100 server + A100 server (no multimem)",
-             "h100_box_plus_half_box": "H100 server + 4-GPU server, b = 50", "h100_box_plus_7gpu_box": "H100 server + 7-GPU server, b = 50",
-             "h100_boxes_nic50_and_nic100": "H100 servers, b = 50 and 100", "h100_box_with_two_nicless_gpus": "server with 2 NIC-less GPUs + server"}
-    labels = [names.get(r["case"], r["case"]) for r in rows] + [f"8 + {p['smallBox']} GPUs, b = {p['nic']:.0f}" for p in partial]
-    forestcoll = [1 / r["allreduce_none"] for r in rows] + [1 / p["forestcoll"] for p in partial]
-    optimum = [1 / r["allreduce_h100"] for r in rows] + [1 / p["multimem"] for p in partial]
-    figure, axis = plt.subplots(figsize=(12, 4))
-    axis.bar([p - 0.18 for p in range(len(labels))], forestcoll, width=0.34, color=ARM_COLORS["forestcoll"], label="ForestColl optimum")
-    axis.bar([p + 0.18 for p in range(len(labels))], optimum, width=0.34, color=ARM_COLORS["optimum"], label="multimem-aware optimum")
-    axis.set_xticks(range(len(labels)))
-    axis.set_xticklabels(labels, fontsize=6, rotation=20, ha="right")
-    axis.set_ylim(0, 500)
-    axis.set_ylabel("AllReduce algBW (GB/s), idealized links", fontsize=8, color=TEXT)
-    axis.set_title("Heterogeneous systems and partial nodes", fontsize=9, color=TEXT)
-    axis.legend(fontsize=7, frameon=False, loc="upper left")
+    """Unequal systems: both baselines and the multimem-aware optimum (run_unequal.py)."""
+    dateDir = os.path.join(HERE, "results", "2026-12-16")
+    rows = [json.loads(line) for line in open(os.path.join(dateDir, "unequal.jsonl"))]
+    arms = [("forestColl", "ForestColl", ARM_COLORS["forestcoll"]),
+            ("forestCollJointPlanning", "ForestColl + Joint Planning", "#00b894"),
+            ("multimem", "Multimem-aware optimum", ARM_COLORS["optimum"])]
+    figure, axis = plt.subplots(figsize=(13, 4.6))
+    width = 0.27
+    for armIndex, (key, label, color) in enumerate(arms):
+        positions = [position + (armIndex - 1) * width for position in range(len(rows))]
+        axis.bar(positions, [row[key] for row in rows], width=width - 0.02, color=color, label=label)
+        for position, row in zip(positions, rows):
+            axis.annotate(f"{row[key]:.0f}", (position, row[key]), textcoords="offset points", xytext=(0, 2), ha="center", fontsize=6, color=TEXT)
+    axis.set_xticks(range(len(rows)))
+    axis.set_xticklabels([row["system"].replace(", ", ",\n", 1).replace("H100 server (b = 50) + A100 server (b = 25)", "H100 (b = 50)\n+ A100 (b = 25)").replace(" and b = 100", "\nand b = 100").replace(", two", ",\ntwo") for row in rows], fontsize=7)
+    axis.set_ylim(0, 550)
+    axis.set_ylabel("Predicted AllReduce algBW (GB/s)", fontsize=8, color=TEXT)
+    axis.set_title("Two H100 servers with equal or unequal hardware: prediction with idealized costs (b = NIC bandwidth per GPU in GB/s)", fontsize=9, color=TEXT)
+    axis.legend(fontsize=7, frameon=False, loc="upper left", ncols=3)
     styleAxis(axis)
     figure.tight_layout()
-    figure.savefig(os.path.join(FIGURES, "hetero.png"), dpi=150)
+    os.makedirs(os.path.join(dateDir, "figures"), exist_ok=True)
+    figure.savefig(os.path.join(dateDir, "figures", "hetero.png"), dpi=150)
     print("wrote hetero.png")
 
 
@@ -345,7 +347,7 @@ def sensitivityFigure():
             axis.set_xlabel(label, fontsize=8, color=TEXT)
             styleAxis(axis)
             if column == 0:
-                axis.set_ylabel("Predicted speed: multimem-aware optimum /\nForestColl's optimum", fontsize=8, color=TEXT)
+                axis.set_ylabel("Predicted speed: multimem-aware optimum /\nForestColl", fontsize=8, color=TEXT)
     axes[0][0].legend(fontsize=7, frameon=False, loc="lower right")
     figure.suptitle("How the predicted gain over ForestColl depends on two inputs that were not validated (measured costs)", fontsize=10, color=TEXT)
     figure.tight_layout()

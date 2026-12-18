@@ -1,0 +1,4 @@
+job=275365 nodes=alphagpu[05-06] start_utc=2026-12-14T00:27:51Z
+allgather_2nodes exit=134
+sendrecv_2nodes exit=134
+end_utc=2026-12-14T00:30:10Z

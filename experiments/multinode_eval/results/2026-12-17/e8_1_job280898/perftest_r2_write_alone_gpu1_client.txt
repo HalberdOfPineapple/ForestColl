@@ -1,0 +1,39 @@
+ WARNING: BW peak won't be measured in this run.
+Perftest doesn't supports CUDA tests with inline messages: inline size set to 0
+initializing CUDA
+Listing all CUDA devices in system:
+CUDA device 0: PCIe address is 18:00
+CUDA device 1: PCIe address is 29:00
+CUDA device 2: PCIe address is 3A:00
+CUDA device 3: PCIe address is 5C:00
+
+Picking device No. 1
+[pid = 2297355, dev = 1] device name = [NVIDIA H100 80GB HBM3]
+creating CUDA Ctx
+making it the current CUDA Ctx
+CUDA device integrated: 0
+allocated GPU buffer of a 16777216 address at 0x5555555976a0 for type CUDA_MEM_DEVICE
+---------------------------------------------------------------------------------------
+                    RDMA_Write BW Test
+ Dual-port       : OFF		Device         : mlx5_1
+ Number of qps   : 1		Transport type : IB
+ Connection type : RC		Using SRQ      : OFF
+ PCIe relax order: ON		Lock-free      : OFF
+ ibv_wr* API     : ON		Using Enhanced Reorder      : OFF
+ TX depth        : 128
+ CQ Moderation   : 1
+ CQE Poll Batch  : Dynamic
+ Mtu             : 4096[B]
+ Link type       : IB
+ Max inline data : 0[B]
+ rdma_cm QPs	 : OFF
+ Data ex. method : Ethernet
+---------------------------------------------------------------------------------------
+ local address: LID 0x4a QPN 0x0ad9 PSN 0x43a154 RKey 0x1fff19 VAddr 0x00155337000000
+ remote address: LID 0x6a QPN 0x0895 PSN 0x3a0cd2 RKey 0x1ffffd VAddr 0x00155337000000
+---------------------------------------------------------------------------------------
+ #bytes     #iterations    BW peak[Gb/sec]    BW average[Gb/sec]   MsgRate[Mpps]
+ 8388608    35093            0.00               392.51 		     0.005849
+---------------------------------------------------------------------------------------
+deallocating GPU buffer 0000155336800000
+destroying current CUDA Ctx

@@ -1,0 +1,5 @@
+rank=1 pid=1006251 host=alphagpu05 tmp_dev=66311 pidns=pid:[4026531836] userns=user:[4026544692] mntns=mnt:[4026544694]
+rank=0 pid=1006325 host=alphagpu05 tmp_dev=66311 pidns=pid:[4026531836] userns=user:[4026544695] mntns=mnt:[4026544697]
+rank=1 sees_other_tmp_file=yes other_pid=1006325 proc_visible=yes fd_dir_readable=yes
+rank=0 sees_other_tmp_file=yes other_pid=1006251 proc_visible=yes fd_dir_readable=yes
+host view of /tmp: 66311

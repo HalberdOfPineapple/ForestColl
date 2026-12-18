@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/mnt/home/wli10/ForestColl/experiments/multinode_eval/probe_rdma.py", line 69, in <module>
+    "gpus": gpuAttributes(),
+            ^^^^^^^^^^^^^^^
+  File "/mnt/home/wli10/ForestColl/experiments/multinode_eval/probe_rdma.py", line 22, in gpuAttributes
+    check(driver.cuInit(0))
+  File "/mnt/home/wli10/ForestColl/experiments/multinode_eval/probe_rdma.py", line 18, in check
+    return result[1:] if len(result) > 2 else result[1]
+                                              ~~~~~~^^^
+IndexError: tuple index out of range
+Traceback (most recent call last):
+  File "/mnt/home/wli10/ForestColl/experiments/multinode_eval/probe_rdma.py", line 69, in <module>
+    "gpus": gpuAttributes(),
+            ^^^^^^^^^^^^^^^
+  File "/mnt/home/wli10/ForestColl/experiments/multinode_eval/probe_rdma.py", line 22, in gpuAttributes
+    check(driver.cuInit(0))
+  File "/mnt/home/wli10/ForestColl/experiments/multinode_eval/probe_rdma.py", line 18, in check
+    return result[1:] if len(result) > 2 else result[1]
+                                              ~~~~~~^^^
+IndexError: tuple index out of range
+srun: error: alphagpu05: task 0: Exited with exit code 1
+srun: error: alphagpu06: task 1: Exited with exit code 1

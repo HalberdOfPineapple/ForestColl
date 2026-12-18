@@ -1,0 +1,3 @@
+srun: warning: can't run 1 processes on 2 nodes, setting nnodes to 1
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+slurmstepd: error: *** STEP 277306.3 ON alphagpu01 CANCELLED AT 2026-12-14T15:03:15 ***

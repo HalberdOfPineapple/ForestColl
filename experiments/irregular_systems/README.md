@@ -8,11 +8,11 @@
 
 **Answer:** not answered. Both experiments of the plan need two or more servers, and this machine is one server. What exists is the model side, computed in [plan 01](../multimem_optimum/README.md#heterogeneous-systems-and-allgather-alone):
 
-| System (model, idealized links) | ForestColl's optimum (GB/s) | Multimem-aware optimum (GB/s) | Predicted gain |
-|---|---|---|---|
-| 8 + 7 GPUs, 400 Gb/s NIC per GPU | 281.1 | 350.0 | 1.245 |
-| 8 + 6 GPUs, 400 Gb/s NIC per GPU | 276.5 | 300.0 | 1.085 |
-| 8 + 7 GPUs, 800 Gb/s NIC per GPU | 306.1 | 441.7 | 1.443 |
+| System (model, idealized links) | ForestColl (GB/s) | ForestColl + Joint Planning (GB/s) | Multimem-aware optimum (GB/s) | Predicted gain over ForestColl + Joint Planning |
+|---|---|---|---|---|
+| 8 + 7 GPUs, 400 Gb/s NIC per GPU | 282.9 | 282.9 | 350.0 | 1.237 |
+| 8 + 6 GPUs, 400 Gb/s NIC per GPU | 262.5 | 282.8 | 300.0 | 1.061 |
+| 8 + 7 GPUs, 800 Gb/s NIC per GPU | 309.6 | 309.6 | 445.3 | 1.438 |
 
 These are predictions against ForestColl, not against NCCL; what NCCL does on uneven servers is unknown.
 

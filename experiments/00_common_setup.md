@@ -56,13 +56,17 @@ Hardware metrics (measured):
 | H7 | GEMM slowdown (%) | 1 − GEMM TFLOP/s with collective calls alongside ÷ alone |
 | H8 | PCIe copy rate per GPU per direction (GB/s) | Bytes copied ÷ wall time in `pcie_load` |
 | H9 | Correct elements | Element-by-element check after one pass with known inputs |
+| H10 | NIC rate from GPU memory per GPU per direction (GB/s) | `ib_write_bw --use_cuda` between two servers, one pair or all 8 pairs at once (plan 08) |
+| H11 | Two-shot rate with all NICs busy ÷ two-shot rate alone | H1 of two-shot in both arms, NIC load from `ib_write_bw` (plan 08) |
+| H12 | Measured gain: ratio of two schedules' AllReduce rates (H1) in the same executor and job | Compared with the predicted gain M2 (plan 08) |
+| H13 | Measured ÷ predicted AllReduce rate of one schedule | H1 ÷ (1 ÷ M1) under measured costs with the measured NIC rate (plan 08) |
 
 Model metrics (computed):
 
 | Id | Metric |
 |---|---|
 | M1 | Optimal time per byte of an AllReduce (or AllGather, ReduceScatter) under a semantics and cost setting; algBW = 1 ÷ M1 |
-| M2 | Gain: ratio of two M1 values (for example ForestColl's optimum ÷ the multimem-aware optimum) |
+| M2 | Gain: ratio of two M1 values (for example ForestColl ÷ the multimem-aware optimum) |
 | M3 | Constructed schedule time ÷ the program's bound |
 | M4 | Cut value and fractional packing number of a small instance |
 

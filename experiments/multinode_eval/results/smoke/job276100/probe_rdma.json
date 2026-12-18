@@ -1,0 +1,80 @@
+{
+ "host": "alphagpu13",
+ "driverVersionText": "NVRM version: NVIDIA UNIX x86_64 Kernel Module  580.196.11  Sat Nov 14 01:55:18 UTC 2026\nGCC version:  gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+ "kernelModules": [
+  "ib_cm",
+  "ib_core",
+  "ib_ipoib",
+  "ib_umad",
+  "ib_uverbs",
+  "mlx5_core",
+  "mlx5_fwctl",
+  "mlx5_ib",
+  "nvidia",
+  "nvidia_drm",
+  "nvidia_modeset",
+  "nvidia_peermem",
+  "nvidia_uvm",
+  "rdma_cm",
+  "rdma_ucm"
+ ],
+ "libibverbsHasRegDmabufMr": true,
+ "gpus": [
+  {
+   "gpu": 0,
+   "name": "NVIDIA H100 80GB HBM3",
+   "dmaBufSupported": 0,
+   "multicastSupported": 1,
+   "gpuDirectRdmaSupported": 1,
+   "gpuDirectRdmaWithVmmSupported": 1
+  },
+  {
+   "gpu": 1,
+   "name": "NVIDIA H100 80GB HBM3",
+   "dmaBufSupported": 0,
+   "multicastSupported": 1,
+   "gpuDirectRdmaSupported": 1,
+   "gpuDirectRdmaWithVmmSupported": 1
+  }
+ ]
+}
+{
+ "host": "alphagpu15",
+ "driverVersionText": "NVRM version: NVIDIA UNIX x86_64 Kernel Module  580.196.11  Sat Nov 14 01:55:18 UTC 2026\nGCC version:  gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+ "kernelModules": [
+  "ib_cm",
+  "ib_core",
+  "ib_ipoib",
+  "ib_umad",
+  "ib_uverbs",
+  "mlx5_core",
+  "mlx5_fwctl",
+  "mlx5_ib",
+  "nvidia",
+  "nvidia_drm",
+  "nvidia_modeset",
+  "nvidia_peermem",
+  "nvidia_uvm",
+  "rdma_cm",
+  "rdma_ucm"
+ ],
+ "libibverbsHasRegDmabufMr": true,
+ "gpus": [
+  {
+   "gpu": 0,
+   "name": "NVIDIA H100 80GB HBM3",
+   "dmaBufSupported": 0,
+   "multicastSupported": 1,
+   "gpuDirectRdmaSupported": 1,
+   "gpuDirectRdmaWithVmmSupported": 1
+  },
+  {
+   "gpu": 1,
+   "name": "NVIDIA H100 80GB HBM3",
+   "dmaBufSupported": 0,
+   "multicastSupported": 1,
+   "gpuDirectRdmaSupported": 1,
+   "gpuDirectRdmaWithVmmSupported": 1
+  }
+ ]
+}

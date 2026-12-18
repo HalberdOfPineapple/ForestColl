@@ -190,12 +190,12 @@ footer{margin-top:64px;font-size:14px;color:var(--muted)}
 <section id="several">
   <div class="secnum">4</div>
   <h2>Several servers: a predicted gain that depends on which port binds</h2>
-  <p>Across servers there are three schedules to compare. <strong>ForestColl's optimum</strong> is the program without the new arcs. The <strong>hierarchical schedule</strong> is the natural hand design: two-shot inside each server and a ring across servers on the NICs. The <strong>multimem-aware optimum</strong> is the program with the new arcs under H100 rules.</p>
+  <p>Across servers there are three schedules to compare. <strong>ForestColl</strong> is the program without the new arcs. The <strong>hierarchical schedule</strong> is the natural hand design: two-shot inside each server and a ring across servers on the NICs. The <strong>multimem-aware optimum</strong> is the program with the new arcs under H100 rules.</p>
   <figure>
     <div class="figtitle">Predicted AllReduce rate on k H100 servers with NIC bandwidth b per GPU <span class="tag model">prediction, idealized links</span></div>
     <div class="legend" id="lg-ideal"></div>
     <div class="scroll"><div id="ch-ideal"></div></div>
-    <figcaption>Where all three bars are equal, the NICs are the bottleneck and multimem cannot help. Where NVLink binds, ForestColl's optimum falls behind by a factor of 1.39–1.46. The hierarchical schedule matches the optimum up to b = 50 GB/s and trails it by up to 18% at b = 200.</figcaption>
+    <figcaption>Where all three bars are equal, the NICs are the bottleneck and multimem cannot help. Where NVLink binds, ForestColl falls behind by a factor of 1.39–1.46. The hierarchical schedule matches the optimum up to b = 50 GB/s and trails it by up to 18% at b = 200.</figcaption>
     <details><summary>Show the numbers, including NVL72-sized domains</summary><div class="tablewrap" id="tb-ideal"></div></details>
   </figure>
   <h3>One number organizes the picture: ρ = n·b / B</h3>
@@ -393,7 +393,7 @@ function bars(id,o){
   s+=`<line x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}" stroke="var(--ink)" stroke-width="1"/></svg>`;
   document.getElementById(id).innerHTML=s;
 }
-const S3=[{name:"ForestColl's optimum (no multimem)",color:C.fc},{name:'Hierarchical schedule',color:C.hier},{name:'Multimem-aware optimum',color:C.opt}];
+const S3=[{name:"ForestColl (no multimem)",color:C.fc},{name:'Hierarchical schedule',color:C.hier},{name:'Multimem-aware optimum',color:C.opt}];
 function three(rows){return S3.map((s,i)=>({...s,values:rows.map(r=>r[i+1])}));}
 const gain=rows=>i=>{const g=rows[i][3]/rows[i][1];return g>1.004?'×'+g.toFixed(2):'';};
 
@@ -446,11 +446,13 @@ bars('ch-meas',{groups:mea.map(r=>r[0]),series:three(mea),unit:'predicted GB/s',
 table('tb-meas',['H100 servers, NIC per GPU','ForestColl','Hierarchical','Multimem-aware','Gain over ForestColl','Gain over hierarchical'],mea.map(r=>[r[0].replace('|',', '),r[1],r[2],r[3],(r[3]/r[1]).toFixed(2),(r[3]/r[2]).toFixed(2)]));
 
 // 6 prune
-const pr=[['1 server|1 tree',273.2,239.0,424.9,424.9],['2 servers, b = 50|1 tree',273.2,239.0,400.0,400.0],['2 servers, b = 50|88 trees',281.6,239.0,281.6,400.0],['2 servers, b = 100|1 tree',294.1,239.0,400.0,449.9],['2 servers, b = 100|289 trees',308.3,239.0,308.3,449.9],['4 servers, b = 100|1 tree',294.1,239.0,320.0,435.4]];
-const Sp=[{name:"ForestColl's schedule, unpruned",color:C.fc},{name:'Pruned, phases one after the other',color:C.alt},{name:'Pruned, phases overlapped',color:C.hier},{name:'Multimem-aware optimum',color:C.opt}];
+// results/2026-12-16/pruning_summary.json: ForestColl, pruned (count chosen before), pruned (count chosen after), optimum, hierarchical, the two counts
+const pr=[['8+8|400G, meas.',221.0,220.8,275.1,285.9,278.1,3,1],['8+8|800G, meas.',245.6,245.3,245.6,314.1,278.1,1,729],['8+8+8+8|400G, meas.',213.9,214.7,245.3,245.3,245.3,7,1],['8+8+8+8|800G, meas.',237.6,237.4,245.3,304.0,278.1,5,1],['8+8|400G, ideal',281.6,285.7,400.0,400.0,400.0,5,1],['8+8|800G, ideal',308.3,307.7,400.0,449.9,424.9,5,1],['8+7|400G, ideal',282.9,291.7,312.5,350.0,null,7,5],['8+7|800G, ideal',309.6,312.5,375.0,445.3,null,5,1],['8+6|400G, ideal',262.5,262.5,262.5,300.0,null,3,3],['8+6|800G, ideal',311.2,311.1,350.0,440.2,null,4,1],['8+4|400G, ideal',150.0,150.0,150.0,200.0,null,1,1],['8+4|800G, ideal',300.0,300.0,300.0,386.8,null,1,1],['8+8+8+8|400G, ideal',266.7,266.7,266.7,266.7,266.7,1,1],['8+8+8+8|800G, ideal',298.3,300.0,320.0,435.4,424.9,3,1]];
+const Sp=[{name:'ForestColl',color:C.fc},{name:'ForestColl + pruning, chosen before',color:C.alt},{name:'ForestColl + pruning, chosen after',color:C.hier},{name:'Multimem-aware optimum',color:C.opt}];
 legend('lg-prune',Sp);
-bars('ch-prune',{groups:pr.map(r=>r[0]),series:Sp.map((s,i)=>({...s,values:pr.map(r=>r[i+1])})),unit:'predicted GB/s',max:500,ticks:5,twoLine:true,short:'GB/s',label:'Pruned ForestColl trees against the optimum'});
-table('tb-prune',['System, trees per root','ForestColl','Pruned, sequential','Pruned, overlapped','Optimum','Optimum ÷ pruned overlapped'],pr.map(r=>[r[0].replace('|',', '),r[1],r[2],r[3],r[4],(r[4]/r[3]).toFixed(3)]));
+const prEqual=pr.filter(r=>!/8\+[467]\|/.test(r[0])),prUnequal=pr.filter(r=>/8\+[467]\|/.test(r[0]));
+[['ch-prune',prEqual,'equal servers'],['ch-prune-unequal',prUnequal,'unequal servers']].forEach(([id,rows,label])=>bars(id,{groups:rows.map(r=>r[0]),series:Sp.map((s,i)=>({...s,values:rows.map(r=>r[i+1])})),unit:'predicted GB/s',max:500,ticks:5,twoLine:true,short:'GB/s',label:'ForestColl with pruning against the optimum, '+label}));
+table('tb-prune',['System','ForestColl','Pruned, before','Pruned, after','Hierarchical','Optimum','Gain, before','Gain, after'],pr.map(r=>[r[0].replace('|',', '),r[1].toFixed(1),r[2].toFixed(1)+' ('+r[6]+')',r[3].toFixed(1)+' ('+r[7]+')',r[5]===null?'—':r[5].toFixed(1),r[4].toFixed(1),(r[4]/r[2]).toFixed(2),(r[4]/r[3]).toFixed(2)]));
 
 // 7 construction: horizontal bars of excess over bound
 (function(){
@@ -535,10 +537,11 @@ table('tb-prune',['System, trees per root','ForestColl','Pruned, sequential','Pr
 })();
 
 // 10 hetero
-const het=[['8 + 8|b = 50',281.6,400.0],['H100 +|A100',175.0,175.0],['8 + 4|b = 50',200.0,200.0],['8 + 7|b = 50',281.1,350.0],['NICs|50 and 100',281.6,400.0],['2 GPUs|without NIC',274.9,300.0],['8 + 6|b = 50',276.5,300.0],['8 + 7|b = 100',306.1,441.7],['8 + 6|b = 100',303.6,432.5],['8 + 4|b = 100',289.0,386.8]];
-const Sh=[S3[0],S3[2]];legend('lg-het',Sh);
-bars('ch-het',{groups:het.map(r=>r[0]),series:Sh.map((s,i)=>({...s,values:het.map(r=>r[i+1])})),unit:'predicted GB/s',max:500,ticks:5,twoLine:true,short:'GB/s',note:i=>{const g=het[i][2]/het[i][1];return g>1.004?'×'+g.toFixed(2):'×1.00';},label:'Unequal systems'});
-table('tb-het',['System','ForestColl','Multimem-aware','Gain'],het.map(r=>[r[0].replace('|',' '),r[1],r[2],(r[2]/r[1]).toFixed(3)]));
+// rates from results/2026-12-16/unequal.jsonl: ForestColl, ForestColl + Joint Planning, multimem-aware optimum
+const het=[['8 + 8|b = 50',281.6,281.6,400.0],['8 + 8|b = 100',308.3,308.3,449.9],['8 + 7|b = 50',282.9,282.9,350.0],['8 + 6|b = 50',262.5,282.8,300.0],['8 + 4|b = 50',150.0,200.0,200.0],['8 + 7|b = 100',309.6,309.6,445.3],['8 + 6|b = 100',311.2,311.2,440.2],['8 + 4|b = 100',300.0,314.0,386.8],['H100 +|A100',173.3,175.0,175.0],['NICs|50 and 100',281.6,289.0,400.0],['2 GPUs|without NIC',254.9,276.5,300.0]];
+const Sh=[{...S3[0],name:'ForestColl'},{name:'ForestColl + Joint Planning',color:C.alt},S3[2]];legend('lg-het',Sh);
+bars('ch-het',{groups:het.map(r=>r[0]),series:Sh.map((s,i)=>({...s,values:het.map(r=>r[i+1])})),unit:'predicted GB/s',max:500,ticks:5,twoLine:true,short:'GB/s',note:i=>{const g=het[i][3]/het[i][2];return g>1.004?'×'+g.toFixed(2):'×1.00';},label:'Unequal systems'});
+table('tb-het',['System','ForestColl','ForestColl + Joint Planning','Multimem-aware','Gain over ForestColl','Gain over ForestColl + Joint Planning'],het.map(r=>[r[0].replace('|',' '),r[1],r[2],r[3],(r[3]/r[1]).toFixed(3),(r[3]/r[2]).toFixed(3)]));
 
 // calculator
 function calc(){
@@ -548,11 +551,11 @@ function calc(){
   const r=v=>v.toFixed(1);
   document.getElementById('calc-out').innerHTML=
    `<div><div class="k">ρ = n·b / B</div><div class="v">${rho.toFixed(2)}</div><div class="k">${m.s>0?'NVLink binds':'NICs bind'} for the multimem optimum</div></div>`+
-   `<div><div class="k">ForestColl's optimum</div><div class="v">${r(f.rate)}</div><div class="k">GB/s · ${(f.s*100).toFixed(1)}% on NIC-only trees</div></div>`+
+   `<div><div class="k">ForestColl</div><div class="v">${r(f.rate)}</div><div class="k">GB/s · ${(f.s*100).toFixed(1)}% on NIC-only trees</div></div>`+
    `<div><div class="k">Hierarchical schedule</div><div class="v">${r(h)}</div><div class="k">GB/s</div></div>`+
    `<div><div class="k">Multimem-aware optimum</div><div class="v">${r(m.rate)}</div><div class="k">GB/s · ${(m.s*100).toFixed(1)}% on NIC-only trees · ×${(m.rate/f.rate).toFixed(2)} over ForestColl</div></div>`;
   const vals=[f.rate,h,m.rate];
-  bars('ch-calc',{groups:['ForestColl\'s optimum','Hierarchical schedule','Multimem-aware optimum'],series:[{name:'predicted rate',color:C.opt,colors:[C.fc,C.hier,C.opt],values:vals.map(v=>+r(v))}],unit:'predicted GB/s',height:220,width:720,short:'GB/s',label:'Closed-form predictions'});
+  bars('ch-calc',{groups:['ForestColl','Hierarchical schedule','Multimem-aware optimum'],series:[{name:'predicted rate',color:C.opt,colors:[C.fc,C.hier,C.opt],values:vals.map(v=>+r(v))}],unit:'predicted GB/s',height:220,width:720,short:'GB/s',label:'Closed-form predictions'});
 }
 ['in-n','in-k','in-B','in-b'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
 calc();

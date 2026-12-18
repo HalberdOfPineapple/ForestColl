@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="600" viewBox="0 0 980 600" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+  </defs>
+  <rect width="980" height="600" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold">Why the two-server MSCCL++ runs failed with a unix-socket error</text>
+  <text x="490" y="52" text-anchor="middle" fill="#555">jobs 275318, 275365 and 276100; MSCCL++ v0.10.0; cause found in job 276100, fixed in utils_internal.cc</text>
+
+  <!-- server A -->
+  <rect x="30" y="80" width="400" height="190" rx="10" fill="#f5f7fa" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="230" y="105" text-anchor="middle" font-weight="bold">Server A</text>
+  <rect x="60" y="120" width="340" height="56" rx="6" fill="#e3f2fd" stroke="#1565c0"/>
+  <text x="230" y="143" text-anchor="middle" font-size="13">nvidia-smi Fabric: State Completed,</text>
+  <text x="230" y="163" text-anchor="middle" font-size="13">ClusterUUID 00000000-..., CliqueId 0</text>
+  <rect x="60" y="196" width="340" height="56" rx="6" fill="#fff3e0" stroke="#ef6c00"/>
+  <text x="230" y="219" text-anchor="middle" font-size="13">IPC domain hash = hash(UUID 0, clique 0)</text>
+  <text x="230" y="239" text-anchor="middle" font-size="13" font-weight="bold">= H</text>
+
+  <!-- server B -->
+  <rect x="550" y="80" width="400" height="190" rx="10" fill="#f5f7fa" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="750" y="105" text-anchor="middle" font-weight="bold">Server B</text>
+  <rect x="580" y="120" width="340" height="56" rx="6" fill="#e3f2fd" stroke="#1565c0"/>
+  <text x="750" y="143" text-anchor="middle" font-size="13">nvidia-smi Fabric: State Completed,</text>
+  <text x="750" y="163" text-anchor="middle" font-size="13">ClusterUUID 00000000-..., CliqueId 0</text>
+  <rect x="580" y="196" width="340" height="56" rx="6" fill="#fff3e0" stroke="#ef6c00"/>
+  <text x="750" y="219" text-anchor="middle" font-size="13">IPC domain hash = hash(UUID 0, clique 0)</text>
+  <text x="750" y="239" text-anchor="middle" font-size="13" font-weight="bold">= H  (the same value)</text>
+
+  <!-- chain -->
+  <path d="M230,252 L230,300 L420,300" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#r)"/>
+  <path d="M750,252 L750,300 L560,300" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="300" y="285" width="380" height="60" rx="6" fill="#ffebee" stroke="#c62828"/>
+  <text x="490" y="309" text-anchor="middle" font-size="13">Bootstrap: equal hashes, so all ranks of both</text>
+  <text x="490" y="329" text-anchor="middle" font-size="13">servers count as one NVLink domain</text>
+  <line x1="490" y1="345" x2="490" y2="375" stroke="#c62828" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="240" y="378" width="500" height="60" rx="6" fill="#ffebee" stroke="#c62828"/>
+  <text x="490" y="402" text-anchor="middle" font-size="13">Executor: useIB(rank on A, rank on B) is false, so the</text>
+  <text x="490" y="422" text-anchor="middle" font-size="13">remote buffer is imported with CUDA IPC instead of InfiniBand</text>
+  <line x1="490" y1="438" x2="490" y2="468" stroke="#c62828" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="240" y="471" width="500" height="60" rx="6" fill="#ffebee" stroke="#c62828"/>
+  <text x="490" y="495" text-anchor="middle" font-size="13">CUDA IPC import asks the owner's socket /tmp/mscclpp_bootstrap_&lt;pid&gt;.sock,</text>
+  <text x="490" y="515" text-anchor="middle" font-size="13" font-weight="bold">which exists only on the other server: "connect() failed"</text>
+
+  <!-- fix -->
+  <rect x="30" y="548" width="920" height="40" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="490" y="573" text-anchor="middle" font-size="13">Fix: an all-zero ClusterUUID is treated as "no fabric", so the host hash is used; ranks on different servers then use InfiniBand</text>
+</svg>

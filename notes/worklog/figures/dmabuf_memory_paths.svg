@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="600" viewBox="0 0 980 600" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+  </defs>
+  <rect width="980" height="600" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold">How GPU memory reaches the InfiniBand NIC on an Alpha H100 server</text>
+  <text x="490" y="52" text-anchor="middle" fill="#555">NVIDIA proprietary kernel module 580.196.11, nvidia_peermem loaded, CU_DEVICE_ATTRIBUTE_DMA_BUF_SUPPORTED = 0</text>
+
+  <!-- GPU memory column -->
+  <rect x="30" y="75" width="330" height="500" rx="10" fill="#f5f7fa" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="195" y="100" text-anchor="middle" font-weight="bold">H100 GPU memory (HBM)</text>
+
+  <rect x="55" y="115" width="280" height="100" rx="6" fill="#e3f2fd" stroke="#1565c0"/>
+  <text x="195" y="140" text-anchor="middle" font-weight="bold">A. cudaMalloc buffer</text>
+  <text x="195" y="162" text-anchor="middle">e.g. NCCL's internal buffers</text>
+  <text x="195" y="184" text-anchor="middle">plain device memory</text>
+  <text x="195" y="204" text-anchor="middle" fill="#c62828" font-size="13">cannot be bound to a multicast object</text>
+
+  <rect x="55" y="250" width="280" height="130" rx="6" fill="#ede7f6" stroke="#5e35b1"/>
+  <text x="195" y="275" text-anchor="middle" font-weight="bold">B. cuMem buffer (cuMemCreate)</text>
+  <text x="195" y="297" text-anchor="middle">MSCCL++ GpuBuffer, used for</text>
+  <text x="195" y="317" text-anchor="middle">every buffer in an execution plan</text>
+  <text x="195" y="345" text-anchor="middle" font-family="monospace" font-size="12">allocFlags.gpuDirectRDMACapable</text>
+  <text x="195" y="362" text-anchor="middle" font-family="monospace" font-size="12">is NOT set by MSCCL++ v0.10.0</text>
+
+  <rect x="55" y="430" width="280" height="120" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="195" y="455" text-anchor="middle" font-weight="bold">Multicast object (NVSwitch)</text>
+  <text x="195" y="477" text-anchor="middle">binds the B buffers of all GPUs</text>
+  <text x="195" y="497" text-anchor="middle">multimem.st / multimem.ld_reduce</text>
+  <text x="195" y="527" text-anchor="middle" fill="#2e7d32">works [measured, job 275294]</text>
+  <line x1="195" y1="380" x2="195" y2="430" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#ok)"/>
+  <text x="205" y="410" fill="#2e7d32" font-size="12">bind</text>
+
+  <!-- path 1: A via peermem -->
+  <rect x="440" y="110" width="230" height="58" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="555" y="134" text-anchor="middle" font-weight="bold">nvidia_peermem</text>
+  <text x="555" y="155" text-anchor="middle" font-size="12" font-family="monospace">ibv_reg_mr(ptr)</text>
+  <line x1="335" y1="160" x2="436" y2="142" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#ok)"/>
+  <line x1="670" y1="140" x2="766" y2="250" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#ok)"/>
+  <text x="725" y="180" fill="#2e7d32" font-weight="bold">OK</text>
+
+  <!-- path 2: B via DMA-BUF -->
+  <rect x="440" y="235" width="230" height="58" rx="6" fill="#fff" stroke="#c62828" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="555" y="259" text-anchor="middle" font-weight="bold">DMA-BUF</text>
+  <text x="555" y="280" text-anchor="middle" font-size="12" font-family="monospace">ibv_reg_dmabuf_mr(fd)</text>
+  <line x1="335" y1="290" x2="436" y2="266" stroke="#c62828" stroke-width="2.5" marker-end="url(#bad)"/>
+  <text x="682" y="272" fill="#c62828" font-weight="bold" font-size="22">X</text>
+  <text x="440" y="312" fill="#c62828" font-size="12">the driver cannot export DMA-BUF; stock MSCCL++ stops:</text>
+  <text x="440" y="328" fill="#c62828" font-size="12" font-family="monospace">"DMABUF is required but is not supported</text>
+  <text x="440" y="343" fill="#c62828" font-size="12" font-family="monospace"> in this platform." (jobs 275318, 275365)</text>
+
+  <!-- path 3: B via peermem -->
+  <rect x="440" y="370" width="230" height="58" rx="6" fill="#fff" stroke="#c62828" stroke-width="1.5"/>
+  <text x="555" y="394" text-anchor="middle" font-weight="bold">nvidia_peermem</text>
+  <text x="555" y="415" text-anchor="middle" font-size="12" font-family="monospace">ibv_reg_mr(cuMem ptr)</text>
+  <line x1="335" y1="345" x2="436" y2="392" stroke="#c62828" stroke-width="2.5" marker-end="url(#bad)"/>
+  <text x="682" y="407" fill="#c62828" font-weight="bold" font-size="22">X</text>
+  <text x="440" y="447" fill="#c62828" font-size="12">MSCCL++ with opt-in patch:</text>
+  <text x="440" y="462" fill="#c62828" font-size="12" font-family="monospace">ibv_reg_mr failed (errno 14, Bad address)</text>
+  <text x="440" y="477" fill="#c62828" font-size="12">(job 275382)</text>
+
+  <!-- NIC -->
+  <rect x="770" y="200" width="180" height="110" rx="8" fill="#fff8e1" stroke="#ef6c00" stroke-width="1.5"/>
+  <text x="860" y="228" text-anchor="middle" font-weight="bold">ConnectX NIC</text>
+  <text x="860" y="250" text-anchor="middle">one per GPU</text>
+  <text x="860" y="270" text-anchor="middle">400 Gb/s InfiniBand</text>
+  <text x="860" y="292" text-anchor="middle" font-size="12">mlx5_0-2, mlx5_4-8</text>
+
+  <!-- open question -->
+  <rect x="440" y="500" width="510" height="75" rx="6" fill="#fafafa" stroke="#9e9e9e"/>
+  <text x="455" y="522" font-weight="bold">Open question (not yet tested)</text>
+  <text x="455" y="543" font-size="13">NCCL's own cuMem buffers did register through peermem (job 275382),</text>
+  <text x="455" y="562" font-size="13">and NCCL sets gpuDirectRDMACapable = 1. Does the flag fix path B?</text>
+</svg>

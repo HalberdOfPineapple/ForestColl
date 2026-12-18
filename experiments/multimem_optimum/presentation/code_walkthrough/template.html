@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForestColl code walkthrough</title>
+<meta name="claude:search" content="An illustrated code walkthrough of ForestColl, matched to the sections and algorithms of its paper, followed by how a study adds NVLink multimem (multicast store and load-reduce) to the optimizer. Shows code excerpts with line numbers, call chains, and step-through figures of the binary search, tree building and column generation on one small two-server example. Technical explainer in a light or dark theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout idea: one reading column; every part has the same order: paper, call chain, picture, code, line notes. Grey = ForestColl, blue = multimem */
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --ink:#17212b; --muted:#566472; --line:#d3dbe3;
+  --orig:#6b7886; --new:#1f6fd1; --new-soft:#e2edfb; --nic:#d9621c; --nvl:#0f8f73; --bad:#c43a3a; --ok:#0f8f73;
+  --code:#fbfcfd; --c:#6d7b88; --s:#8a5a00; --k:#7a3ea8; --n:#0b6e8a;
+  --display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark; --bg:#0f151b; --panel:#17202a; --ink:#e6ecf2; --muted:#9dabb9; --line:#2b3845;
+  --orig:#93a1af; --new:#67a9f6; --new-soft:#1a3250; --nic:#f08a4b; --nvl:#35c4a2; --bad:#f07a7a; --ok:#35c4a2;
+  --code:#131b23; --c:#8494a3; --s:#e0b060; --k:#c79bea; --n:#6cc7e0;}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --bg:#0f151b; --panel:#17202a; --ink:#e6ecf2; --muted:#9dabb9; --line:#2b3845;
+  --orig:#93a1af; --new:#67a9f6; --new-soft:#1a3250; --nic:#f08a4b; --nvl:#35c4a2; --bad:#f07a7a; --ok:#35c4a2;
+  --code:#131b23; --c:#8494a3; --s:#e0b060; --k:#c79bea; --n:#6cc7e0;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 80px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}
+h2{font-size:27px;margin-top:4px}
+h3{font-size:18px;margin:26px 0 8px}
+p,li{max-width:70ch}
+p{margin:10px 0}
+a{color:var(--new)}
+:focus-visible{outline:2px solid var(--new);outline-offset:2px}
+code{font-family:var(--mono);font-size:.91em}
+.lede{font-size:19px;color:var(--muted);max-width:64ch}
+section{margin-top:60px}
+.part{margin-top:76px;padding-top:16px;border-top:3px solid var(--orig)}
+.part.new{border-color:var(--new)}
+.part p{font-size:18px;color:var(--muted)}
+.eyebrow{font:13px var(--mono);color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:18px}
+.paper{font-size:14.5px;color:var(--muted);margin:8px 0}
+.paper b{color:var(--ink)}
+.chain{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin:12px 0;font:13px var(--mono)}
+.chain .lab{font:600 13px var(--body);color:var(--muted);margin-right:6px}
+.chain span.f{border:1px solid var(--line);background:var(--panel);border-radius:5px;padding:3px 8px;overflow-wrap:anywhere}
+.chain span.here{border-color:var(--ink);font-weight:500}
+.chain span.n{border-color:var(--new);color:var(--new)}
+.chain span.f+span.f{margin-left:24px;position:relative}
+.chain span.f+span.f::before{content:"→";color:var(--muted);font-weight:400;position:absolute;left:-22px}
+figure{margin:20px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:84ch}
+.ft{font-weight:600;margin-bottom:10px}
+.scroll{overflow-x:auto}
+svg{display:block;max-width:100%;height:auto}
+svg.wide{min-width:700px}
+svg text{font-family:var(--body);fill:var(--ink);font-size:13px}
+svg .m{fill:var(--muted);font-size:12px}
+svg .mono{font-family:var(--mono);font-size:12px}
+.code{margin:16px 0 6px;border:1px solid var(--line);border-radius:8px;background:var(--code);overflow:hidden}
+.codehead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font:12.5px var(--mono);color:var(--muted);padding:7px 12px;border-bottom:1px solid var(--line)}
+.newkey{color:var(--new)}
+.newkey::before{content:"";display:inline-block;width:10px;height:10px;background:var(--new-soft);border-left:3px solid var(--new);margin-right:6px}
+pre{margin:0;padding:8px 0;overflow-x:auto;font:12.5px/1.6 var(--mono)}
+.ln{display:block;min-width:max-content;padding-right:14px;border-left:3px solid transparent;white-space:pre}
+.ln::before{content:attr(data-n);display:inline-block;width:46px;text-align:right;margin-right:14px;color:var(--muted);opacity:.75;user-select:none}
+.ln.new{background:var(--new-soft);border-left-color:var(--new)}
+.gap{display:block;color:var(--muted);padding-left:34px}
+pre i{font-style:normal}
+pre i.c{color:var(--c)} pre i.s{color:var(--s)} pre i.k{color:var(--k)} pre i.n{color:var(--n)}
+.notes{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:7px}
+.notes li{display:grid;grid-template-columns:82px 1fr;gap:12px;max-width:86ch;font-size:15px}
+.notes b{font:500 13px/1.75 var(--mono);color:var(--muted);text-align:right}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14.5px;margin:10px 0;width:100%}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:13.5px}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.new{background:var(--new-soft);border-color:var(--new);color:var(--new)}
+.pill.no{border-color:var(--bad);color:var(--bad)}
+.key{border-left:3px solid var(--new);padding:2px 0 2px 16px;margin:18px 0}
+.key p{margin:6px 0}
+.eq{font:14px/1.9 var(--mono);background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:nowrap;margin:12px 0}
+.eq em{font-style:normal;color:var(--new);background:var(--new-soft);padding:1px 5px;border-radius:3px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px;font-size:14.5px}
+button{font:500 14px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed="true"]{background:var(--new-soft);border-color:var(--new);color:var(--new)}
+button:disabled{opacity:.45;cursor:default}
+input[type=range]{accent-color:var(--new);width:min(320px,60vw)}
+.msg{min-height:3.2em;font-size:15px;margin:8px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.tree{font:13px/1.85 var(--mono);white-space:pre;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0}
+.tree b{font-weight:500;color:var(--new)} .tree s{text-decoration:none;color:var(--muted)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--orig)"/></marker>
+<marker id="a-nic" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--nic)"/></marker>
+<marker id="a-nvl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--nvl)"/></marker>
+<marker id="a-new" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--new)"/></marker>
+<marker id="a-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--bad)"/></marker>
+</defs></svg>
+<main>
+<header>
+  <h1>How ForestColl's code works, and where multimem enters</h1>
+  <p class="lede">The first half follows ForestColl's released Python code from input to output and matches each function to the paper. The second half follows this study's code and marks every line that exists only because of multimem.</p>
+  <p>Every part uses the same order: the place in the paper, the call chain, a picture, the code, and notes on its lines. Every number in the pictures was recorded from a run of the real code on one small system.</p>
+  <nav aria-label="Parts">
+    <a href="#map">The whole picture</a><a href="#system">Example system</a><a href="#entry">Entry point</a><a href="#search">1 Best speed</a><a href="#switch">2 Remove switches</a><a href="#pack">3 Build trees</a><a href="#back">4 Back to real links</a><a href="#gap">Paper only</a><a href="#lp">5 One linear program</a><a href="#in1">6 New choices</a><a href="#in2">7 Port limits</a><a href="#in3">8 Delivery condition</a><a href="#effect">9 The effect</a><a href="#colgen">10 Building the trees</a><a href="#lost">11 What could not be reused</a><a href="#index">Function index</a>
+  </nav>
+</header>
+
+<section id="map">
+  <h2>The whole picture</h2>
+  <p>ForestColl answers two questions in order: how fast can the collective be, and which trees reach that speed. This study keeps both questions and changes how they are answered.</p>
+  <figure>
+    <div class="tw"><table>
+      <tr><th>Question</th><th>Paper</th><th>ForestColl's released code</th><th>This study's code</th><th>Why it changed</th></tr>
+      <tr><td><b>How fast can it be?</b></td><td>Section 5.2, Algorithm 1</td><td><code>binary_search</code> and <code>test</code>: guess a speed, check it with max-flow</td><td><code>solveCollective</code>: one linear program</td><td>AllReduce must divide each port between its two halves. One guessed number cannot describe that division</td></tr>
+      <tr><td><b>What about switches?</b></td><td>Section 5.3, Algorithms 2 and 3</td><td><code>removeSwitchNodes</code>: replace switches by direct links</td><td>No such step. Every GPU has four port limits instead</td><td>Removing the NVSwitch also removes the place where multicast happens</td></tr>
+      <tr><td><b>Which trees?</b></td><td>Section 5.4, Algorithm 4</td><td><code>BranchingGenerator</code>: grow trees link by link</td><td><code>columnGeneration</code>: add the most useful tree until none helps</td><td>The theorem behind the original step does not cover multicast</td></tr>
+      <tr><td><b>How is AllReduce built from ReduceScatter and AllGather?</b></td><td>Section 5.7: compute trees for AllGather only, reverse them for ReduceScatter, and run both parts chunk by chunk at the same time. Appendix G: a linear program that chooses the trees of both parts at once (joint planning)</td><td>Section 5.7: <code>construct_algo_allreduce</code> in <code>to_xml.py</code>. Appendix G: <span class="pill no">not in the code</span></td><td><code>solveCollective</code>: one linear program chooses the ReduceScatter trees and the AllGather trees at once, as in Appendix G</td><td>Multicast fills the incoming ports and load-reduce fills the outgoing ports. To find the best trees, the program must add up both parts on every port</td></tr>
+      <tr><td><b>Use of in-switch multicast</b></td><td>Section 5.6: prune the finished trees</td><td><span class="pill no">not in the code</span></td><td><span class="pill new">new</span> an option while the speed is computed and while trees are chosen</td><td>This is the contribution being explained here</td></tr>
+    </table></div>
+    <figcaption>Read a row from left to right: the paper's idea, the code that was released, and what replaced it.</figcaption>
+  </figure>
+  <h3>The two call trees</h3>
+  <div class="two">
+<pre class="tree" aria-label="Call tree of ForestColl">ForestColl  <s>pipeline_allgather.py</s>
+
+optimal_pipeline_spanning_trees  <s>:641</s>
+├─ to_capacitated_graph  <s>:613</s>
+├─ scale_to_integer_capacities  <s>:625</s>
+├─ OptimalBranchingsAlgo.binary_search  <s>:63</s>
+│  └─ test  <s>:45</s>
+│     └─ nx.maximum_flow_value
+├─ removeSwitchNodes  <s>:125</s>
+│  └─ nx.maximum_flow_value
+├─ BranchingGenerator.generate  <s>:302</s>
+│  ├─ test_edge  <s>:282</s>
+│  │  └─ nx.maximum_flow_value
+│  └─ new_tree  <s>:269</s>
+└─ mapBackSwitchNodes  <s>:574</s>
+   └─ flat_edge_map  <s>:536</s>
+
+construct_algo_allreduce  <s>to_xml.py:28</s>
+   <s>called by the user with the trees</s></pre>
+<pre class="tree" aria-label="Call tree of this study">This study  <s>hyperarc_lp.py, colgen.py</s>
+
+colgen.main  <s>:284</s>
+├─ columnGeneration  <s>:231</s>      <s>which trees</s>
+│  ├─ buildArcs  <s>:43</s>          <b>+ multicasts</b>
+│  ├─ reductionArcs  <s>:70</s>      <b>+ load-reduces</b>
+│  ├─ cheapestTree  <s>:90</s>       <b>+ pay once, reach many</b>
+│  │  └─ scipy milp
+│  └─ solveMaster  <s>:213</s>
+│     └─ scipy linprog
+└─ hyperarc_lp.solveCollective  <s>:270</s>  <s>how fast</s>
+   ├─ unicastArcOrbits  <s>:66</s>
+   ├─ hyperarcTeams  <s>:88</s>      <b>new: the choices</b>
+   ├─ portUsage  <s>:226</s>         <b>+ multimem port costs</b>
+   ├─ addFlowNetwork  <s>:144</s>    <b>+ one node per multicast</b>
+   └─ LinearProgram.solve  <s>:137</s>
+      └─ scipy linprog</pre>
+  </div>
+  <p>Blue marks the places where multimem enters. There are three in the speed computation and the same three ideas again in the tree construction.</p>
+</section>
+
+<section id="system">
+  <h2>The example system</h2>
+  <p>The paper explains its algorithm on 2 servers with 4 GPUs each (its Figure 5). NVLink is 10 times as fast as a NIC: 10 units per GPU and direction against 1. The same system is used here. From part 5 on, the NICs get 3 units, because with 1 unit they are the bottleneck and multimem cannot help.</p>
+  <figure><div class="scroll" id="f-system"></div>
+  <figcaption>GPUs of server A are A0 to A3, GPUs of server B are B0 to B3. Every GPU has four ports: NVLink out, NVLink in, NIC out, NIC in.</figcaption></figure>
+</section>
+
+<div class="part"><h2>Part one: ForestColl as released</h2><p>The released code plans an AllGather: every GPU owns one piece of data and all other GPUs must receive it.</p></div>
+
+<section id="entry">
+  <h2>The entry point runs four steps</h2>
+  <p class="paper"><b>In the paper:</b> section 5.1, algorithm overview.</p>
+  <div class="chain"><span class="lab">Call chain</span><span class="f">your script</span><span class="f here">optimal_pipeline_spanning_trees</span><span class="f">the four steps</span></div>
+  [[code pipeline_allgather.py 641-657,675,699]]
+  <ul class="notes">
+    <li><b>644–645</b><span>Links between the same two nodes are merged, and all bandwidths are scaled to whole numbers. Later steps count trees per link, so they need whole numbers.</span></li>
+    <li><b>648–653</b><span>Step 1. The result is <code>k</code>, the number of trees per GPU, and <code>U</code>, which turns bandwidth into "number of trees a link can carry".</span></li>
+    <li><b>654</b><span>Step 2. The result is a graph with GPUs only, and <code>edge_map</code>, the notes on how to undo the step.</span></li>
+    <li><b>657</b><span>Step 3. <code>Ts</code> holds the links of each tree, <code>Cs</code> how many identical copies of it there are.</span></li>
+    <li><b>675</b><span>Step 4. Direct links are turned back into real paths through switches.</span></li>
+  </ul>
+  <p><code>fixed_K</code> sets the number of trees per GPU by hand (section 5.5, Algorithm 5). <code>syms</code> switches to a variant that uses symmetry of the system; it is not covered here.</p>
+</section>
+
+<section id="search">
+  <p class="eyebrow">Step 1 of 4</p>
+  <h2>Find the best speed</h2>
+  <p class="paper"><b>In the paper:</b> section 5.2, Algorithm 1, Theorem 1. The speed limit itself is formula (⋆) in section 4.</p>
+  <div class="chain"><span class="lab">Call chain</span><span class="f">optimal_pipeline_spanning_trees :641</span><span class="f here">binary_search :63</span><span class="f here">test :45</span><span class="f">nx.maximum_flow_value</span></div>
+  <p>Let <code>x</code> be the rate at which every GPU sends out its own piece. The question is how large x can be.</p>
+  <p>Draw a line around any group of GPUs. Every piece owned inside must leave the group at least once, so the links that leave it must carry x for each GPU inside. The group where this is tightest sets the limit. There are far too many groups to try them all, so ForestColl uses a trick: add an artificial <b>source</b> that feeds x into every GPU, and ask how much can flow from the source to one GPU. If the answer is all of it (8x here), no group is too tight.</p>
+  <figure>
+    <div class="ft">Move x and watch the tightest group</div>
+    <div class="ctl"><label for="x-range">Rate x per GPU</label><input type="range" id="x-range" min="0.25" max="2" step="0.05" value="1.25"><output id="x-out" for="x-range"></output></div>
+    <div class="scroll" id="f-cut"></div>
+    <p class="msg" id="x-msg"></p>
+    <figcaption>Top: what must leave server A, against its four NIC links. Bottom: the max-flow from the source to B0, against the 8x that is needed. The lower panel shows the 10 guesses the real binary search made.</figcaption>
+  </figure>
+  [[code pipeline_allgather.py 45-48,55-61]]
+  <ul class="notes">
+    <li><b>46–47</b><span>The artificial source. Its link to every GPU gets capacity <code>k</code>, which plays the role of x during the search.</span></li>
+    <li><b>57–58</b><span>One max-flow per GPU. This replaces checking every possible group (Theorem 1).</span></li>
+    <li><b>59</b><span><b style="font:inherit;color:inherit">The delivery condition:</b> every GPU must be able to receive N·x. This is the condition that multimem will change in part 8.</span></li>
+  </ul>
+  [[code pipeline_allgather.py 72-88]]
+  <ul class="notes">
+    <li><b>72–82</b><span>The search runs on 1/x. It stops when the range is so small that only one fraction with a small enough denominator fits inside.</span></li>
+    <li><b>83</b><span>That fraction is the exact answer, so no rounding error remains.</span></li>
+    <li><b>85–86</b><span>Choose the tree size so that x and every link hold a whole number of trees. In the example x = 1, k = 1 and U = 1.</span></li>
+  </ul>
+</section>
+
+<section id="switch">
+  <p class="eyebrow">Step 2 of 4</p>
+  <h2>Remove the switches</h2>
+  <p class="paper"><b>In the paper:</b> section 5.3, Algorithm 2 (Algorithm 3 in Appendix E.2), Theorems 4 to 6.</p>
+  <div class="chain"><span class="lab">Call chain</span><span class="f">optimal_pipeline_spanning_trees :641</span><span class="f here">removeSwitchNodes :125</span><span class="f">nx.maximum_flow_value</span></div>
+  <p>Trees should connect GPUs, not switches. So each switch is removed: take capacity from a link going into it and a link coming out of it, and replace both by a direct link between the two GPUs. This is called edge splitting. Splitting the wrong pair can create a new bottleneck, so a max-flow decides how much is safe for each pair.</p>
+  <figure><div class="ft">The same system before and after</div><div class="scroll" id="f-split"></div>
+  <figcaption>Right: the graph the code really produced, with its capacities. All four NIC links between the servers survive, because they are the bottleneck. The paper's Figure 7(d) shows a ring in each server instead of a line. Both keep the same best speed; the result depends on the order in which pairs are tried.</figcaption></figure>
+  [[code pipeline_allgather.py 156-157,159,163,165,173-174,182-183,188-189,222-228]]
+  <ul class="notes">
+    <li><b>156–163</b><span>For every switch <code>w</code>, try every pair of a link in (<code>u→w</code>) and a link out (<code>w→t</code>).</span></li>
+    <li><b>165–189</b><span><code>M</code> is the amount that can be moved safely. It starts at the smaller link and shrinks until no group of GPUs falls below the delivery condition (formula (1) in the paper). Lines 192–211 check the other half of the formula in the same way.</span></li>
+    <li><b>222</b><span>Write down that M units from u to t really go through w. Step 4 needs this.</span></li>
+    <li><b>223–228</b><span>Move the capacity to the direct link.</span></li>
+  </ul>
+  <div class="key"><p><b>Why this matters for multimem.</b> After this step the NVSwitch is gone. Every remaining link has one sender and one receiver. A multicast has one sender and many receivers and happens inside the switch, so there is no longer a place to describe it.</p></div>
+</section>
+
+<section id="pack">
+  <p class="eyebrow">Step 3 of 4</p>
+  <h2>Build the trees</h2>
+  <p class="paper"><b>In the paper:</b> section 5.4, Algorithm 4 and Theorems 7 to 10 in Appendix E.3. The existence of the trees goes back to Edmonds (1973).</p>
+  <div class="chain"><span class="lab">Call chain</span><span class="f">optimal_pipeline_spanning_trees :641</span><span class="f">BranchingGenerator :247</span><span class="f here">generate :302</span><span class="f here">test_edge :282</span><span class="f">nx.maximum_flow_value</span></div>
+  <p>Every GPU needs k trees that start at it and reach all others, and together the trees must fit into the link capacities. The code grows one tree at a time, one link at a time. Before it takes a link, it asks: <b>if this tree takes the link, can all other trees still be finished?</b> One max-flow answers that.</p>
+  <figure>
+    <div class="ft">The real sequence of decisions</div>
+    <div class="ctl"><button id="p-prev">Back</button><button id="p-next">Next link</button><button id="p-tree">Next tree</button><span id="p-count"></span></div>
+    <div class="scroll" id="f-pack"></div>
+    <p class="msg" id="p-msg" aria-live="polite"></p>
+    <figcaption>Numbers are remaining capacities. Green: links of the tree being built. Orange: the link tested now and accepted. Red dashed: tested and refused.</figcaption>
+  </figure>
+  [[code pipeline_allgather.py 284-293]]
+  <ul class="notes">
+    <li><b>284–288</b><span>Connect x to the sources of all other unfinished trees. The flow then has to serve them first.</span></li>
+    <li><b>290–293</b><span>What is left over for this tree is the answer: the smallest of the copies still wanted, the link's capacity, and the max-flow minus the needs of the others (formula (4), Theorem 10).</span></li>
+  </ul>
+  [[code pipeline_allgather.py 303-329]]
+  <ul class="notes">
+    <li><b>309–314</b><span>From a GPU that already has the data, try the links to GPUs that do not.</span></li>
+    <li><b>315–316</b><span>Zero means another tree needs this link. Try the next one.</span></li>
+    <li><b>318–320</b><span>If only some copies can take the link, split the tree: one version takes it, the other is finished later.</span></li>
+    <li><b>328</b><span>The tree must contain every node of the graph. The theorem guarantees this check never fails, <b style="font:inherit;color:inherit">as long as every link has one sender and one receiver</b>.</span></li>
+  </ul>
+</section>
+
+<section id="back">
+  <p class="eyebrow">Step 4 of 4</p>
+  <h2>Return to real links, and make an AllReduce</h2>
+  <p class="paper"><b>In the paper:</b> the routing table of Algorithm 3 for the paths; section 5.7 for AllReduce.</p>
+  <div class="chain"><span class="lab">Call chain</span><span class="f">optimal_pipeline_spanning_trees :641</span><span class="f here">mapBackSwitchNodes :574</span><span class="f">flat_edge_map :536</span></div>
+  <div class="chain"><span class="lab">Then, from your script</span><span class="f here">construct_algo_allreduce to_xml.py:28</span><span class="f">XML for the MSCCL runtime</span></div>
+  <figure><div class="ft">The tree of A0 as real transfers</div><div class="scroll" id="f-back"></div>
+  <figcaption>Each direct link is looked up in <code>edge_map</code> and becomes a path through a switch. Green goes through an NVSwitch, orange through the network between the servers. This tree enters and leaves the same NVSwitch several times: that repetition is what pruning or multicast could save.</figcaption></figure>
+  [[code pipeline_allgather.py 578-582,586-589]]
+  <ul class="notes">
+    <li><b>581</b><span><code>flat_edge_map</code> follows the notes from step 2 until only real links remain.</span></li>
+    <li><b>582</b><span>If a link was made from several paths, the tree is divided so that each part uses one path.</span></li>
+  </ul>
+  <h3>AllReduce from AllGather trees</h3>
+  <p>For AllReduce, the same tree is used twice. First it runs backwards and adds up data towards the root (ReduceScatter). Then it runs forwards and distributes the sum (AllGather).</p>
+  <figure><div class="scroll" id="f-ar"></div>
+  <figcaption>The root does not wait for the whole buffer. As soon as one chunk is summed, it is sent out again, so both directions are active at the same time.</figcaption></figure>
+  [[code to_xml.py 172-182]]
+  <ul class="notes"><li><b>176</b><span><code>rrcs</code> means receive, reduce, copy, send: the root receives the last partial sum, adds it, stores it and passes it on in one step.</span></li></ul>
+</section>
+
+<section id="gap">
+  <h2>Two ideas that are only in the paper</h2>
+  <div class="tw"><table>
+    <tr><th>Idea</th><th>What the paper says</th><th>What is missing in the code</th></tr>
+    <tr><td><b>Joint planning</b><br>Section 5.7, Appendix G</td><td>Reversing AllGather trees is not always the best AllReduce. A linear program can choose both sets of trees together and divide each link between them</td><td>No linear program. Both sets come from one AllGather</td></tr>
+    <tr><td><b>Pruning</b><br>Section 5.6</td><td>After the trees are built, if a tree sends the same data into a switch several times, keep one and let the switch copy it</td><td>No pruning step. This study wrote one in <code>run_pruning.py</code> for comparison</td></tr>
+  </table></div>
+  <p>Part two starts from the first idea and adds multimem to it.</p>
+</section>
+
+<div class="part new"><h2>Part two: this study's code</h2><p>First the joint plan without multimem, then the three places where multimem enters. From here on each NIC has 3 units.</p></div>
+
+<section id="lp">
+  <p class="eyebrow">Without multimem</p>
+  <h2>One linear program instead of a search</h2>
+  <p class="paper"><b>In the paper:</b> Appendix G, linear program (5).</p>
+  <div class="chain"><span class="lab">Call chain</span><span class="f">colgen.main :284</span><span class="f here">solveCollective hyperarc_lp.py:270</span><span class="f">LinearProgram.solve :137</span><span class="f">scipy linprog</span></div>
+  <p>A linear program is a list of unknown numbers, a list of limits on sums of those numbers, and one number to make as large as possible. A solver finds the best values. The binary search had one unknown, x. The linear program also decides how much of every link goes to each half of the AllReduce.</p>
+  <figure><div class="scroll" id="f-lp"></div>
+  <figcaption>Grey parts are the paper's program. Blue parts are added for multimem and explained in parts 6 to 8. The quantity to maximize does not change.</figcaption></figure>
+  [[code experiments/multimem_optimum/hyperarc_lp.py 281-292,303-304,307-318 new=288-292,309,314]]
+  <ul class="notes">
+    <li><b>281</b><span>The rate x, multiplied by the number of GPUs, is what gets maximized.</span></li>
+    <li><b>283–287</b><span>One amount per kind of plain link and per half: <code>cBC</code> for broadcast (AllGather) trees, <code>cRE</code> for reduction (ReduceScatter) trees.</span></li>
+    <li><b>288–292</b><span>New unknowns: <code>yMC</code> for multicast and <code>yLR</code> for load-reduce. They may stay at zero. Nothing forces the solver to use multimem.</span></li>
+    <li><b>303</b><span>All GPUs are alike in this system, so one target GPU is enough. The original code tests every GPU. <code>general_lp.py</code> does too, for unequal servers.</span></li>
+    <li><b>307–316</b><span>The delivery condition is written twice: from the roots to every GPU, and from every GPU back to the roots.</span></li>
+  </ul>
+  <p><b>Check:</b> with multimem switched off, this program gives the same AllGather speed as ForestColl's own <code>binary_search</code> on all 41 systems tested (<code>run_baseline_check.py</code> and <code>run_unequal.py</code>).</p>
+</section>
+
+<section id="in1">
+  <p class="eyebrow">Multimem, change 1 of 3</p>
+  <h2>New choices for the solver</h2>
+  <div class="chain"><span class="lab">Call chain</span><span class="f">solveCollective :270</span><span class="f n here">hyperarcTeams :88</span></div>
+  <p>A plain link has one sender and one receiver. This function lists transfers with one sender and a whole team of receivers. The same list is used in the other direction for load-reduce, where one GPU reads the sum of the team.</p>
+  <figure><div class="scroll" id="f-choice"></div>
+  <figcaption>What the solver can choose from to bring data from B0 to the rest of its server.</figcaption></figure>
+  [[code experiments/multimem_optimum/hyperarc_lp.py 97-109 new=97-109]]
+  <ul class="notes">
+    <li><b>97–98</b><span>With <code>"none"</code> the list is empty, and the program is the paper's Appendix G again. This is how the baseline is computed.</span></li>
+    <li><b>102–108</b><span>One entry per sending GPU and team. The team stays inside one server, because multimem happens in that server's NVSwitch.</span></li>
+    <li><b>100</b><span>By default the team is the whole server. Smaller teams are possible; on equal servers they are never better in this model.</span></li>
+  </ul>
+</section>
+
+<section id="in2">
+  <p class="eyebrow">Multimem, change 2 of 3</p>
+  <h2>The port limits</h2>
+  <div class="chain"><span class="lab">Call chain</span><span class="f">solveCollective :270</span><span class="f n here">portUsage :226</span><span class="f">addLessEqual :129</span></div>
+  <p>ForestColl limits every link. Here every GPU port has one limit, shared by everything that passes through it. For plain transfers both ways give the same result. For multicast only the second works, because one multicast uses several ports at once.</p>
+  <figure><div class="ft">What each operation puts on the NVLink ports of a 4-GPU server</div><div class="scroll" id="f-ports"></div>
+  <figcaption>Each square is one unit on one port. A multicast also returns to its sender, because on H100 the sender must be in its own team. The two operations load opposite directions, which is why they fit together so well.</figcaption></figure>
+  <div class="eq">NVLink out of g:&nbsp; plain transfers sent by g <em>+ multicasts sent by g + load-reduces of the whole server</em> ≤ B<br>NVLink into g:&nbsp;&nbsp; plain transfers received by g <em>+ multicasts of the whole server + load-reduces issued by g</em> ≤ B<br>NIC out, NIC in: no change</div>
+  [[code experiments/multimem_optimum/hyperarc_lp.py 239-266 new=250-266]]
+  <ul class="notes">
+    <li><b>239–249</b><span>Plain transfers: one unit out of the sender, one unit into the receiver.</span></li>
+    <li><b>253</b><span>The H100 rule: the issuer is added to its own team.</span></li>
+    <li><b>255–259</b><span>Multicast: the issuer's outgoing port once, every member's incoming port once.</span></li>
+    <li><b>261–266</b><span>Load-reduce: the mirror image.</span></li>
+    <li><b>cost[…]</b><span>With idealized costs these factors are 1 or 0. With measured costs they are the wire bytes measured on H100, for example 1.125 instead of 1, plus small control traffic in the other direction. This is the only place where measured costs enter.</span></li>
+  </ul>
+</section>
+
+<section id="in3">
+  <p class="eyebrow">Multimem, change 3 of 3</p>
+  <h2>The delivery condition</h2>
+  <p class="paper"><b>Compare with:</b> <code>test</code> in step 1. It is the same max-flow condition, written as limits for the solver.</p>
+  <div class="chain"><span class="lab">Call chain</span><span class="f">solveCollective :270</span><span class="f n here">addFlowNetwork :144</span><span class="f">addLessEqual :129</span></div>
+  <p>The flow network must know that one multicast of rate y gives y to <em>every</em> member of the team. This is done with one extra node per multicast.</p>
+  <figure><div class="scroll" id="f-gadget"></div>
+  <figcaption>The same 1 unit of data for three GPUs. Left: three links, paid for separately. Right: the extra node h has one link in and three out, and all four share the single unknown y. Paying for y once raises the flow to all three GPUs.</figcaption></figure>
+  <p>In words: for every group of GPUs, what enters the group must be at least what is owned outside it. A multicast counts for <em>every</em> group that contains one of its receivers, but it is paid for once.</p>
+  [[code experiments/multimem_optimum/hyperarc_lp.py 157-175,179-182 new=165-175]]
+  <ul class="notes">
+    <li><b>157–161</b><span>The artificial source, as in ForestColl's <code>test</code>. For the reduction half all directions are turned around.</span></li>
+    <li><b>162–164</b><span>Plain links. Each has its own amount.</span></li>
+    <li><b>165–171</b><span>A multicast: sender → h → every member. Every one of these links gets the same <code>variable</code>.</span></li>
+    <li><b>172–175</b><span>A load-reduce: every member → h → issuer.</span></li>
+    <li><b>179–182</b><span>The flow on a link may not exceed the amount chosen for it. This ties the delivery condition to the port limits: more flow needs a larger y, and a larger y uses more of the ports.</span></li>
+  </ul>
+</section>
+
+<section id="effect">
+  <h2>The effect of the three changes</h2>
+  <p>Now the solver can trade plain transfers against multimem. Switch multimem on and off, and change the NIC speed.</p>
+  <figure>
+    <div class="ctl"><span role="group" aria-label="Multimem"><button id="e-off">Without multimem</button> <button id="e-on">With multimem</button></span>
+    <span role="group" aria-label="NIC speed">NIC speed <button class="e-b" data-b="1">1</button> <button class="e-b" data-b="2">2</button> <button class="e-b" data-b="3">3</button></span></div>
+    <div class="scroll" id="f-effect"></div>
+    <p class="msg" id="e-msg"></p>
+    <div class="ft" id="e-tt">Trees of GPU A0 in this schedule</div>
+    <div id="f-etrees"></div>
+    <figcaption>Load of each GPU's ports in the best AllReduce, and the trees that cause it. All GPUs are alike, so one GPU stands for all. Idealized costs. Reduction trees point towards the root.</figcaption>
+  </figure>
+  <div class="tw"><table>
+    <tr><th>NIC speed</th><th class="num">Without multimem</th><th class="num">With multimem</th><th>What happens</th></tr>
+    <tr><td>1</td><td class="num">4.00</td><td class="num">4.00</td><td>The NICs are full either way. Multimem frees NVLink, which nobody was waiting for</td></tr>
+    <tr><td>2</td><td class="num">6.86</td><td class="num">8.00</td><td>NVLink was the bottleneck. Multimem frees enough of it to fill the NICs</td></tr>
+    <tr><td>3</td><td class="num">7.43</td><td class="num">8.57</td><td>NVLink fills up even with multimem, so the solver moves 6.7% of the data to trees that use only NICs</td></tr>
+  </table></div>
+</section>
+
+<section id="colgen">
+  <p class="eyebrow">From a speed to a schedule</p>
+  <h2>Building the trees by price</h2>
+  <p class="paper"><b>Takes the place of:</b> steps 2 to 4 of ForestColl. The method is called column generation and is standard in optimization; it is not from the paper.</p>
+  <div class="chain"><span class="lab">Call chain</span><span class="f">colgen.main :284</span><span class="f here">columnGeneration :231</span><span class="f here">solveMaster :213</span><span class="f">scipy linprog</span></div>
+  <div class="chain"><span class="lab">and</span><span class="f">columnGeneration :231</span><span class="f n here">cheapestTree :90</span><span class="f">scipy milp</span></div>
+  <p>Keep a small list of trees and repeat two steps. First, find the best mix of the trees on the list. This also gives every port a <b>price</b>: high if the port holds the schedule back, zero if it has room. Second, find the cheapest possible tree at these prices. If it is cheap enough to improve the mix, add it. If not, the schedule is the best one.</p>
+  <figure>
+    <div class="ft">The real run for NIC speed 3</div>
+    <div class="ctl"><span role="group" aria-label="Multimem"><button id="c-off">Without multimem</button> <button id="c-on">With multimem</button></span><button id="c-prev">Back</button><button id="c-next">Next step</button><span id="c-count"></span></div>
+    <div id="f-colgen"></div>
+    <p class="msg" id="c-msg" aria-live="polite"></p>
+    <figcaption>Bars are port prices. Trees are the ones the solver found in this step. A full port can still have price zero: here NIC out and NIC in fill up together, so the solver puts the whole price on one of them.</figcaption>
+  </figure>
+  <h3>Where multimem changes the choice of a tree</h3>
+  <p>To bring data from one GPU to the other three in its server, the solver compares:</p>
+  <div class="eq">3 plain transfers = 3 × price(out) + 3 × price(in)<br><em>1 multicast&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = 1 × price(out) + 4 × price(in)</em></div>
+  <p>The multicast is cheaper only if price(in) is below 2 × price(out). In an AllGather alone only incoming ports are full, so price(out) is zero and the multicast loses. In an AllReduce both directions are full and equally priced, so multicast wins for one half and load-reduce for the other. <b>This is why multimem needs joint planning.</b> On an 8-GPU server the limit is 6 × price(out).</p>
+  [[code experiments/multimem_optimum/colgen.py 56-67 new=56-66]]
+  <ul class="notes"><li><b>59–64</b><span>The same multicast as in part 6, now with its total port use written next to it. <code>reductionArcs</code> does the same for load-reduce.</span></li></ul>
+  [[code experiments/multimem_optimum/colgen.py 110-114,122-140 new=113-114,127-129,134-140]]
+  <ul class="notes">
+    <li><b>110–114</b><span>The cost of a tree: each plain transfer pays its ports, each multicast pays its ports <em>once</em>.</span></li>
+    <li><b>122–133</b><span>Every GPU except the root is reached exactly once, by a plain transfer or by a multicast.</span></li>
+    <li><b>134–140</b><span>A GPU can be reached by a multicast only if that multicast was paid for. One payment allows up to three GPUs here.</span></li>
+  </ul>
+  [[code experiments/multimem_optimum/colgen.py 247-267]]
+  <ul class="notes">
+    <li><b>248</b><span>The best mix of the current trees, with prices.</span></li>
+    <li><b>249–250</b><span>The cheapest broadcast tree and the cheapest reduction tree at these prices.</span></li>
+    <li><b>254–265</b><span>Would the new tree improve the mix? If yes, add it to the list.</span></li>
+    <li><b>266–267</b><span>If neither helps, stop. No other set of trees is faster in this model.</span></li>
+  </ul>
+  <p><code>main</code> then divides the result by the linear program's value (<code>colgenOverBound</code>, line 301). A ratio of 1 means that the promised speed is reached by real trees.</p>
+</section>
+
+<section id="lost">
+  <h2>What could not be reused, and what was tried</h2>
+  <h3>The guarantee behind step 3 is lost</h3>
+  <p>ForestColl's tree building never gets stuck because a theorem says: if the delivery condition holds, the trees exist. The theorem needs every link to have one receiver. With multicast it can fail: this study found a 5-node example where the condition promises 2 trees and only 1.5 fit. For whole-server teams no failure was found in 300 random tests, but there is no proof.</p>
+  <p>So the linear program gives an upper limit on speed, and only building the trees shows that the limit is real. This is why column generation is needed.</p>
+  <h3>ForestColl's step 3 with multicast added</h3>
+  <div class="chain"><span class="lab">Call chain</span><span class="f">hyper_trees.construct :363</span><span class="f">attempt :323</span><span class="f n">HyperBranchingGenerator.generate :250</span><span class="f n">growTree :208</span><span class="f n">largestAmount :186</span><span class="f n">tryAmount :169</span></div>
+  [[code experiments/multimem_optimum/hyper_trees.py 211,217-223,232-233,255-257]]
+  <p>This is a modified copy of <code>BranchingGenerator</code>. The extra nodes of part 8 are in the graph, a tree is finished when it contains every GPU, and the test checks all trees at once. Line 257 is the case the original never meets: the tree is stuck. It worked on 1 and 2 servers. On larger systems it needed 5% spare capacity.</p>
+  <h3>ForestColl plus pruning</h3>
+  <div class="chain"><span class="lab">Call chain</span><span class="f">run_pruning.evaluate :149</span><span class="f">forestCollTrees :52</span><span class="f">optimal_pipeline_spanning_trees</span></div>
+  <div class="chain"><span class="lab">then</span><span class="f">run_pruning.evaluate :149</span><span class="f here">treeOperations :79</span><span class="f">addLoads :127</span></div>
+  [[code experiments/multimem_optimum/run_pruning.py 85-89]]
+  <p>This is the paper's section 5.6, written here for comparison. Trees come from the unmodified ForestColl code. Where a tree passes one NVSwitch more than once, the transfers become one multicast. The trees were chosen before multimem was considered, so the result depends on luck in their shape.</p>
+  <h3>What this means for the results</h3>
+  <p>Model predictions for 2 H100 servers with 400 Gb/s NICs and measured costs:</p>
+  <div class="tw"><table>
+    <tr><th>Schedule</th><th class="num">AllReduce speed (GB/s)</th><th>Chosen with multimem in mind?</th></tr>
+    <tr><td>ForestColl</td><td class="num">221.0</td><td>No</td></tr>
+    <tr><td>ForestColl + pruning, best number of trees per GPU</td><td class="num">275.1</td><td>No, added afterwards</td></tr>
+    <tr><td>This study's optimum</td><td class="num">285.9</td><td>Yes</td></tr>
+  </table></div>
+  <p>The method gives the best schedule in the model without luck. On this system its lead over well-chosen pruning is small (1.04). The lead is larger with faster NICs and on unequal servers. No schedule was run on several servers.</p>
+</section>
+
+<section id="index">
+  <h2>Function index</h2>
+  <div class="tw"><table>
+    <tr><th>Function</th><th>Called by</th><th>Job</th><th>Paper</th></tr>
+    <tr><td><code>optimal_pipeline_spanning_trees</code><br>pipeline_allgather.py:641</td><td>Your script</td><td>Runs the four steps</td><td>5.1</td></tr>
+    <tr><td><code>binary_search</code> :63</td><td>Entry point</td><td>Exact best speed, U and k</td><td>5.2, Algorithm 1</td></tr>
+    <tr><td><code>test</code> :45</td><td><code>binary_search</code></td><td>Delivery condition by max-flow</td><td>Theorem 1</td></tr>
+    <tr><td><code>binary_search_fixed_k</code> :94</td><td>Entry point, if <code>fixed_K</code> is set</td><td>Best speed for a given number of trees</td><td>5.5, Algorithm 5</td></tr>
+    <tr><td><code>removeSwitchNodes</code> :125</td><td>Entry point</td><td>Direct links instead of switches</td><td>5.3, Algorithms 2, 3</td></tr>
+    <tr><td><code>generate</code> :302, <code>test_edge</code> :282</td><td>Entry point; <code>generate</code></td><td>Grow trees; test one link</td><td>5.4, Algorithm 4</td></tr>
+    <tr><td><code>mapBackSwitchNodes</code> :574</td><td>Entry point</td><td>Real paths</td><td>Algorithm 3, routing table</td></tr>
+    <tr><td><code>construct_algo_allreduce</code><br>to_xml.py:28</td><td>Your script</td><td>Both halves as XML</td><td>5.7</td></tr>
+    <tr><td><code>solveCollective</code><br>hyperarc_lp.py:270</td><td><code>colgen.main</code>, sweeps</td><td>Linear program for the best speed</td><td>Appendix G</td></tr>
+    <tr><td><code>hyperarcTeams</code> :88</td><td><code>solveCollective</code></td><td>List of multicasts and load-reduces</td><td><span class="pill new">new</span></td></tr>
+    <tr><td><code>portUsage</code> :226</td><td><code>solveCollective</code></td><td>Port limits and wire costs</td><td>Plain part: Appendix G. <span class="pill new">rest new</span></td></tr>
+    <tr><td><code>addFlowNetwork</code> :144</td><td><code>solveCollective</code></td><td>Delivery condition</td><td>Plain part: Appendix G. <span class="pill new">rest new</span></td></tr>
+    <tr><td><code>columnGeneration</code><br>colgen.py:231</td><td><code>colgen.main</code></td><td>Builds the schedule</td><td><span class="pill new">new</span></td></tr>
+    <tr><td><code>solveMaster</code> :213, <code>cheapestTree</code> :90</td><td><code>columnGeneration</code></td><td>Best mix and prices; cheapest tree</td><td><span class="pill new">new</span></td></tr>
+    <tr><td><code>general_lp.solve</code> :56, <code>general_colgen.columnGeneration</code></td><td><code>run_unequal.py</code>, <code>general_colgen.main</code></td><td>The same two programs for unequal servers</td><td>Appendix G, <span class="pill new">rest new</span></td></tr>
+  </table></div>
+</section>
+</main>
+<script>
+const T=/*TRACE*/null;
+const $=i=>document.getElementById(i), f=(v,d=2)=>(+v).toFixed(d);
+const SX=n=>(n[0]==='A'?64:454)+(+n[1])*84;
+const R=17;
+function box(x,y,w,h,t,c='var(--line)'){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="${c}"/>`+(t?`<text x="${x+10}" y="${y+18}" class="m">${t}</text>`:'')}
+function gpu(n,x,y,o={}){return `<circle cx="${x}" cy="${y}" r="${R}" fill="${o.fill||'var(--panel)'}" stroke="${o.stroke||'var(--ink)'}" stroke-width="1.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" ${o.fill?'style="fill:var(--bg)"':''}>${n}</text>`}
+const ALL=['A0','A1','A2','A3','B0','B1','B2','B3'];
+const svg=(w,h,label,s,wide=true)=>`<svg ${wide?'class="wide"':''} viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${s}</svg>`;
+
+// system
+(()=>{let s='';for(const [k,x] of [['A',20],['B',410]]){s+=box(x,10,340,170,'server '+k);s+=`<rect x="${x+20}" y="36" width="300" height="24" rx="5" fill="none" stroke="var(--nvl)" stroke-width="1.6"/><text x="${x+170}" y="52" text-anchor="middle">NVSwitch ${k}</text>`}
+for(const n of ALL){const x=SX(n);s+=`<line x1="${x}" y1="62" x2="${x}" y2="${130-R-2}" stroke="var(--nvl)" stroke-width="5"/><line x1="${x}" y1="${130+R+2}" x2="${x}" y2="212" stroke="var(--nic)" stroke-width="1.8"/>`+gpu(n,x,130)}
+s+=`<text x="${SX('A0')+10}" y="92" class="m">10</text><text x="${SX('A0')+8}" y="200" class="m">1, later 3</text><rect x="20" y="214" width="730" height="24" rx="5" fill="none" stroke="var(--nic)" stroke-width="1.6"/><text x="385" y="230" text-anchor="middle">network between the servers (IB)</text>`;
+$('f-system').innerHTML=svg(770,248,'Two servers of four GPUs, each with a fast NVSwitch, joined by slow NICs',s)})();
+
+// step 1
+function cut(){const x=+$('x-range').value,need=4*x,flow=Math.min(8*x,4*x+4),W=740,sc=500/16;$('x-out').textContent=f(x);
+const bar=(y,l,v,c,t)=>`<text x="0" y="${y+14}">${l}</text><rect x="200" y="${y}" width="${v*sc}" height="18" rx="2" fill="${c}"/><text x="${206+v*sc}" y="${y+14}" class="mono">${t}</text>`;
+const ok=x<=1+1e-9,c=ok?'var(--ok)':'var(--bad)';
+let s=bar(6,'must leave server A: 4x',need,c,f(need))+bar(30,'its 4 NIC links can carry',4,'var(--orig)','4')+bar(72,'B0 must receive: 8x',8*x,'var(--orig)',f(8*x))+bar(96,'max-flow from the source',flow,c,f(flow));
+const tests=T.original['1'].tests,px=v=>200+v/1.4*480;s+=`<line x1="200" x2="680" y1="168" y2="168" stroke="var(--line)"/><text x="0" y="172">guesses of binary_search</text>`;
+for(const v of [0,0.5,1])s+=`<line x1="${px(v)}" x2="${px(v)}" y1="163" y2="173" stroke="var(--muted)"/><text x="${px(v)}" y="205" text-anchor="middle" class="m">x = ${v}</text>`;
+tests.forEach(([v,p],i)=>{const near=Math.abs(v-1)<.04,y=i<7||!near?168:168;s+=`<circle cx="${px(v)}" cy="${y}" r="5" fill="${p?'var(--ok)':'var(--bad)'}"/>`;if(i<6)s+=`<text x="${px(v)}" y="${i%2?188:156}" text-anchor="middle" class="m">${i+1}</text>`});
+s+=`<circle cx="590" cy="203" r="5" fill="var(--ok)"/><text x="600" y="207" class="m">possible</text><circle cx="668" cy="203" r="5" fill="var(--bad)"/><text x="678" y="207" class="m">too fast</text>`;
+$('f-cut').innerHTML=svg(W,214,'Demand and capacity of the tightest group, max-flow, and the guesses of the binary search',s);
+$('x-msg').innerHTML=ok?`The flow reaches the needed ${f(8*x)}. <b>test returns True</b>: x = ${f(x)} is possible, so the search tries a larger x.`:`Only ${f(flow)} of ${f(8*x)} can arrive, because server A can send out at most 4. <b>test returns False</b>: x = ${f(x)} is too fast.`}
+$('x-range').oninput=cut;cut();
+
+// logical graph
+const LX=n=>120+(+n[1])*165, LY=n=>n[0]==='A'?50:170;
+function logical(cap,st={}){let s='';const seen=new Set();for(const e of T.original['1'].logical){const [a,b]=e,k=[a,b].sort().join();if(seen.has(k))continue;seen.add(k);
+const nic=a[0]!==b[0],x1=LX(a),y1=LY(a),x2=LX(b),y2=LY(b),c1=cap[a+b],c2=cap[b+a],o=d=>d>0?1:.25;
+if(nic){for(const [p,q,dx,c] of [[a[0]==='A'?a:b,a[0]==='A'?b:a,-9],[a[0]==='A'?b:a,a[0]==='A'?a:b,9]].map(v=>[...v,cap[v[0]+v[1]]])){const key=p+q,z=st[key],col=z==='no'?'var(--bad)':z==='now'?'var(--nic)':z==='in'?'var(--nvl)':'var(--orig)',m=z==='no'?'bad':z==='now'?'nic':z==='in'?'nvl':'ink';const ya=LY(p)+(p[0]==='A'?R+2:-R-2),yb=LY(q)+(q[0]==='A'?R+3:-R-3);s+=`<line x1="${LX(p)+dx}" y1="${ya}" x2="${LX(q)+dx}" y2="${yb}" stroke="${col}" stroke-width="${z?3.2:1.4}" ${z==='no'?'stroke-dasharray="5 4"':''} opacity="${z?1:o(c)}" marker-end="url(#a-${m})"/><text x="${LX(p)+(dx<0?-16:16)}" y="114" text-anchor="${dx<0?'end':'start'}" class="mono">${c}</text>`}}
+else{const l=x1<x2?a:b,r=x1<x2?b:a;for(const [p,q,dy] of [[l,r,-7],[r,l,7]]){const z=st[p+q],col=z==='no'?'var(--bad)':z==='now'?'var(--nic)':z==='in'?'var(--nvl)':'var(--orig)',m=z==='no'?'bad':z==='now'?'nic':z==='in'?'nvl':'ink',sg=LX(q)>LX(p)?1:-1;s+=`<line x1="${LX(p)+sg*(R+2)}" y1="${LY(p)+dy}" x2="${LX(q)-sg*(R+3)}" y2="${LY(q)+dy}" stroke="${col}" stroke-width="${z?3.2:1.4}" ${z==='no'?'stroke-dasharray="5 4"':''} opacity="${z?1:o(cap[p+q])}" marker-end="url(#a-${m})"/><text x="${(LX(p)+LX(q))/2}" y="${LY(p)+(dy<0?-13:22)}" text-anchor="middle" class="mono">${cap[p+q]}</text>`}}}
+return s}
+const cap0=()=>Object.fromEntries(T.original['1'].logical.map(([a,b,c])=>[a+b,c]));
+(()=>{let s='<text x="0" y="14" class="m">before: GPUs and switches</text>';for(const [k,y] of [['A',70],['B',190]]){s+=`<rect x="20" y="${k==='A'?26:216}" width="240" height="20" rx="4" fill="none" stroke="var(--nvl)"/><text x="140" y="${k==='A'?40:230}" text-anchor="middle" class="m">NVSwitch ${k}</text>`;for(let i=0;i<4;i++){const x=48+i*62;s+=`<line x1="${x}" x2="${x}" y1="${k==='A'?47:215}" y2="${k==='A'?73:187}" stroke="var(--nvl)" stroke-width="4"/><line x1="${x}" x2="${x}" y1="${k==='A'?106:154}" y2="${k==='A'?121:139}" stroke="var(--nic)" stroke-width="1.6"/>`+gpu(k+i,x,k==='A'?89:171)}}
+s+=`<rect x="20" y="121" width="240" height="18" rx="4" fill="none" stroke="var(--nic)"/><text x="140" y="134" text-anchor="middle" class="m">IB switch</text><path d="M285 130H330" stroke="var(--ink)" stroke-width="2" marker-end="url(#a-ink)"/><text x="307" y="118" text-anchor="middle" class="m">split</text><text x="350" y="14" class="m">after: GPUs only, with capacities</text>`;
+s+=`<g transform="translate(272,30) scale(.77)">${logical(cap0())}${ALL.map(n=>gpu(n,LX(n),LY(n))).join('')}</g>`;
+$('f-split').innerHTML=svg(780,246,'Before: GPUs joined by switches. After: direct links between GPUs with capacities 6, 4, 6 inside a server and 1 between servers',s)})();
+
+// step 3
+let pi=0;const PT=T.original['1'].edgeTests;
+function pack(){const cap=cap0(),st={};const cur=PT[pi];let first=pi;while(first>0&&PT[first-1][0]===cur[0])first--;
+PT.forEach((e,i)=>{if(i<pi&&e[4]>0)cap[e[2]+e[3]]-=e[4]});const inT=new Set([cur[0]]);for(let i=first;i<pi;i++)if(PT[i][4]>0){st[PT[i][2]+PT[i][3]]='in';inT.add(PT[i][3])}
+st[cur[2]+cur[3]]=cur[4]>0?'now':'no';
+let s=logical(cap,st)+ALL.map(n=>gpu(n,LX(n),LY(n),n===cur[0]?{fill:'var(--ink)'}:inT.has(n)?{stroke:'var(--nvl)',fill:'var(--nvl)'}:{})).join('');
+$('f-pack').innerHTML=svg(760,222,'Graph with remaining capacities and the link tested now',s);
+const done=inT.size+(cur[4]>0?1:0),nic=cur[2][0]!==cur[3][0];
+$('p-msg').innerHTML=cur[4]>0?`Tree of ${cur[0]}: test_edge(${cur[2]} → ${cur[3]}) returns ${cur[4]}. <b>Accepted.</b> ${cur[3]} now has the data; the tree has ${done} of 8 GPUs.${done===8?' <b>Tree finished.</b>':''}`:`Tree of ${cur[0]}: test_edge(${cur[2]} → ${cur[3]}) returns 0. <b>Refused.</b> `+(nic?`Only ${cap[cur[2]+cur[3]]} unit is left on this link, and another unfinished tree needs it to leave server ${cur[2][0]}.`:'Other unfinished trees need this capacity.');
+$('p-count').textContent=`test ${pi+1} of ${PT.length}`;$('p-prev').disabled=pi===0;$('p-next').disabled=pi===PT.length-1;$('p-tree').disabled=!PT.some((e,i)=>i>pi&&e[0]!==cur[0])}
+$('p-next').onclick=()=>{pi++;pack()};$('p-prev').onclick=()=>{pi--;pack()};$('p-tree').onclick=()=>{const r=PT[pi][0];while(PT[pi][0]===r)pi++;pack()};pi=3;pack();
+
+// trees on the real system
+function tree(t,o={}){const y=100,rev=o.reverse;let s='';for(const [k,x] of [['A',20],['B',410]])s+=box(x,6,340,134,'server '+k)+`<rect x="${x+60}" y="14" width="260" height="20" rx="4" fill="none" stroke="var(--line)"/><text x="${x+190}" y="28" text-anchor="middle" class="m">NVSwitch</text>`;
+s+=`<rect x="20" y="164" width="730" height="${o.h||16}" rx="4" fill="none" stroke="var(--line)"/><text x="744" y="${164+(o.h||16)+14}" text-anchor="end" class="m">network between the servers</text>`;
+const issuers=new Set(t.multimem||[]);for(const i of issuers){const server=ALL.filter(n=>n[0]===i[0]);for(const n of server)s+=`<line x1="${SX(n)+(n===i?7:0)}" y1="36" x2="${SX(n)+(n===i?7:0)}" y2="${y-R-3}" stroke="var(--new)" stroke-width="1.8" ${n===i?'stroke-dasharray="4 3"':''} ${rev?'marker-start':'marker-end'}="url(#a-new)"/>`;s+=`<line x1="${SX(i)-7}" y1="${y-R-2}" x2="${SX(i)-7}" y2="36" stroke="var(--new)" stroke-width="3.4" ${rev?'marker-start':'marker-end'}="url(#a-new)"/>`}
+let lane=0;const nics=t.plain.filter(([a,b])=>a[0]!==b[0]).length;t.plain.forEach(([a,b])=>{const m=rev?'marker-start':'marker-end';if(a[0]===b[0]){const x1=SX(a),x2=SX(b),d=Math.abs(x2-x1)/84;s+=`<path d="M${x1} ${y-R-2}C${x1} ${y-R-8-d*13} ${x2} ${y-R-8-d*13} ${x2} ${y-R-3}" fill="none" stroke="var(--nvl)" stroke-width="2" ${m}="url(#a-nvl)"/>`}else{const ly=166+(lane+1)*((o.h||16)-2)/(nics+1);const off=nics>1?(lane-nics/2)*3.2:0;lane++;s+=`<path d="M${SX(a)+off} ${y+R+2}V${ly}H${SX(b)+off}V${y+R+3}" fill="none" stroke="var(--nic)" stroke-width="2" ${m}="url(#a-nic)"/>`}});
+s+=ALL.map(n=>gpu(n,SX(n),y,n===(o.root||'A0')?{fill:'var(--ink)'}:issuers.has(n)?{fill:'var(--new)',stroke:'var(--new)'}:{})).join('');return svg(770,200+(o.h?o.h-16:0),o.label||'tree',s)}
+(()=>{const p=T.original['1'].paths[0];$('f-back').innerHTML=tree({plain:p[2].map(v=>[v[0],v[v.length-1]])},{label:'Tree of A0: three NVLink transfers in server A, one NIC transfer to B0, three NVLink transfers in server B'})})();
+
+// allreduce timeline
+(()=>{let s='';const cx=[130,220,310,400,490,580];['reduce towards the root','root: rrcs','distribute from the root'].forEach((t,r)=>{s+=`<text x="0" y="${34+r*38}">${t}</text>`;for(let c=0;c<4;c++){const x=180+(c+r*1)*88;s+=`<rect x="${x}" y="${18+r*38}" width="82" height="24" rx="4" fill="${r===0?'var(--orig)':r===1?'var(--ink)':'var(--nvl)'}"/><text x="${x+41}" y="${34+r*38}" text-anchor="middle" style="fill:var(--bg)">chunk ${c+1}</text>`}});s+=`<path d="M180 138H740" stroke="var(--muted)" marker-end="url(#a-ink)"/><text x="740" y="156" text-anchor="end" class="m">time</text>`;$('f-ar').innerHTML=svg(760,162,'Chunks are reduced, turned around at the root and distributed in a pipeline',s)})();
+
+// LP picture
+(()=>{const b=(x,y,w,h,t,l,n)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${n?'var(--new-soft)':'none'}" stroke="${n?'var(--new)':'var(--orig)'}" stroke-width="1.5"/><text x="${x+12}" y="${y+21}" style="font-weight:600">${t}</text>`+l.map((q,i)=>`<text x="${x+12}" y="${y+41+i*18}" class="m">${q}</text>`).join('');
+let s='<text x="0" y="14" class="m">unknown numbers</text><text x="300" y="14" class="m">limits</text><text x="636" y="14" class="m">goal</text>';
+s+=b(0,24,220,56,'x',['rate of every GPU'])+b(0,92,220,74,'cBC, cRE',['plain transfers for each half','of the AllReduce'])+b(0,178,220,74,'yMC, yLR',['multicasts and load-reduces','(part 6)'],1);
+s+=b(300,24,262,60,'Port limits',['plain transfers fit into NVLink and NIC'])+b(300,84,262,44,'+ multimem on the same ports (7)',[],1)+b(300,150,262,60,'Delivery condition',['max-flow to every GPU is at least N·x'])+b(300,210,262,44,'+ one multicast reaches many (8)',[],1);
+s+=b(636,100,124,74,'maximize N·x',['the AllReduce','speed'])+`<g stroke="var(--orig)" stroke-width="1.5"><path d="M222 138H296" marker-end="url(#a-ink)"/><path d="M564 138H632" marker-end="url(#a-ink)"/></g>`;
+$('f-lp').innerHTML=svg(770,262,'Unknown numbers, limits and goal of the linear program, with the multimem additions in blue',s)})();
+
+// choices
+(()=>{const P=(ox,t,mc)=>{let s=`<text x="${ox}" y="14" style="font-weight:600">${t}</text>`;const x=i=>ox+30+i*80;s+=`<rect x="${ox+6}" y="30" width="290" height="22" rx="4" fill="none" stroke="var(--line)"/><text x="${ox+151}" y="45" text-anchor="middle" class="m">NVSwitch B</text>`;
+if(mc){s+=`<line x1="${x(0)-6}" y1="${130-R-2}" x2="${x(0)-6}" y2="55" stroke="var(--new)" stroke-width="3.4" marker-end="url(#a-new)"/>`;for(let i=0;i<4;i++)s+=`<line x1="${x(i)+(i?0:7)}" y1="54" x2="${x(i)+(i?0:7)}" y2="${130-R-3}" stroke="var(--new)" stroke-width="1.8" ${i?'':'stroke-dasharray="4 3"'} marker-end="url(#a-new)"/>`}
+else for(let i=1;i<4;i++)s+=`<line x1="${x(0)-8+i*4}" y1="${130-R-2}" x2="${x(0)-8+i*4}" y2="54" stroke="var(--nvl)" stroke-width="2"/><line x1="${x(i)}" y1="54" x2="${x(i)}" y2="${130-R-3}" stroke="var(--nvl)" stroke-width="2" marker-end="url(#a-nvl)"/>`;
+for(let i=0;i<4;i++)s+=gpu('B'+i,x(i),130,i?{}:{fill:mc?'var(--new)':'var(--nvl)',stroke:'none'});return s+`<text x="${ox}" y="176" class="m">${mc?'B0 sends once; the copy to B0 itself is wasted':'B0 sends three times, or B1 and B2 pass it on'}</text>`};
+$('f-choice').innerHTML=svg(740,184,'Plain transfers: three sends. Multicast: one send, four copies',P(0,'before: plain transfers')+P(400,'added: one multicast',1))})();
+
+// ports
+(()=>{const ops=[['3 plain transfers from B0',[3,0,0,0],[0,1,1,1],0],['1 multicast from B0',[1,0,0,0],[1,1,1,1],1],['3 plain transfers to B0',[0,1,1,1],[3,0,0,0],0],['1 load-reduce by B0',[1,1,1,1],[1,0,0,0],1]];let s='<text x="300" y="14" class="m">NVLink out</text><text x="530" y="14" class="m">NVLink in</text>';[0,1].forEach(g=>[0,1,2,3].forEach(i=>s+=`<text x="${300+g*230+i*46+14}" y="34" text-anchor="middle" class="mono">B${i}</text>`));
+ops.forEach(([t,o,n,m],r)=>{const y=46+r*44+(r>1?12:0);s+=`<text x="0" y="${y+20}" ${m?'style="fill:var(--new);font-weight:600"':''}>${t}</text>`;[o,n].forEach((v,g)=>v.forEach((c,i)=>{for(let q=0;q<c;q++)s+=`<rect x="${300+g*230+i*46+7}" y="${y+20-q*10}" width="14" height="8" rx="1.5" fill="${m?'var(--new)':'var(--nvl)'}"/>`;if(!c)s+=`<circle cx="${300+g*230+i*46+14}" cy="${y+24}" r="1.6" fill="var(--muted)"/>`}));s+=`<text x="488" y="${y+26}" class="mono">= ${o.reduce((a,b)=>a+b)}</text><text x="718" y="${y+26}" class="mono">= ${n.reduce((a,b)=>a+b)}</text>`});
+s+=`<text x="0" y="262"><tspan>Both halves together: plain 6 out and 6 in; </tspan><tspan style="fill:var(--new);font-weight:600">multimem 5 out and 5 in</tspan><tspan>. With 8 GPUs: 14 against 9.</tspan></text>`;
+$('f-ports').innerHTML=svg(760,272,'Port use of plain transfers, multicast and load-reduce',s)})();
+
+// gadget
+(()=>{const P=(ox,t,h)=>{let s=`<text x="${ox}" y="14" style="font-weight:600">${t}</text>`+gpu('B0',ox+30,100,{fill:h?'var(--new)':'var(--nvl)',stroke:'none'});const ys=[44,100,156];if(h)s+=`<line x1="${ox+50}" y1="100" x2="${ox+126}" y2="100" stroke="var(--new)" stroke-width="2.6" marker-end="url(#a-new)"/><text x="${ox+86}" y="92" text-anchor="middle" class="mono">y</text><rect x="${ox+130}" y="87" width="28" height="26" rx="5" fill="var(--new-soft)" stroke="var(--new)"/><text x="${ox+144}" y="105" text-anchor="middle">h</text>`;
+ys.forEach((y,i)=>{s+=h?`<line x1="${ox+160}" y1="100" x2="${ox+262}" y2="${y}" stroke="var(--new)" stroke-width="2" marker-end="url(#a-new)"/><text x="${ox+216}" y="${[62,94,146][i]}" class="mono">y</text>`:`<line x1="${ox+48}" y1="100" x2="${ox+262}" y2="${y}" stroke="var(--nvl)" stroke-width="2" marker-end="url(#a-nvl)"/><text x="${ox+160}" y="${[62,94,146][i]}" class="mono">c${i+1}</text>`;s+=gpu('B'+(i+1),ox+282,y)});return s+`<text x="${ox}" y="198" class="m">${h?'one unknown: y = 1 serves all three':'three unknowns: c1 = c2 = c3 = 1'}</text>`};
+$('f-gadget').innerHTML=svg(740,206,'Plain links are separate; a multicast is one node with a shared amount',P(0,'plain links')+P(400,'one multicast',1))})();
+
+// effect
+let eb='3',em=true;const ports=[['nvl_out','NVLink out'],['nvl_in','NVLink in'],['nic_out','NIC out'],['nic_in','NIC in']];
+function trees(list){return list.map(u=>{const n=u.tree.plain.filter(([a,b])=>a[0]!==b[0]).length;return `<p style="margin:14px 0 4px;font-size:14.5px"><b>${u.kind==='broadcast'?'AllGather':'ReduceScatter'} tree</b>${u.share!==undefined?`, ${f(100*u.share,1)}% of A0's data`:''}</p><div class="scroll">${tree(u.tree,{reverse:u.kind!=='broadcast',h:n>1?46:16,label:(u.kind==='broadcast'?'AllGather':'ReduceScatter')+' tree of A0'})}</div>`}).join('')}
+function effect(){const d=T.ours[eb][em?'multimem':'plain'];let s='';ports.forEach(([p,l],r)=>{const cap=p[0]==='n'&&p[1]==='v'?10:+eb,y=8+r*34;let x=150;s+=`<text x="0" y="${y+15}">${l}</text><rect x="150" y="${y}" width="420" height="20" fill="none" stroke="var(--line)"/>`;let tot=0;for(const kind of ['broadcast','reduction']){const v=d.used.filter(u=>u.kind===kind).reduce((a,u)=>a+(u.usage[p]||0)*u.share*d.rate,0);tot+=v;const w=420*v/cap;s+=`<rect x="${x}" y="${y}" width="${w}" height="20" fill="${kind==='broadcast'?'var(--nvl)':'var(--orig)'}"/>`;x+=w}
+const full=tot>cap-1e-6;s+=`<text x="580" y="${y+15}" class="mono" ${full?'style="font-weight:500;fill:var(--bad)"':''}>${f(tot)} of ${cap}${full?', full':''}</text>`});
+s+=`<rect x="150" y="150" width="12" height="12" fill="var(--nvl)"/><text x="168" y="161" class="m">AllGather half</text><rect x="280" y="150" width="12" height="12" fill="var(--orig)"/><text x="298" y="161" class="m">ReduceScatter half</text>`;
+$('f-effect').innerHTML=svg(720,168,'Load of the four ports',s);
+const o=T.ours[eb],v=8*d.rate;$('e-msg').innerHTML=`Best AllReduce speed: <b>${f(v)}</b>. ${em?`Without multimem it is ${f(8*o.plain.rate)}, so the gain is ${f(o.multimem.rate/o.plain.rate)}×.`:`With multimem it is ${f(8*o.multimem.rate)}.`}`;
+$('f-etrees').innerHTML=trees(d.used);$('e-on').setAttribute('aria-pressed',em);$('e-off').setAttribute('aria-pressed',!em);document.querySelectorAll('.e-b').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===eb))}
+$('e-on').onclick=()=>{em=true;effect()};$('e-off').onclick=()=>{em=false;effect()};document.querySelectorAll('.e-b').forEach(b=>b.onclick=()=>{eb=b.dataset.b;effect()});effect();
+
+// column generation
+let cm=true,ci=0;
+function stepsOf(){const ev=T.ours['3'][cm?'multimem':'plain'].events,out=[{type:'start',trees:[ev[0],ev[1]]}];let i=2,n=0;while(i<ev.length){const m=ev[i];if('rate' in m){if(i+2<ev.length+0&&ev[i+1]&&ev[i+1].tree){out.push({type:'price',m,n:++n});const g1=1-ev[i+1].cost+m.balance,g2=-ev[i+2].cost-m.balance;out.push({type:'tree',m,n,trees:[ev[i+1],ev[i+2]],g:[g1,g2]});i+=3}else{i++}}else i++}return out}
+function col(){const S=stepsOf(),s=S[ci];let h='';const sumCost=s.trees?s.trees[0].cost+s.trees[1].cost:0;
+if(s.m){const mx=.15;let q='';ports.forEach(([p,l],r)=>{const v=s.m.prices[p],y=6+r*28;q+=`<text x="0" y="${y+13}">price of ${l}</text><rect x="150" y="${y}" width="${Math.max(v/mx*360,1)}" height="16" rx="2" fill="${v>1e-9?'var(--bad)':'var(--line)'}"/><text x="${158+v/mx*360}" y="${y+13}" class="mono">${f(v,3)}</text>`});h+=`<div class="scroll">${svg(600,118,'Port prices',q)}</div>`}
+if(s.trees)h+=trees(s.trees.map((t,i)=>({kind:i?'reduction':'broadcast',tree:t.tree})));
+$('f-colgen').innerHTML=h;let t='';
+if(s.type==='start')t='Start with one cheap tree for each half, found with all prices equal to 1.';
+else if(s.type==='price'){const full=ports.filter(([p])=>s.m.prices[p]>1e-9).map(v=>v[1]);t=`<b>solveMaster, round ${s.n}.</b> The best mix of the trees so far reaches speed ${f(8*s.m.rate)}. The ports with a price above zero hold it back: ${full.join(', ')}.`}
+else{const add=s.g.filter(g=>g>1e-7).length;t=`<b>cheapestTree, round ${s.n}.</b> The cheapest tree of each half at these prices; together they cost ${f(sumCost)}. `+(add?`That is below 1, so using them improves the schedule. Add ${add===2?'both':'the one that helps'} and repeat.`:`That is not below 1, so no tree can improve the schedule. <b>Finished at speed ${f(8*s.m.rate)}</b>, the same as the linear program's ${f(8*T.ours['3'][cm?'multimem':'plain'].programRate)}.`)}
+$('c-msg').innerHTML=t;$('c-count').textContent=`step ${ci+1} of ${S.length}`;$('c-prev').disabled=ci===0;$('c-next').disabled=ci===S.length-1;$('c-on').setAttribute('aria-pressed',cm);$('c-off').setAttribute('aria-pressed',!cm)}
+$('c-on').onclick=()=>{cm=true;ci=0;col()};$('c-off').onclick=()=>{cm=false;ci=0;col()};$('c-next').onclick=()=>{ci++;col()};$('c-prev').onclick=()=>{ci--;col()};col();
+</script>
+</body>
+</html>

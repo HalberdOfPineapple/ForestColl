@@ -2,7 +2,7 @@
 
 ## What this repository is
 
-This is a fork of ForestColl (NSDI 2026), a tool that computes throughput-optimal AllGather, ReduceScatter and AllReduce schedules for a given network topology. The fork adds a research study: **what changes when the in-switch operations of NVLink SHARP (multimem: multicast store and load-reduce) are part of the schedule optimization**, and how the resulting schedules behave on H100 hardware.
+This is a fork of ForestColl (NSDI 2026, see `notes/papers/26_ForestColl_Throughput-Optimal_Collective_Heterogeneous_Network_Fabrics.pdf`), a tool that computes throughput-optimal AllGather, ReduceScatter and AllReduce schedules for a given network topology. The fork adds a research study: **what changes when the in-switch operations of NVLink SHARP (multimem: multicast store and load-reduce) are part of the schedule optimization**, and how the resulting schedules behave on H100 hardware.
 
 | Path | What it holds | May you change it? |
 |---|---|---|
@@ -12,6 +12,7 @@ This is a fork of ForestColl (NSDI 2026), a tool that computes throughput-optima
 | `experiments/00_common_setup.md` | Machine, software, harnesses, words used across the series, metric registry (ids H1…, M1…) | New metrics are added here, never inline in a plan |
 | `experiments/common/` | Hardware harness shared by several experiments (`mcmulti.cu`, `run_cases.py`, `analyze_cases.py`) | Yes; experiments call it, they do not copy it |
 | `experiments/multimem_optimum/` | The model: hyperarc linear program (`hyperarc_lp.py`, `general_lp.py`), column generation (`colgen.py`, `general_colgen.py`), tree export and drawing, figures, and an HTML presentation under `presentation/` (built by `build.py`) | Yes |
+| `third_party/mscclpp/` | Git submodule: the user's MSCCL++ fork (`git@github.com:HalberdOfPineapple/mscclpp.git`, remote `upstream` = microsoft/mscclpp), branch `multimem-synthesis`, based on v0.10.0 plus our patches (NIC registration through `nvidia_peermem`, zero NVLink cluster UUID, standalone `glre` operation). Builds go in `build-$ARCH_TAG-<image>` inside it | Yes, on `multimem-synthesis`. Commit there first, then commit the updated submodule pointer here. Keep each fix a separate commit, so it can go upstream on its own |
 | `notes/` | Research plans (`research_plan_v*.md`) and the paper PDF under `notes/papers/` | Research plans yes; the paper no |
 
 Related work lives outside this repository: `~/nccl/experiments` holds the earlier measurement series this study builds on, including the packet cost model for multimem traffic (`~/nccl/experiments/h100x4/nvls/rca/multimem_contention`). Its conventions (`~/nccl/AGENTS.md`, `~/nccl/experiments/CLAUDE.md`) are the origin of the report standard below.

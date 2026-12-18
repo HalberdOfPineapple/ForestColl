@@ -12,10 +12,10 @@
 
 - **The model reproduces what is known.** ForestColl's AllReduce linear program, extended with multicast and load-reduce, gives the textbook times on one server and ForestColl's own result on two servers.
 - **One server: NCCL's two-shot schedule is optimal** under the model, even when every team size and unicast mixing are allowed. On this machine this agrees with measurement: the model's 275.1 GB/s against 276.2 GB/s measured for NCCL's AllReduce on symmetric memory.
-- **Several servers: the model predicts a gain over ForestColl when NVLink is the bottleneck.** For H100 servers as sold, with 400 Gb/s NICs, and with costs measured on this server, the predicted best schedule is 1.29 times as fast as ForestColl's best schedule on 2 servers, 1.15 times on 4 and no faster on 8, where the NICs are the bottleneck. With links counted at their full rating the factor is 1.42 on 2 servers, and about 1.9 for NVL72-sized domains. NICs of 800 Gb/s per GPU were also computed to show the trend with the ratio of NIC to NVLink bandwidth; that is not a real H100 configuration. **These are predictions; they are not checked on hardware.**
-- **ForestColl's trees with in-switch pruning would recover none of this gain** at ForestColl's own tree count (computed from ForestColl's actual trees under the model). Pruning never helps unless the reduce and broadcast phases overlap.
+- **Several servers: the model predicts a gain over ForestColl when NVLink is the bottleneck.** For H100 servers as sold, with 400 Gb/s NICs, and with costs measured on this server, the predicted best schedule is 1.29 times as fast as ForestColl without pruning on 2 servers, 1.15 times on 4 and no faster on 8, where the NICs are the bottleneck. Against ForestColl with pruning the gain can be much smaller (next point). With links counted at their full rating the factor is 1.42 on 2 servers, and about 1.9 for NVL72-sized domains. NICs of 800 Gb/s per GPU were also computed to show the trend with the ratio of NIC to NVLink bandwidth; that is not a real H100 configuration. **These are predictions; they are not checked on hardware.**
+- **ForestColl with pruning recovers none to all of this gain, depending on the number of trees per root.** If the number is chosen before pruning, as the paper does, pruning brings almost nothing on equal servers, and the gain stays at 1.29 on 2 servers and 1.14 on 4. If the number is chosen after pruning, which the paper does not describe, one tree per root is best: the gain falls to 1.04 on 2 servers and to none on 4 (400 Gb/s NICs, measured costs). With 800 Gb/s NICs it stays at 1.24 to 1.28.
 - **The hand-designed hierarchical schedule** (two-shot in each server, an AllReduce across servers per GPU index) **is predicted optimal or within 3% of optimal for H100 servers with 400 Gb/s NICs**, and within 2–5% for NVL72-sized domains. It falls behind by more only at ratios of NIC to NVLink bandwidth that today's hardware does not have.
-- **Column generation builds the optimal schedule** for every system tried, with one to three tree shapes per root. On two-level systems the optimum has a closed form with a proof sketch: multimem changes one coefficient, from 2(n − 1) to n + 1 NVLink port uses per domain.
+- **Column generation builds the optimal schedule** for every system tried except one, where the run stopped 1% above the bound (8 + 6 GPUs at b = 100). On equal servers one to three tree shapes per root are enough. On two-level systems the optimum has a closed form with a proof sketch: multimem changes one coefficient, from 2(n − 1) to n + 1 NVLink port uses per domain.
 - **How far to trust these predictions.** The two parts of the cost model that hardware tests showed to be wrong (plain NVLink traffic next to multimem, and a GPU in several teams) are not used by the predicted optimal schedules. What the predictions rest on is unmeasured: NIC efficiency, and multimem keeping its speed next to busy NICs. The gain over ForestColl is insensitive to the first and disappears if multimem becomes about 35–40% slower than measured on one server (section [Where the cost model holds](#where-the-cost-model-holds-where-it-is-wrong-and-what-gain-to-expect)).
 - **The model's bound is not exact in general.** A 5-node counterexample shows that for arbitrary multicast teams the program can overstate throughput, but no gap appeared for domain-wide teams in 300 non-trivial random instances.
 
@@ -30,13 +30,14 @@
 | ρ | n·b/B: one domain's total NIC bandwidth against one GPU's NVLink bandwidth | |
 | Program | The linear program described in [How the model works](#how-the-model-works) | |
 | Predicted algBW | AllReduce payload bytes per GPU ÷ time, in GB/s, as computed by the program | M1 |
-| ForestColl's optimum | The program without multicast and load-reduce, which equals ForestColl's own optimum (checked below) | M1 |
+| ForestColl | Baseline 1: the main method of the ForestColl paper, without joint planning. On equal servers the program without multimem gives the same speed, so one number stands for both baselines ([checked](#the-two-baselines-and-what-is-new-here)) | M1 |
+| ForestColl + Joint Planning | Baseline 2: the program without multicast and load-reduce, which is the linear program of the paper's Appendix G. It differs from ForestColl only on some unequal systems | M1 |
 | Two-shot | The usual way to do an AllReduce with multimem inside one domain, in two steps ("shots") per chunk of data: first every GPU issues a load-reduce for its own slice and gets the finished sum of that slice; then every GPU issues a multicast store that writes its finished slice to all GPUs. The name comes from PyTorch's symmetric-memory code. NCCL has two multimem implementations of AllReduce: the older one, selected with `NCCL_ALGO=NVLS`, works on ordinary buffers and measured 270.3 GB/s on 8 GPUs of this server; the newer one runs when the buffers are registered as symmetric memory, its kernel is named `RSxLDMC_AGxSTMC` (reduce-scatter by load-reduce, allgather by multicast store), and it measured 276.2 GB/s. "NCCL's two-shot" in this report means the second one ([source](../../../nccl/experiments/h100-scale/allreduce/scalability/gpu_count_scaling/README.md) in `~/nccl/experiments`) | |
 | Kernel | A program that runs on the GPU; here, the GPU code that issues the operations of a schedule | |
 | H100 behaviour | On H100 the GPU that issues a multicast store must itself be in the team, so the switch also sends the write back to the sender, whose incoming port is loaded although it already has the data; a load-reduce likewise reads the sender's own memory through the switch. Measured in [plan 02](../multicast_teams/README.md): leaving the sender out makes the operation fail | |
 | Hypothetical switch that skips the sender | A comparison case only, not real hardware: a multicast store that reaches just the other GPUs and a load-reduce that reads just the other GPUs. It shows how much the H100 behaviour costs | |
 | Multimem-aware optimum | The program with multicast and load-reduce as H100 behaves | M1 |
-| Gain | Ratio of two predicted rates, for example multimem-aware optimum ÷ ForestColl's optimum | M2 |
+| Gain | Ratio of two predicted rates, for example multimem-aware optimum ÷ ForestColl | M2 |
 | Hierarchical schedule | Three pipelined stages. (1) Reduce-scatter inside each domain with load-reduce: GPU i ends with its domain's sum of slice i (1/n of the buffer). (2) For each GPU index i, an AllReduce of slice i among the m same-index GPUs of the m domains over their NICs, with the addition done locally on the GPUs; this is n independent AllReduces of m GPUs each. (3) Allgather inside each domain with multicast. Predicted speed = the smaller of B ÷ (1 + 1/n) and m·n·b ÷ (2(m − 1)): the first is stages 1 and 3 on NVLink (two-shot), the second is stage 2 on the NICs (the best AllReduce among m GPUs on 1/n of the buffer) | |
 | Constructed ÷ bound | Time of a concrete set of trees (computed from their port loads) ÷ the program's optimum | M3 |
 | Idealized costs | Every byte of data costs one byte on each port it uses; links deliver their full rating | |
@@ -112,7 +113,47 @@ The repository's implementation is one Python file, [`pipeline_allgather.py`](..
 | 3. Pack the trees | `BranchingGenerator.generate` (paper: Algorithm 4) | Every root starts with one tree of multiplicity k that contains only the root. Trees grow edge by edge. For a candidate edge, `test_edge` computes with one max-flow how many of the tree's k copies can take that edge without making any other tree impossible to finish; if only some can, the tree is split in two |
 | 4. Map back and check | `mapBackSwitchNodes`, checks in `optimal_pipeline_spanning_trees` | Turns the direct edges back into physical paths through switches, verifies every tree and the load on every link |
 
-The result is a set of broadcast trees for AllGather. ForestColl uses the same trees reversed for ReduceScatter, and both in sequence for AllReduce. The paper's Appendix G gives a linear program for AllReduce on general topologies; that program is described in the paper but is not in the released code.
+The result is a set of broadcast trees for AllGather. ForestColl uses the same trees reversed for ReduceScatter, and combines both for AllReduce: each root passes a chunk on as soon as it is reduced (`to_xml.py`). The two sets of trees are not chosen together. The paper's Appendix G gives a linear program for AllReduce on general topologies; that program is described in the paper but is not in the released code.
+
+### The two baselines, and what is new here
+
+This report compares against two baselines. Both come from the ForestColl paper, and neither uses multimem while choosing trees.
+
+| Name | What it does | Source |
+|---|---|---|
+| **ForestColl** | Finds the best AllGather trees and reverses them for ReduceScatter. AllReduce runs both, so its speed is half of the best AllGather speed | Main method of the paper, and the released code |
+| **ForestColl + Joint Planning** | Chooses the ReduceScatter trees and the AllGather trees of an AllReduce together, so that they share the links better | Linear program in Appendix G of the paper; not in the released code |
+
+**The paper describes more than the released code contains:**
+
+| Step | In the paper | In the released Python code | In the released Java code | Used in this study |
+|---|---|---|---|---|
+| Best AllGather speed, removal of switches, building trees | Main method (sections 5.2 to 5.4) | Yes, `pipeline_allgather.py` | Yes, a parallel version of the same steps | The Python code, unmodified |
+| Fixed number of trees per root | Section 5.5 | Yes, `fixed_K` | Yes for the speed, `search_fixed_k` | The Python code, unmodified |
+| AllReduce from the AllGather trees and the same trees reversed | Section 5.7 | Yes, `to_xml.py`: each root passes a chunk on as soon as it is reduced, so both halves overlap | No | Speed computed as half of the AllGather speed |
+| Joint planning of both halves | Appendix G, as a way to find the best speed and to check the main method | No | No | Own code: `hyperarc_lp.py`, `general_lp.py` without multimem |
+| Pruning for in-switch multicast and reduction | Section 5.6, after the trees are built | No | No | Own code: `run_pruning.py`, on trees from the released code |
+
+Overlap is not the difference between the two baselines: both overlap the two halves. The difference is which trees are chosen. Overlapping ForestColl's own trees does not make them faster on any unequal system of this report; choosing the trees again does.
+
+**Our Python programs are a new implementation, not a modified copy of the released code.** The only exception is the greedy construction (`hyper_trees.py`), a modified copy of ForestColl's tree building. The new programs differ in three ways:
+
+- *Method.* ForestColl finds the speed by a binary search with max-flow tests. Our program writes the same flow condition as one linear program.
+- *Limits.* ForestColl limits every link. Our program limits every GPU port, because a multicast uses several ports at once. Without multimem the two are the same.
+- *Result.* The program gives a speed, not trees. The trees come from column generation, not from ForestColl's tree building.
+
+**Check against the released code.** Without multimem, the program's AllGather speed equals that of ForestColl's unmodified binary search on 30 systems with equal servers ([`run_baseline_check.py`](run_baseline_check.py)) and 11 in the unequal-system sweep ([`run_unequal.py`](run_unequal.py)). On equal servers both baselines also have the same AllReduce speed. Sections about equal servers therefore show one number, called "ForestColl". The section about unequal servers shows both.
+
+**ForestColl + pruning** is a third comparison, in its own [section](#forestcolls-trees-with-in-switch-pruning). It is the part of ForestColl that does use multimem, but only after the trees are chosen.
+
+| Part | From ForestColl | Added by this study |
+|---|---|---|
+| Schedule as a set of trees; best AllGather speed; building the trees | Yes | |
+| Choosing the trees of both halves of an AllReduce together | Yes, Appendix G | Code for it |
+| In-switch multicast and reduction | Only after the trees are chosen (section 5.6) | Options while the trees are chosen; code for the paper's pruning |
+| Limit per GPU port, the rule that the issuer is in its own team, measured packet costs | | Yes |
+| Building schedules that reach the speed of the joint program | Approximately, by rounding (Appendix G) | Column generation |
+| Tree packing with multicast (greedy), closed formula, counterexample to exactness | | Yes |
 
 ### Why multicast does not fit
 
@@ -275,18 +316,18 @@ It also asks for which hardware (NIC speed, number of servers, domain size) each
 ### Method
 
 1. For each system, build the arc list: NVLink unicast between every pair in a domain; NIC unicast between every pair of GPUs (non-blocking network) or only between GPUs with the same index in different domains (rail-only); one multicast and one load-reduce per GPU over the rest of its domain.
-2. Solve the program three times: without multicast and load-reduce (ForestColl's optimum), with them as H100 behaves, and with them on the hypothetical switch that skips the sender.
+2. Solve the program three times: without multicast and load-reduce (ForestColl), with them as H100 behaves, and with them on the hypothetical switch that skips the sender.
 3. Compute the hierarchical schedule's predicted speed as the smaller of two limits: B ÷ (1 + 1/n), which is two-shot inside a domain (stages 1 and 3), and m·n·b ÷ (2(m − 1)), which is stage 2: n independent AllReduces, one per GPU index, each among the m same-index GPUs over their NICs on 1/n of the buffer. The local addition of the received partial sums uses no port and has no term.
 4. Report the predicted AllReduce speed (algBW) of each schedule, and the gains as ratios of speeds.
 5. Rail-only and non-blocking networks gave identical results in every case, so the tables show the non-blocking network.
 
 ### Results
 
-![Predicted speed of the multimem-aware optimum relative to ForestColl's optimum (top) and to the hierarchical schedule (bottom), against the ratio of NIC to NVLink bandwidth](results/2026-12-04/figures/regime_map.png)
+![Predicted speed of the multimem-aware optimum relative to ForestColl (top) and to the hierarchical schedule (bottom), against the ratio of NIC to NVLink bandwidth](results/2026-12-04/figures/regime_map.png)
 
 Predicted AllReduce algBW (GB/s), idealized links:
 
-| Domains | m | b (GB/s) | ρ | ForestColl's optimum | Hierarchical schedule | Multimem-aware optimum | Gain over ForestColl | Gain over hierarchical |
+| Domains | m | b (GB/s) | ρ | ForestColl | Hierarchical schedule | Multimem-aware optimum | Gain over ForestColl | Gain over hierarchical |
 |---|---|---|---|---|---|---|---|---|
 | H100 server | 2 | 25 | 0.42 | 200.0 | 200.0 | 200.0 | 1.000 | 1.000 |
 | H100 server | 2 | 50 | 0.84 | 281.6 | 400.0 | 400.0 | 1.420 | 1.000 |
@@ -303,7 +344,7 @@ A switch that did not send each write back to its sender, which H100 does not al
 ### Interpretation
 
 - **Where the NICs are the bottleneck, all three schedules are equally fast**: 2 servers with b = 25, 4 and 8 servers with b = 50. Multimem cannot help there.
-- **Where NVLink is the bottleneck, the multimem-aware optimum is 1.42–1.46 times as fast as ForestColl's optimum** on H100 servers (2 servers with b = 50; 2, 4 and 8 servers with b = 100) and about 1.9 times on NVL72-sized domains.
+- **Where NVLink is the bottleneck, the multimem-aware optimum is 1.42–1.46 times as fast as ForestColl** on H100 servers (2 servers with b = 50; 2, 4 and 8 servers with b = 100) and about 1.9 times on NVL72-sized domains.
 - **The hierarchical schedule equals the optimum at b = 50 and is 1–6% behind at b = 100.** Of these, only b = 50 (400 Gb/s per GPU) is a real H100 configuration.
 - **The map shows the general pattern**: the gain over ForestColl is zero below a threshold ratio, peaks near a ratio of 1 (1.16 for n = 4, 1.5 for n = 8, 1.72 for n = 16, 1.85 for n = 32), then declines slowly; more domains push the threshold up, because the NICs stay the bottleneck longer. The gain over the hierarchical schedule grows with the ratio but shrinks with the domain size.
 - **Only two regions of the map correspond to hardware that exists**: H100 servers with 400 Gb/s NICs (n = 8, ratio 0.84, dashed line), where the hierarchical schedule is already optimal, and NVL72-sized domains with 400 or 800 Gb/s NICs (n = 72, ratio 4 to 8; the n = 32 panel is the closest one drawn), where the gain over ForestColl is about 1.9 and the gain over the hierarchical schedule is 2–5%. The large gains over the hierarchical schedule in the lower left panels (small domains at high ratios) would need NICs far faster than NVLink allows today.
@@ -352,7 +393,7 @@ The speed of a collective is 420 GB/s divided by its larger direction. For the t
 
 When every GPU issues one multicast store and one load-reduce of S/N bytes on the same team, each GPU is charged the first kind once and the second kind N times, which gives back the AllReduce row of the table exactly. A plain NVLink transfer is charged 1.14 at both ends, and a NIC transfer 1 at both ends. The program's limit for each NVLink port direction is: the sum of these charges over all operations of all trees ≤ 420 GB/s.
 
-**3. Predictions.** For each system the program is solved without multimem (ForestColl's optimum) and with multimem as H100 behaves. The hierarchical schedule's speed is the smaller of the one-server optimum under the same costs and the NIC limit m·n·b ÷ (2(m − 1)).
+**3. Predictions.** For each system the program is solved without multimem (ForestColl) and with multimem as H100 behaves. The hierarchical schedule's speed is the smaller of the one-server optimum under the same costs and the NIC limit m·n·b ÷ (2(m − 1)).
 
 **4. Check against a known weakness.** [Plan 02](../multicast_teams/README.md) found that plain NVLink stores mixed with load-reduce run far below this cost model. The program is therefore solved again with plain NVLink transfers forbidden, to see whether the predictions rely on that mix.
 
@@ -360,11 +401,11 @@ Run on 2026-12-09, 18:10 UTC, CPU only. An earlier run of this section (2026-12-
 
 ### Results
 
-![Predicted AllReduce speed for ForestColl's optimum, the hierarchical schedule and the multimem-aware optimum, measured costs](results/2026-12-09/figures/measured_cost.png)
+![Predicted AllReduce speed for ForestColl, the hierarchical schedule and the multimem-aware optimum, measured costs](results/2026-12-09/figures/measured_cost.png)
 
 Predicted AllReduce algBW (GB/s):
 
-| H100 servers | NIC per GPU | Exists today | ForestColl's optimum | Hierarchical schedule | Multimem-aware optimum | Same without plain NVLink transfers | Gain over ForestColl | Gain over hierarchical |
+| H100 servers | NIC per GPU | Exists today | ForestColl | Hierarchical schedule | Multimem-aware optimum | Same without plain NVLink transfers | Gain over ForestColl | Gain over hierarchical |
 |---|---|---|---|---|---|---|---|---|
 | 2 | 400 Gb/s | yes | 221.0 | 278.1 | 285.9 | 284.0 | 1.29 | 1.03 |
 | 2 | 800 Gb/s | not with H100 | 245.6 | 278.1 | 314.1 | 314.1 | 1.28 | 1.13 |
@@ -383,8 +424,8 @@ One server, for reference: the program's optimum is 278.1 GB/s on 8 GPUs (pure t
 | Multimem-aware optimum | 400 Gb/s | measured | 87.9% hierarchical (out 4.25, in 18.14, NIC 1); 8.0% plain NVLink stores in both servers (out 15.96, in 15.96, NIC 1); 4.1% NIC transfers only (NIC 15) | 100% hierarchical (out 18.50, in 6.28, NIC 1) | 420 of 420 / 420 of 420 / 46 of 46 | 285.9 |
 | Multimem-aware optimum | 800 Gb/s | idealized | 94.4% hierarchical; 5.6% NIC only | 94.4% hierarchical; 5.6% NIC only | 478 of 478 / 478 of 478 / 100 of 100 | 449.9 |
 | Multimem-aware optimum | 800 Gb/s | measured | 84.6% hierarchical; 15.4% NIC only | 96.2% hierarchical; 3.8% NIC only | 420 of 420 / 420 of 420 / 92 of 92 | 314.1 |
-| ForestColl's optimum | 800 Gb/s | idealized | 54.4% plain NVLink in both servers (out 14, in 14, NIC 1); 45.6% plain NVLink in the root's server and NIC to each GPU of the other (out 7, in 7, NIC 8) | 100% plain NVLink in both servers | 478 of 478 / 478 of 478 / 100 of 100 | 308.3 |
-| ForestColl's optimum | 800 Gb/s | measured | 71.5% plain NVLink in both servers (out 15.96, in 15.96, NIC 1); 28.5% NIC only (NIC 15) | 100% plain NVLink in both servers | 420 of 420 / 420 of 420 / 92 of 92 | 245.6 |
+| ForestColl | 800 Gb/s | idealized | 54.4% plain NVLink in both servers (out 14, in 14, NIC 1); 45.6% plain NVLink in the root's server and NIC to each GPU of the other (out 7, in 7, NIC 8) | 100% plain NVLink in both servers | 478 of 478 / 478 of 478 / 100 of 100 | 308.3 |
+| ForestColl | 800 Gb/s | measured | 71.5% plain NVLink in both servers (out 15.96, in 15.96, NIC 1); 28.5% NIC only (NIC 15) | 100% plain NVLink in both servers | 420 of 420 / 420 of 420 / 92 of 92 | 245.6 |
 
 **How the tree of NIC transfers only is executed** (broadcast tree 3 of the multimem-aware optimum with 400 Gb/s NICs; it carries 4.1% of each root's slice). It is an ordinary relay over the scale-out network, with no multimem and no NVLink. For the root GPU 0 of server A (A0), the stored tree is, step by step:
 
@@ -403,7 +444,7 @@ A GPU can forward only data it has received, which gives the order of the steps.
 ### Interpretation
 
 - **The cost model reproduces the one-server measurements**: two-shot 275.1 GB/s predicted against 276.2 measured on 8 GPUs, 251.9 against 251.9 on 4 GPUs, and plain transfers 210.5 against 207.7. The parameters, measured on 4 GPUs, also give the packet counts measured on 8 GPUs.
-- **For H100 servers as they exist, with 400 Gb/s NICs, the predicted gain over ForestColl's optimum is 1.29 on 2 servers, 1.15 on 4 and none on 8**, where the NICs are the bottleneck. With idealized costs the gain on 2 servers was 1.42; multimem's control packets cost part of it.
+- **For H100 servers as they exist, with 400 Gb/s NICs, the predicted gain over ForestColl without pruning is 1.29 on 2 servers, 1.15 on 4 and none on 8**, where the NICs are the bottleneck. The section on [pruning](#forestcolls-trees-with-in-switch-pruning) gives the gain over pruned trees, which can be much smaller. With idealized costs the gain on 2 servers was 1.42; multimem's control packets cost part of it.
 - **The gain over the hand-designed hierarchical schedule is at most 3% for those systems.** At twice the NIC speed, which H100 does not have, it would be 7–13%.
 - **Why the trees change, 1: NVLink becomes the scarce port.** With idealized costs the hierarchical tree pair puts 18 bytes on each NVLink direction per data byte, against a ceiling of 478. With measured costs it puts 22.75 on the outgoing and 24.42 on the incoming direction, against a ceiling of 420. NVLink can therefore carry 35% less data through these trees (478 ÷ 18 = 26.6 against 420 ÷ 24.42 = 17.2 GB/s per root), while a NIC loses only 8% (the assumed 92%). The optimum answers by moving data from NVLink to the NICs: with 800 Gb/s NICs the share on trees of NIC transfers only grows from 5.6% to 15.4% of the broadcast data. With 400 Gb/s NICs the idealized system is limited by the NICs alone (NVLink at 450 of 478) and needs one tree; under measured costs NVLink is full too, and the optimum starts to mix trees.
 - **Why the trees change, 2: the two directions of a port are no longer loaded equally.** With idealized costs a broadcast tree (out 2, in 16) and a reduction tree (out 16, in 2) are mirror images, so the two directions fill up together and the same split serves both. With measured costs the broadcast tree costs out 4.25 and in 18.14, and the reduction tree out 18.50 and in 6.28: write responses and read requests add to the direction that carries no data. The incoming direction is now the fuller one (24.42 against 22.75), and the broadcast tree is its main user. So the optimum removes mostly broadcast data from NVLink (15.4%) and little reduction data (3.8%), until outgoing and incoming are equally full (21.39 wire bytes per data byte of a root on each).
@@ -419,54 +460,65 @@ A GPU can forward only data it has received, which gives the order of the steps.
 
 ### Motivation
 
-The ForestColl paper already has an answer for switches that can compute (its section 5.6): build the trees as usual, then prune them. Where a tree sends the same data through a switch to several GPUs, keep one transfer and let the switch fan it out.
+The ForestColl paper already has an answer for switches that can compute (its section 5.6): build the trees as usual, then prune them. Where a tree sends the same data through a switch to several GPUs, keep one transfer and let the switch fan it out. The paper describes this step, but the released code does not contain it.
 
-If pruning recovered the gain predicted above, there would be no reason to put multimem into the optimization: ForestColl plus a post-processing step would be enough. This is the central question of the whole study, so it is tested with ForestColl's actual trees, not with an idealized version of them.
+If pruning recovered the gain predicted above, there would be no reason to put multimem into the optimization: ForestColl plus a post-processing step would be enough. This is the central question of the whole study, so it is tested with ForestColl's actual trees.
+
+The answer can depend on how many trees per root ForestColl builds. The paper says that when the best number is too large, it tries numbers below 10 and keeps the fastest. A comparison with only one number could make ForestColl look weaker than it is.
 
 ### Setup
 
 | Setting | Value |
 |---|---|
-| Kind of result | **Computed**: ForestColl's actual trees, evaluated under the idealized cost model |
-| **Controlled independent variable** | **Phase arrangement: sequential or overlapped; what the switch does when pruning: an ideal fan-out to the tree's next GPUs only, or H100 behaviour (the whole server, sender included)** |
-| Systems | 1, 2, 4 H100 servers, b = 25–100 GB/s |
-| Trees | ForestColl's `optimal_pipeline_spanning_trees`: one tree per root (`fixed_K=1`) and ForestColl's optimal count (88 and 289 trees per root on 2 servers) |
-| Scripts | [`forestcoll_prune.py`](forestcoll_prune.py), [`run_prune_grid.sh`](run_prune_grid.sh) |
+| Kind of result | **Computed**: ForestColl's actual trees, evaluated in the port-cost model |
+| **Controlled independent variable 1** | **Trees per root: 1 to 10, and the number ForestColl's search finds** |
+| **Controlled independent variable 2** | **Pruning: none; as in section 5.6 of the paper; a stronger version that is not in the paper** |
+| Systems | 2 and 4 H100 servers; 8 + 7, 8 + 6 and 8 + 4 GPUs; NICs of 400 and 800 Gb/s per GPU (800 Gb/s does not exist for H100) |
+| Costs | Equal servers: idealized (b = 50, 100) and measured (b = 46, 92). Unequal servers: idealized only |
+| Both halves of the AllReduce | Run at the same time, so their loads add up on every port |
+| Scripts | [`run_pruning.py`](run_pruning.py), [`summarize_pruning.py`](summarize_pruning.py) |
 
 ### Method
 
-1. Build the system as a networkx graph in ForestColl's format (as in the first section) and run ForestColl's unmodified `optimal_pipeline_spanning_trees`. It returns, for every root, its trees as lists of physical paths (for example GPU → NVSwitch → GPU, or GPU → IB → GPU) and how many of the root's K trees each one stands for.
-2. Count port loads without pruning: every edge on every path of a tree carries that tree's share of the data (its count ÷ (K·N) of the payload). This is ForestColl's AllGather; the reduce-scatter uses the same trees reversed.
-3. Prune at every NVSwitch, per tree, as ForestColl's section 5.6 describes. A broadcast tree keeps only one transfer into the switch, and the switch forwards it. Two rules for what the switch forwards to:
-   - *ideal*: the tree's own next GPUs only;
-   - *H100*: every GPU of the domain, the sender included, as measured in plan 02.
-   Reduction trees mirror this with load-reduce.
-4. Compute the AllReduce time two ways:
-   - *phases one after the other*: (largest port load ÷ capacity) for the reduce-scatter, plus the same for the allgather;
-   - *phases overlapped*: add both phases' loads on each port before dividing.
-5. Compare with the multimem-aware optimum of the same system.
+1. Give each system to ForestColl's unmodified `optimal_pipeline_spanning_trees` with a fixed number of trees per root, or with its own search. With measured costs, the NVLink capacity is 420 ÷ 1.14, because a plain transfer costs 1.14 wire bytes per byte.
+2. Prune each tree as the paper describes. Where a tree sends through one NVSwitch more than once, replace these transfers by one multicast store. On H100 it writes the whole server, the sender included. A single transfer through a switch stays a plain transfer.
+3. Reverse the trees for ReduceScatter, with load-reduce in place of multicast. Add up the wire bytes of both halves on every port. The busiest port gives the speed. The script also checks that every tree still reaches every GPU.
+4. Choose the number of trees per root in two ways. *Before pruning*: the number below 10 whose unpruned trees are fastest, as the paper does. *After pruning*: the number, out of all tried, that is fastest once pruned. The second way is better for ForestColl, but it is not in the paper.
+5. The stronger version of pruning also removes every NIC transfer into a server that a multicast of the same tree already writes.
+
+ForestColl's trees could depend on Python's hash seed. Three seeds gave the same speeds on 2 equal servers; the other systems were run with one seed.
 
 ### Results
 
-![ForestColl's trees with pruning against the multimem-aware optimum](results/2026-12-04/figures/prune.png)
+![ForestColl with and without pruning, the hierarchical schedule and the multimem-aware optimum](results/2026-12-16/figures/pruning.png)
 
-Predicted AllReduce algBW (GB/s):
+Predicted AllReduce algBW (GB/s); the number of trees per root is in parentheses:
 
-| m | b | Trees per root | ForestColl's schedule | Pruned, sequential, H100 | Pruned, overlapped, ideal | Pruned, overlapped, H100 | Multimem-aware optimum | Optimum ÷ pruned-overlapped-H100 |
+| System, NIC per GPU | Costs | ForestColl | + pruning, count chosen before pruning (trees per root) | + pruning, count chosen after pruning (trees per root) | Hierarchical schedule | Multimem-aware optimum | Optimum ÷ pruned, chosen before | Optimum ÷ pruned, chosen after |
 |---|---|---|---|---|---|---|---|---|
-| 1 | — | 1 | 273.2 | 239.0 | 478.0 | 424.9 | 424.9 | 1.000 |
-| 2 | 50 | 1 | 273.2 | 239.0 | 400.0 | 400.0 | 400.0 | 1.000 |
-| 2 | 50 | 88 (ForestColl's optimum) | 281.6 | 239.0 | 281.6 | 281.6 | 400.0 | 1.420 |
-| 2 | 100 | 1 | 294.1 | 239.0 | 400.0 | 400.0 | 449.9 | 1.125 |
-| 2 | 100 | 289 (ForestColl's optimum) | 308.3 | 239.0 | 308.3 | 308.3 | 449.9 | 1.459 |
-| 4 | 100 | 1 | 294.1 | 239.0 | 320.0 | 320.0 | 435.4 | 1.361 |
-| 2, 4 | 25 | 1 | 200.0, 133.3 | same | same | same | same | 1.000 |
+| 8 + 8 GPUs, 400 Gb/s | measured | 221.0 | 220.8 (3) | 275.1 (1) | 278.1 | 285.9 | 1.29 | 1.04 |
+| 8 + 8 GPUs, 800 Gb/s | measured | 245.6 | 245.3 (1) | 245.6 (729) | 278.1 | 314.1 | 1.28 | 1.28 |
+| 8 + 8 + 8 + 8 GPUs, 400 Gb/s | measured | 213.9 | 214.7 (7) | 245.3 (1) | 245.3 | 245.3 | 1.14 | 1.00 |
+| 8 + 8 + 8 + 8 GPUs, 800 Gb/s | measured | 237.6 | 237.4 (5) | 245.3 (1) | 278.1 | 304.0 | 1.28 | 1.24 |
+| 8 + 8 GPUs, 400 Gb/s | idealized | 281.6 | 285.7 (5) | 400.0 (1) | 400.0 | 400.0 | 1.40 | 1.00 |
+| 8 + 8 GPUs, 800 Gb/s | idealized | 308.3 | 307.7 (5) | 400.0 (1) | 424.9 | 449.9 | 1.46 | 1.12 |
+| 8 + 7 GPUs, 400 Gb/s | idealized | 282.9 | 291.7 (7) | 312.5 (5) | — | 350.0 | 1.20 | 1.12 |
+| 8 + 7 GPUs, 800 Gb/s | idealized | 309.6 | 312.5 (5) | 375.0 (1) | — | 445.3 | 1.42 | 1.19 |
+| 8 + 6 GPUs, 400 Gb/s | idealized | 262.5 | 262.5 (3) | 262.5 (3) | — | 300.0 | 1.14 | 1.14 |
+| 8 + 6 GPUs, 800 Gb/s | idealized | 311.2 | 311.1 (4) | 350.0 (1) | — | 440.2 | 1.41 | 1.26 |
+| 8 + 4 GPUs, 400 Gb/s | idealized | 150.0 | 150.0 (1) | 150.0 (1) | — | 200.0 | 1.33 | 1.33 |
+| 8 + 4 GPUs, 800 Gb/s | idealized | 300.0 | 300.0 (1) | 300.0 (1) | — | 386.8 | 1.29 | 1.29 |
+| 8 + 8 + 8 + 8 GPUs, 400 Gb/s | idealized | 266.7 | 266.7 (1) | 266.7 (1) | 266.7 | 266.7 | 1.00 | 1.00 |
+| 8 + 8 + 8 + 8 GPUs, 800 Gb/s | idealized | 298.3 | 300.0 (3) | 320.0 (1) | 424.9 | 435.4 | 1.45 | 1.36 |
 
 ### Interpretation
 
-- **Pruning alone never makes the schedule faster.** With phases one after the other, pruned trees are as fast as ForestColl's (ideal) or slower (H100, because every multicast also reaches the sender and every domain member). Pruning removes bytes only from the port direction a phase does not saturate; the gain needs the two phases to overlap.
-- **With ForestColl's optimal trees the whole gain is lost** (1.42 and 1.46 short of the optimum): those trees balance load across NVLink and NIC, so after pruning the NIC is still the bottleneck at the same level.
-- **With one tree per root the result swings** from optimal to 1.36 short, depending on the system. Tree-then-prune is not a reliable way to use multimem.
+- **Pruned ForestColl can come close to the optimum on real H100 servers.** With 400 Gb/s NICs and measured costs, one tree per root plus pruning reaches 275.1 GB/s on 2 servers, against 285.9 for the optimum (1.04), and equals the optimum on 4 servers (245.3). Against this schedule, most of the gain over unpruned ForestColl (1.29 and 1.15) disappears.
+- **The paper's own way of choosing the number of trees does not find that schedule.** It picks the number that is fastest before pruning: 3 trees per root on 2 servers and 7 on 4. After pruning these reach 220.8 and 214.7 GB/s, so the gain stays at 1.29 and 1.14. On 2 servers one tree per root is the slowest choice before pruning and the fastest after it.
+- **Why more trees per root make pruning useless.** ForestColl adds trees to use spare NIC bandwidth, so that NVLink and NICs are full at the same time. Pruning then frees NVLink only. The NICs stay full, and the speed does not change. With one tree per root, some NIC bandwidth is left, and pruning helps.
+- **Whether one tree per root works depends on the system.** It equals the optimum with 400 Gb/s NICs and idealized costs. With 800 Gb/s NICs, or on unequal servers, the optimum is 1.12 to 1.36 times as fast as the best pruned schedule. ForestColl chooses the trees without knowing about multimem, so it cannot know which shape prunes well.
+- **Stronger pruning leads to the hierarchical schedule.** On 2 equal servers, removing the extra NIC transfers leaves one NIC transfer and two multicasts per tree, which are the hierarchical schedule's trees. But the remaining transfers fall on a few NICs, so the speed improves only if they are also spread evenly. Choosing them evenly is a new optimization step, no longer only pruning.
+- **The two halves must overlap.** If the AllGather starts only after the ReduceScatter has finished, pruning never helps: on H100 the pruned schedule then falls to 239.0 GB/s with idealized costs (earlier run, [`forestcoll_prune.py`](forestcoll_prune.py)).
 
 ## Greedy construction
 
@@ -570,7 +622,9 @@ Same figure as above (blue bars).
 | Idealized | 2 servers (code for unequal systems) | 1.000000 | 99 | yes | 668 |
 | Idealized | 8 + 7 GPUs, b = 50 | 1.000000 | 64 | yes | 379 |
 | Idealized | 8 + 6 GPUs, b = 50 | 1.000000 | 46 | yes | 195 |
-| Idealized | 8 + 7 GPUs, b = 100 | 1.000000 | 75 | yes | 262 |
+| Idealized | 8 + 7 GPUs, b = 100 (2026-12-16) | 1.000000 | 99 | yes | 2998 |
+| Idealized | 8 + 4 GPUs, b = 100 (2026-12-16) | 1.000000 | 72 | yes | 1765 |
+| Idealized | 8 + 6 GPUs, b = 100 (2026-12-16) | 1.010166, stopped at the limit of 100 iterations | 100 | yes | 2862 |
 | Idealized | Server with two NIC-less GPUs + server | 1.000000 | 1 | yes | 41 |
 
 The optimal trees on 2 H100 servers ([`results/2026-12-04/colgen_trees_2_50.json`](results/2026-12-04/)):
@@ -585,7 +639,7 @@ The optimal trees on 2 H100 servers ([`results/2026-12-04/colgen_trees_2_50.json
 
 ### Interpretation
 
-- **The bound is the true optimum on every system tried**, equal and unequal domains, idealized and measured costs.
+- **The bound is the true optimum on every system where column generation finished**, equal and unequal domains, idealized and measured costs. The run for 8 + 6 GPUs at b = 100 stopped at its iteration limit with a schedule of 435.8 GB/s against a bound of 440.2 GB/s, so that bound is not confirmed.
 - **Optimal schedules are small**: one to three tree shapes per root on equal domains.
 - **The optimum sends part of the data on NIC-only trees to relieve NVLink** when NICs have spare bandwidth (5.6% of the data on 2 servers with b = 100). This is how it beats the hierarchical schedule.
 - **Cost:** pricing is an integer program; at 64 GPUs a step takes minutes. For unequal systems, tens of iterations are needed.
@@ -594,7 +648,7 @@ The optimal trees on 2 H100 servers ([`results/2026-12-04/colgen_trees_2_50.json
 
 ### Motivation
 
-The sections of this report compare schedules by their rates: ForestColl's optimum, the hierarchical schedule, the multimem-aware optimum, ForestColl's own trees before and after pruning, and the greedy construction. A rate alone does not show what a schedule does or why it is faster than another. Each schedule is a set of trees: for every root, which GPU sends to which, and where a multicast store or a load-reduce is issued. These trees are the actual output of a synthesizer, the counterpart of the spanning trees ForestColl outputs, and they are what an executor would have to turn into kernels.
+The sections of this report compare schedules by their rates: ForestColl, the hierarchical schedule, the multimem-aware optimum, ForestColl's own trees before and after pruning, and the greedy construction. A rate alone does not show what a schedule does or why it is faster than another. Each schedule is a set of trees: for every root, which GPU sends to which, and where a multicast store or a load-reduce is issued. These trees are the actual output of a synthesizer, the counterpart of the spanning trees ForestColl outputs, and they are what an executor would have to turn into kernels.
 
 A reader should be able to see these data paths for every schedule that is compared, and they should come from the stored output of the code, not from a drawing made by hand. Until this section, trees were stored for three two-server systems only, and only for the multimem-aware optimum.
 
@@ -603,7 +657,7 @@ A reader should be able to see these data paths for every schedule that is compa
 | Setting | Value |
 |---|---|
 | Kind of result | **Computed** (model output; no schedule was executed) |
-| **Controlled independent variable** | **Schedule**, per system: ForestColl's optimum; hierarchical schedule; multimem-aware optimum; ForestColl's own trees with one tree per root, before and after pruning; greedy construction |
+| **Controlled independent variable** | **Schedule**, per system: ForestColl; hierarchical schedule; multimem-aware optimum; ForestColl's own trees with one tree per root, before and after pruning; greedy construction |
 | Systems | One H100 server; 2 H100 servers with b = 25, 50, 100; 4 H100 servers with b = 100; 2 servers with measured costs and b = 46, 92; 2 domains of 16; one 8-GPU and one 7-GPU server; a server with two GPUs without NIC next to a full server |
 | Not included | 8 servers, and 4 servers with b = 50: the pricing program needs minutes per round there |
 | Scripts | [`run_trees.sh`](run_trees.sh), [`run_schedules.sh`](run_schedules.sh), [`colgen.py`](colgen.py) (new option `--no-multimem`), [`general_colgen.py`](general_colgen.py) (extended to record its trees), [`export_schedules.py`](export_schedules.py), [`draw_trees.py`](draw_trees.py) |
@@ -612,7 +666,7 @@ A reader should be able to see these data paths for every schedule that is compa
 
 1. 2026-12-09, 01:52–02:13 UTC, CPU only. Every schedule was written to one JSON file under `results/2026-12-09/` (`trees_*.json` and `schedules/*.json`). Stored per tree: its kind (broadcast or reduction), its share of the root's data, its plain transfers as (sender, receiver) pairs, and the GPUs that issue a multicast store or load-reduce.
 2. *Multimem-aware optimum*: column generation as in the previous section. `colgen.py` stores the trees of root (server A, GPU 0); on equal servers every other root uses the same trees shifted to its position. `general_colgen.py` stores the trees of every root.
-3. *ForestColl's optimum*: the same column generation with the multicast and load-reduce arcs removed (`colgen.py --no-multimem`). Its rate was compared with the program's value without multimem.
+3. *ForestColl*: the same column generation with the multicast and load-reduce arcs removed (`colgen.py --no-multimem`). Its rate was compared with the program's value without multimem.
 4. *Hierarchical schedule*: its trees were written down from its definition (a multicast in the root's server, one NIC transfer to the same-index GPU of every other server, a multicast there), and the rate computed from their port uses was compared with the schedule's formula.
 5. *ForestColl's own trees*: ForestColl's unmodified `optimal_pipeline_spanning_trees` with one tree per root (`fixed_K=1`), converted from its lists of physical paths. *Pruned*: the same trees with all transfers through one NVSwitch replaced by one multicast store, issued by the GPU through which the tree enters that server, as `forestcoll_prune.py` does.
 6. *Greedy construction*: the trees and multiplicities returned by `hyper_trees.py` for 2 servers with b = 100 (9 trees per root).
@@ -624,11 +678,11 @@ A reader should be able to see these data paths for every schedule that is compa
 
 How to read a figure: the black GPU is the root. In a broadcast tree the root's finished slice flows along the arrows to every GPU; in a reduction tree partial sums flow along the arrows to the root. A blue GPU issues a multicast store (broadcast) or a load-reduce (reduction) through its server's NVSwitch. Solid blue arrows are GPUs the tree reaches that way; dashed ones are GPUs the hardware also writes to or reads from although the tree does not need them, which still costs their port. Green arcs are plain NVLink transfers and orange lines are NIC transfers.
 
-**ForestColl's optimum, 2 H100 servers, b = 100** (308.3 GB/s): two broadcast tree shapes, carrying 54.4% and 45.6% of the root's data.
+**ForestColl, 2 H100 servers, b = 100** (308.3 GB/s): two broadcast tree shapes, carrying 54.4% and 45.6% of the root's data.
 
-![ForestColl's optimum, broadcast tree 1](results/2026-12-09/figures/trees/forestcollopt_k2_n8_b100__root0_0__broadcast_1.svg)
+![ForestColl, broadcast tree 1](results/2026-12-09/figures/trees/forestcollopt_k2_n8_b100__root0_0__broadcast_1.svg)
 
-![ForestColl's optimum, broadcast tree 2](results/2026-12-09/figures/trees/forestcollopt_k2_n8_b100__root0_0__broadcast_2.svg)
+![ForestColl, broadcast tree 2](results/2026-12-09/figures/trees/forestcollopt_k2_n8_b100__root0_0__broadcast_2.svg)
 
 **Hierarchical schedule, same system** (424.9 GB/s): one tree.
 
@@ -668,30 +722,30 @@ All 268 trees of the 28 schedules are in [`results/2026-12-09/figures/trees/`](r
 
 | System | Schedule | Predicted algBW (GB/s) | Broadcast trees: shares | Reduction trees: shares | Trees stored |
 |---|---|---|---|---|---|
-| 1 H100 server | ForestColl's optimum (no multimem) | 273.1 | 100.0% | 100.0% | 2 for 1 root |
+| 1 H100 server | ForestColl (no multimem) | 273.1 | 100.0% | 100.0% | 2 for 1 root |
 | 1 H100 server | Multimem-aware optimum | 424.9 | 100.0% | 100.0% | 2 for 1 root |
 | 1 H100 server | ForestColl's own trees, one per root | 273.1 | 100.0% | as broadcast, reversed | 8 for 8 roots |
 | 1 H100 server | ForestColl's own trees, pruned (as H100 behaves) | 424.9 | 100.0% | as broadcast, reversed | 8 for 8 roots |
-| 2 H100 servers, NIC b = 25 GB/s | ForestColl's optimum (no multimem) | 200.0 | 100.0% | 100.0% | 2 for 1 root |
+| 2 H100 servers, NIC b = 25 GB/s | ForestColl (no multimem) | 200.0 | 100.0% | 100.0% | 2 for 1 root |
 | 2 H100 servers, NIC b = 25 GB/s | Hierarchical schedule | 200.0 | 100.0% | 100.0% | 2 for 1 root |
 | 2 H100 servers, NIC b = 25 GB/s | Multimem-aware optimum | 200.0 | 100.0% | 100.0% | 2 for 1 root |
-| 2 H100 servers, NIC b = 50 GB/s | ForestColl's optimum (no multimem) | 281.6 | 88.0% + 12.0% | 100.0% | 3 for 1 root |
+| 2 H100 servers, NIC b = 50 GB/s | ForestColl (no multimem) | 281.6 | 88.0% + 12.0% | 100.0% | 3 for 1 root |
 | 2 H100 servers, NIC b = 50 GB/s | Hierarchical schedule | 400.0 | 100.0% | 100.0% | 2 for 1 root |
 | 2 H100 servers, NIC b = 50 GB/s | Multimem-aware optimum | 400.0 | 100.0% | 100.0% | 2 for 1 root |
 | 2 H100 servers, NIC b = 50 GB/s | ForestColl's own trees, one per root | 273.1 | 100.0% | as broadcast, reversed | 16 for 16 roots |
 | 2 H100 servers, NIC b = 50 GB/s | ForestColl's own trees, pruned (as H100 behaves) | 400.0 | 100.0% | as broadcast, reversed | 16 for 16 roots |
-| 2 H100 servers, NIC b = 100 GB/s | ForestColl's optimum (no multimem) | 308.3 | 54.4% + 45.6% | 100.0% | 3 for 1 root |
+| 2 H100 servers, NIC b = 100 GB/s | ForestColl (no multimem) | 308.3 | 54.4% + 45.6% | 100.0% | 3 for 1 root |
 | 2 H100 servers, NIC b = 100 GB/s | Hierarchical schedule | 424.9 | 100.0% | 100.0% | 2 for 1 root |
 | 2 H100 servers, NIC b = 100 GB/s | Multimem-aware optimum | 449.9 | 94.4% + 5.6% | 94.4% + 5.6% | 4 for 1 root |
 | 2 H100 servers, NIC b = 100 GB/s | ForestColl's own trees, one per root | 294.2 | 100.0% | as broadcast, reversed | 16 for 16 roots |
 | 2 H100 servers, NIC b = 100 GB/s | ForestColl's own trees, pruned (as H100 behaves) | 400.0 | 100.0% | as broadcast, reversed | 16 for 16 roots |
 | 2 H100 servers, NIC b = 100 GB/s | Greedy construction | 449.9 | 88.9% + 11.1% | 88.9% + 11.1% | 64 for 16 roots |
-| 4 H100 servers, NIC b = 100 GB/s | ForestColl's optimum (no multimem) | 298.3 | 77.5% + 22.5% | 100.0% | 3 for 1 root |
+| 4 H100 servers, NIC b = 100 GB/s | ForestColl (no multimem) | 298.3 | 77.5% + 22.5% | 100.0% | 3 for 1 root |
 | 4 H100 servers, NIC b = 100 GB/s | Hierarchical schedule | 424.9 | 100.0% | 100.0% | 2 for 1 root |
 | 4 H100 servers, NIC b = 100 GB/s | Multimem-aware optimum | 435.4 | 97.6% + 2.4% | 97.6% + 2.4% | 4 for 1 root |
-| 2 H100 servers, measured costs, NIC 400 Gb/s (b = 46 GB/s) | ForestColl's optimum (no multimem) | 221.0 | 90.5% + 9.5% | 100.0% | 3 for 1 root |
+| 2 H100 servers, measured costs, NIC 400 Gb/s (b = 46 GB/s) | ForestColl (no multimem) | 221.0 | 90.5% + 9.5% | 100.0% | 3 for 1 root |
 | 2 H100 servers, measured costs, NIC 400 Gb/s (b = 46 GB/s) | Multimem-aware optimum | 285.9 | 87.9% + 8.0% + 4.1% | 100.0% | 4 for 1 root |
-| 2 H100 servers, measured costs, NIC 800 Gb/s (b = 92 GB/s) | ForestColl's optimum (no multimem) | 245.6 | 71.5% + 28.5% | 100.0% | 3 for 1 root |
+| 2 H100 servers, measured costs, NIC 800 Gb/s (b = 92 GB/s) | ForestColl (no multimem) | 245.6 | 71.5% + 28.5% | 100.0% | 3 for 1 root |
 | 2 H100 servers, measured costs, NIC 800 Gb/s (b = 92 GB/s) | Multimem-aware optimum | 314.1 | 84.6% + 15.4% | 96.2% + 3.8% | 4 for 1 root |
 | 2 domains of 16 GPUs, NIC b = 100 GB/s | Multimem-aware optimum | 487.0 | 92.4% + 7.6% | 92.4% + 7.6% | 4 for 1 root |
 | One 8-GPU and one 7-GPU H100 server, NIC b = 50 GB/s | Multimem-aware optimum | 350.0 | 100.0% | 85.4% + 12.7% + 1.3% + 0.7% | 59 for 15 roots |
@@ -700,9 +754,9 @@ All 268 trees of the 28 schedules are in [`results/2026-12-09/figures/trees/`](r
 ### Interpretation
 
 - **The stored trees are the schedules that were compared**: every exported schedule has the rate reported for it in its section (for example 281.6, 400.0 and 400.0 GB/s for the three schedules on two servers with b = 50), and all 268 trees pass the check.
-- **Why ForestColl's optimum is slower.** Its two tree shapes are both expensive: one fans out with plain stores inside both servers and crosses once (14 NVLink uses and 1 NIC use per byte), the other spares the second server's NVLink by sending to each of its GPUs directly over the NICs (7 NVLink uses, 8 NIC uses). It mixes them so that NVLink and NIC fill up together: 88% and 12% at b = 50, 54% and 46% at b = 100. The multimem-aware optimum's main tree does the same job with 2 outgoing and 16 incoming NVLink uses and 1 NIC use.
+- **Why ForestColl is slower.** Its two tree shapes are both expensive: one fans out with plain stores inside both servers and crosses once (14 NVLink uses and 1 NIC use per byte), the other spares the second server's NVLink by sending to each of its GPUs directly over the NICs (7 NVLink uses, 8 NIC uses). It mixes them so that NVLink and NIC fill up together: 88% and 12% at b = 50, 54% and 46% at b = 100. The multimem-aware optimum's main tree does the same job with 2 outgoing and 16 incoming NVLink uses and 1 NIC use.
 - **The hierarchical schedule is the optimum's main tree alone.** At b = 25 and 50 the two schedules are identical. At b = 100 the optimum adds a tree of NIC transfers only, which zig-zags between the servers and carries 5.6% of the data; that is where the hierarchical schedule falls behind.
-- **Why pruning does not recover the gain.** ForestColl's own tree alternates NVLink hops and NIC hops (11 NVLink uses and 4 NIC uses at b = 100). Pruning replaces the NVLink hops of each server by one multicast store but keeps all 4 NIC transfers, where the optimum's main tree needs 1; the pruned schedule reaches 400.0 GB/s against 449.9. At b = 50 ForestColl's tree happens to cross between the servers only once, so pruning turns it into the hierarchical tree and reaches the optimum. Whether pruning works depends on a shape ForestColl chose without knowing about multimem.
+- **Why pruning does not always recover the gain.** ForestColl's own tree alternates NVLink hops and NIC hops (11 NVLink uses and 4 NIC uses at b = 100). Pruning replaces the NVLink hops of each server by one multicast store but keeps all 4 NIC transfers, where the optimum's main tree needs 1; the pruned schedule reaches 400.0 GB/s against 449.9. At b = 50 ForestColl's tree happens to cross between the servers only once, so pruning turns it into the hierarchical tree and reaches the optimum. Whether pruning works depends on a shape ForestColl chose without knowing about multimem.
 - **The greedy construction finds the same main tree** (8 of every root's 9 trees) and a different second tree: a multicast in the root's server plus a direct NIC transfer to each GPU of the other server. Its schedule is 0.003% above the bound, so the optimum is not unique.
 - **On the 8 + 7 system every root has its own trees, and more than needed**: 59 trees for 15 roots, some carrying under 2% of a root's data. The solver returns one optimal mix without trying to use few trees; reducing them was not done.
 - **On the server with two GPUs without NIC, only 6 of 16 GPUs are roots** in the stored solution, because the program lets roots carry unequal shares of the buffer. A solution with equal shares has the same rate (section on heterogeneous systems).
@@ -800,7 +854,7 @@ If the condition can fail for multicasts, the program can promise a rate that no
 
 ### Interpretation
 
-- **The program is an upper bound in general.** A constructed schedule is needed before calling it the optimum (rule 3 of the series); column generation provided one in every system of this report.
+- **The program is an upper bound in general.** A constructed schedule is needed before calling it the optimum (rule 3 of the series); column generation provided one in every system where it was run, except 8 + 6 GPUs at b = 100.
 - **Conjecture:** the conditions are exact when every multicast reaches the rest of its issuer's domain. Evidence: 0 gaps in 300 random instances with cut value 2–3, against 3 of 150 for arbitrary multicasts, plus every NVLink system of this report. A reformulation that may help a proof: all of a domain's multicasts can be merged into one hub node whose in-arcs come from the domain and whose out-arcs go to it.
 
 ## Heterogeneous systems and allgather alone
@@ -819,40 +873,46 @@ A second question concerns scope. ForestColl argues that in-switch computing can
 | **Controlled independent variable** | **System**: an H100 server with an A100 server (no multimem, B = 300, b = 25), with a 4-, 6- or 7-GPU H100 server, with b = 50 and 100 on the two servers, with two NIC-less GPUs; **root shares free or equal** |
 | Also | AllGather and ReduceScatter alone on 2 servers (b = 50, 100) and 4 servers (b = 100) |
 | Costs | Idealized |
-| Scripts | [`run_hetero.py`](run_hetero.py), [`run_partial.py`](run_partial.py), [`general_lp.py`](general_lp.py); certified with [`general_colgen.py`](general_colgen.py) |
+| Scripts | [`run_unequal.py`](run_unequal.py), [`general_lp.py`](general_lp.py); certified with [`general_colgen.py`](general_colgen.py) |
 
 ### Method
 
 1. Describe each system by its domains: GPU count, B, b per GPU (0 for a NIC-less GPU), and whether multimem is available.
-2. Solve the general program (`general_lp.py`). It has one capacity per arc (no symmetry), a separate rate x_v per root (AllReduce lets roots carry unequal shares, as in ForestColl's Appendix G), and the flow condition for every target GPU. Solve without multimem, with H100 multimem, and with equal shares forced (x_v all equal).
-3. Certify selected cases with column generation for unequal systems (previous sections).
-4. AllGather and ReduceScatter alone: the symmetric program with only broadcast or only reduction trees, with and without multimem.
+2. Solve the general program (`general_lp.py`). It has one capacity per arc (no symmetry), a separate rate x_v per root (AllReduce lets roots carry unequal shares, as in ForestColl's Appendix G), and the flow condition for every target GPU. Solve without multimem (ForestColl + Joint Planning), with H100 multimem, and with equal shares forced (x_v all equal). The scale-out network joins all NICs, so two GPUs of one server may also exchange data through their NICs, as in ForestColl's own graph.
+3. Run ForestColl's unmodified `binary_search` on the same systems. Half of its AllGather speed is the baseline ForestColl. The script stops if the program's AllGather speed differs from it; it agreed on all 11 systems.
+4. Certify selected cases with column generation for unequal systems.
+5. AllGather and ReduceScatter alone: the symmetric program with only broadcast or only reduction trees, with and without multimem.
 
 ### Results
 
-![Heterogeneous systems and partial servers](results/2026-12-04/figures/hetero.png)
+![Heterogeneous systems and partial servers](results/2026-12-16/figures/hetero.png)
 
 Predicted AllReduce algBW (GB/s):
 
-| System | ForestColl's optimum | Multimem-aware optimum | Gain | Equal root shares |
-|---|---|---|---|---|
-| Two H100 servers, b = 50 | 281.6 | 400.0 | 1.420 | 400.0 |
-| H100 server + A100 server | 175.0 | 175.0 | 1.000 | 175.0 |
-| H100 server + 4-GPU H100 server | 200.0 | 200.0 | 1.000 | 200.0 |
-| H100 server + 7-GPU H100 server, b = 50 | 281.1 | 350.0 | 1.245 | 350.0 |
-| H100 servers with b = 50 and b = 100 | 281.6 | 400.0 | 1.420 | 400.0 |
-| Server with two NIC-less GPUs + server | 274.9 | 300.0 | 1.091 | 300.0 |
-| 8 + 6 GPUs, b = 50 | 276.5 | 300.0 | 1.085 | not computed |
-| 8 + 7 GPUs, b = 100 | 306.1 | 441.7 | 1.443 | not computed |
-| 8 + 6 GPUs, b = 100 | 303.6 | 432.5 | 1.425 | not computed |
-| 8 + 4 GPUs, b = 100 | 289.0 | 386.8 | 1.338 | not computed |
+| System | ForestColl | ForestColl + Joint Planning | Multimem-aware optimum | Gain over ForestColl | Gain over ForestColl + Joint Planning |
+|---|---|---|---|---|---|
+| 8 + 8 GPUs, b = 50 | 281.6 | 281.6 | 400.0 | 1.420 | 1.420 |
+| 8 + 8 GPUs, b = 100 | 308.3 | 308.3 | 449.9 | 1.459 | 1.459 |
+| 8 + 7 GPUs, b = 50 | 282.9 | 282.9 | 350.0 | 1.237 | 1.237 |
+| 8 + 6 GPUs, b = 50 | 262.5 | 282.8 | 300.0 | 1.143 | 1.061 |
+| 8 + 4 GPUs, b = 50 | 150.0 | 200.0 | 200.0 | 1.333 | 1.000 |
+| 8 + 7 GPUs, b = 100 | 309.6 | 309.6 | 445.3 | 1.438 | 1.438 |
+| 8 + 6 GPUs, b = 100 | 311.2 | 311.2 | 440.2 | 1.414 | 1.414 |
+| 8 + 4 GPUs, b = 100 | 300.0 | 314.0 | 386.8 | 1.289 | 1.232 |
+| H100 server (b = 50) + A100 server (b = 25) | 173.3 | 175.0 | 175.0 | 1.010 | 1.000 |
+| 8 + 8 GPUs, b = 50 and b = 100 | 281.6 | 289.0 | 400.0 | 1.420 | 1.384 |
+| 8 + 8 GPUs, b = 50, two GPUs without NIC | 254.9 | 276.5 | 300.0 | 1.177 | 1.085 |
+
+Forcing equal root shares gives the same speed in every row, for both columns computed by the program.
 
 AllGather and ReduceScatter alone: identical with and without multimem in every case (for example 563.2 GB/s on 2 servers with b = 50).
 
 ### Interpretation
 
 - **Where the weaker server's NICs are the bottleneck, the predicted gain is zero**, as in the low-ρ cases with equal servers.
-- **Partial servers gain in the model**: 8 + 7 GPUs 1.245 (b = 50) and 1.443 (b = 100), both certified by column generation.
+- **Partial servers gain in the model**: over ForestColl + Joint Planning, 8 + 7 GPUs gain 1.237 (b = 50) and 1.438 (b = 100), both certified by column generation. For 8 + 6 GPUs at b = 100 the value in the table is a bound; the best schedule built so far reaches 435.8 GB/s, a gain of 1.400.
+- **Part of the gain over ForestColl alone comes from joint planning, not from multimem.** With 8 + 4 GPUs at b = 50, joint planning raises 150 to 200 GB/s and multimem adds nothing. The 4-GPU server must receive 8 of 12 slices in the AllGather but needs to send only 4. ForestColl plans the AllGather alone, so extra sending costs it nothing, and its trees fill the outgoing direction of a NIC too. The reversed trees then fill the same NIC again. Joint planning avoids the extra sending.
+- **Joint planning alone gains on 6 of the 11 systems**, by 1–33%, and nothing on the other five: 8 + 8 GPUs with equal NICs and 8 + 7 GPUs (b = 50 and 100), and 8 + 6 GPUs at b = 100.
 - **Unequal root shares never helped** here, which was one of the two reasons for ForestColl's Appendix G program.
 - **Multimem does not speed up allgather or reduce-scatter alone across servers either**, extending ForestColl's argument beyond one switch. The gain is specific to AllReduce and, by the same program, to an allgather and a reduce-scatter running at the same time (AllReduce with equal root shares, the FSDP pattern).
 
@@ -878,7 +938,7 @@ The purpose of this section is to put those findings next to the predictions: fo
 ### Method
 
 1. For each mechanism of the cost model, the measured evidence was collected from the reports of this series, and the stored trees of the predicted optimal schedules (section [The schedules as trees](#the-schedules-as-trees)) were inspected for whether they use that mechanism.
-2. 2026-12-09, 05:41 UTC, CPU only: for each value of the two variables, the program was solved without multimem (ForestColl's optimum) and with multimem as H100 behaves, and the hierarchical schedule was computed as the slower of the one-server optimum under the same costs and the NIC limit.
+2. 2026-12-09, 05:41 UTC, CPU only: for each value of the two variables, the program was solved without multimem (ForestColl) and with multimem as H100 behaves, and the hierarchical schedule was computed as the slower of the one-server optimum under the same costs and the NIC limit.
 3. The multimem penalty is applied to all nine wire costs of multicast store and load-reduce at once. It stands for any effect that would make multimem slower across servers than it was measured on one server, for example interference from NIC traffic.
 
 ### Results
@@ -889,7 +949,7 @@ The purpose of this section is to put those findings next to the predictions: fo
 |---|---|---|---|
 | A multicast store or load-reduce costs a fixed number of wire bytes per port; the sender is always a member of its team | Link counters for teams of 2, 4 and 8; leaving the sender out makes the operation fail ([plan 02](../multicast_teams/README.md)) | Holds | Yes |
 | Load-reduce and multicast store on the same whole-server team share the ports as their costs say (the two-shot pattern) | Model 275.1 GB/s against 276.2 GB/s measured for NCCL's AllReduce on symmetric memory; as separate kernels the busiest port is at 0.99–1.02 of its ceiling ([plan 06](../primitive_mixes/README.md)) | Holds within 1–2% | Yes: this is the main tree of every predicted optimum |
-| Plain NVLink transfers alone | Model 210.5 GB/s against 207.7 GB/s measured for NCCL's Ring; plain loads cost 1.25 wire bytes per byte where the model assumes 1.14 | Holds within 2% for stores, 10% optimistic for loads | Only ForestColl's optimum, the baseline, uses plain NVLink transfers |
+| Plain NVLink transfers alone | Model 210.5 GB/s against 207.7 GB/s measured for NCCL's Ring; plain loads cost 1.25 wire bytes per byte where the model assumes 1.14 | Holds within 2% for stores, 10% optimistic for loads | Only ForestColl, the baseline, uses plain NVLink transfers |
 | Plain NVLink transfers and multimem on the same GPUs share a port in proportion to their costs | Plain stores or loads get 35–96 GB/s of about 350 next to a multimem role; a hybrid AllReduce predicted 1.2–2.4% faster than two-shot was at most 0.5% faster ([plans 02](../multicast_teams/README.md), [06](../primitive_mixes/README.md)) | **Wrong** | No: forbidding plain NVLink transfers changes the predictions by at most 2 GB/s (section on measured costs) |
 | A GPU can be in several multimem teams at once at the sum of their costs | With every GPU in two different teams the busiest port carries only 79–92% of what the costs allow; a jointly planned schedule ran 15% slower than rings ([plan 04](../concurrent_groups/README.md)) | **Wrong** by 8–21% | No: every predicted optimum uses one team per server, the whole server |
 | A NIC delivers 92% of its line rate | Not measured; no NIC was used | Unknown | Yes, wherever the NICs carry data |
@@ -899,20 +959,20 @@ The purpose of this section is to put those findings next to the predictions: fo
 
 **Predicted gains, collected.** Idealized costs / measured costs; "not computed" where a case was not run.
 
-| System | NIC per GPU | Gain over ForestColl's optimum | Gain over the hierarchical schedule | Configuration exists today |
-|---|---|---|---|---|
-| 2 H100 servers | 400 Gb/s | 1.42 / 1.29 | 1.00 / 1.03 | yes |
-| 2 H100 servers | 800 Gb/s | 1.46 / 1.28 | 1.06 / 1.13 | not with H100 |
-| 4 H100 servers | 400 Gb/s | 1.00 / 1.15 | 1.00 / 1.00 | yes |
-| 4 H100 servers | 800 Gb/s | 1.46 / 1.28 | 1.02 / 1.09 | not with H100 |
-| 8 H100 servers | 400 Gb/s | 1.00 / 1.00 | 1.00 / 1.00 | yes |
-| 8 H100 servers | 800 Gb/s | 1.46 / 1.27 | 1.01 / 1.07 | not with H100 |
-| 2 NVL72-sized domains | 400, 800 Gb/s | 1.90, 1.85 / not computed | 1.02, 1.05 / not computed | yes (costs not measured) |
-| 8 + 7 GPUs | 400, 800 Gb/s | 1.25, 1.44 / not computed | no hierarchical schedule defined | 400 Gb/s: yes |
+| System | NIC per GPU | Gain over ForestColl | Gain over ForestColl + pruning, best number of trees per root | Gain over the hierarchical schedule | Configuration exists today |
+|---|---|---|---|---|---|
+| 2 H100 servers | 400 Gb/s | 1.42 / 1.29 | 1.00 / 1.04 | 1.00 / 1.03 | yes |
+| 2 H100 servers | 800 Gb/s | 1.46 / 1.28 | 1.12 / 1.28 | 1.06 / 1.13 | not with H100 |
+| 4 H100 servers | 400 Gb/s | 1.00 / 1.15 | 1.00 / 1.00 | 1.00 / 1.00 | yes |
+| 4 H100 servers | 800 Gb/s | 1.46 / 1.28 | 1.36 / 1.24 | 1.02 / 1.09 | not with H100 |
+| 8 H100 servers | 400 Gb/s | 1.00 / 1.00 | not computed | 1.00 / 1.00 | yes |
+| 8 H100 servers | 800 Gb/s | 1.46 / 1.27 | not computed | 1.01 / 1.07 | not with H100 |
+| 2 NVL72-sized domains | 400, 800 Gb/s | 1.90, 1.85 / not computed | not computed | 1.02, 1.05 / not computed | yes (costs not measured) |
+| 8 + 7 GPUs | 400, 800 Gb/s | 1.24, 1.44 / not computed | 1.12, 1.19 / not computed | no hierarchical schedule defined | 400 Gb/s: yes |
 
 For comparison, the one measured gain of the same kind: on one server, NCCL's AllReduce on symmetric memory runs at 276.2 GB/s and NCCL's Ring at 207.7 GB/s, a factor of 1.33.
 
-**Sensitivity of the gain over ForestColl's optimum** (measured costs):
+**Sensitivity of the gain over ForestColl** (measured costs):
 
 ![Predicted gain over ForestColl against NIC efficiency (left) and against a penalty on multimem (right), for 2 and 4 servers](results/2026-12-09/figures/sensitivity.png)
 
@@ -936,12 +996,12 @@ The gain over the hierarchical schedule at 92% NIC efficiency and no penalty is 
 
 - **The two parts of the cost model that are known to be wrong are not used by the predicted optimal schedules.** Those schedules consist of one whole-server team per server (the validated two-shot pattern), NIC transfers, and trees of NIC transfers only. They contain no plain NVLink transfer next to multimem and no GPU in two teams. The wrong parts matter for the other directions of this series (several groups sharing one server, hybrid schedules), not for these predictions.
 - **What the predictions do rest on is unmeasured**: how much a NIC delivers, and whether multimem keeps its speed while the NICs of the same GPUs are busy.
-- **The gain over ForestColl's optimum is not sensitive to NIC efficiency where NVLink is the bottleneck**: 1.27–1.29 for any efficiency between 60% and 100% with 800 Gb/s NICs. The systems with 400 Gb/s NICs sit at the edge of being limited by the NICs: with 2 servers the gain stays at 1.29 down to 70% and is 1.13 at 60%; with 4 servers it goes from 1.23 to 1.00 as the efficiency falls from 100% to 70%.
-- **The gain over ForestColl's optimum falls by about 4–5 points for every 5% that multimem gets slower, and is gone at a penalty of about 1.35–1.40.** For scale: the losses measured on this server when multimem meets other traffic were 8–21% (overlapping teams). A loss of that size across servers (a penalty of 1.09–1.27) would leave a gain of roughly 1.05–1.20 instead of 1.28–1.29.
-- **Expected gain for systems that exist today.** H100 servers come with 400 Gb/s NICs. There the predicted gain over ForestColl's optimum is 1.29 on 2 servers, 1.15 on 4 and none on 8, where the NICs are the bottleneck; the gain over the hand-designed hierarchical schedule is at most 3%. For NVL72-sized domains the idealized model predicts about 1.9 over ForestColl and 2–5% over the hierarchical schedule; no measured costs exist for that hardware.
+- **The gain over ForestColl is not sensitive to NIC efficiency where NVLink is the bottleneck**: 1.27–1.29 for any efficiency between 60% and 100% with 800 Gb/s NICs. The systems with 400 Gb/s NICs sit at the edge of being limited by the NICs: with 2 servers the gain stays at 1.29 down to 70% and is 1.13 at 60%; with 4 servers it goes from 1.23 to 1.00 as the efficiency falls from 100% to 70%.
+- **The gain over ForestColl falls by about 4–5 points for every 5% that multimem gets slower, and is gone at a penalty of about 1.35–1.40.** For scale: the losses measured on this server when multimem meets other traffic were 8–21% (overlapping teams). A loss of that size across servers (a penalty of 1.09–1.27) would leave a gain of roughly 1.05–1.20 instead of 1.28–1.29.
+- **Expected gain for systems that exist today.** H100 servers come with 400 Gb/s NICs. There the predicted gain over ForestColl without pruning is 1.29 on 2 servers, 1.15 on 4 and none on 8, where the NICs are the bottleneck. Over ForestColl with pruning and the best number of trees per root it is 1.04 on 2 servers and none on 4. The gain over the hand-designed hierarchical schedule is at most 3%. For NVL72-sized domains the idealized model predicts about 1.9 over ForestColl and 2–5% over the hierarchical schedule; no measured costs exist for that hardware.
 - **The gain over ForestColl is of the size of the one such gain that has been measured**, 1.33 on one server. The prediction says that the known one-server advantage of multimem carries over to several servers, which ForestColl's model cannot express.
 - **A larger gain over the hierarchical schedule, 7–13%, appears only with 800 Gb/s NICs, which H100 servers do not have.** It shows the trend with the ratio ρ and should not be read as achievable today. This part of the gain comes entirely from moving a few percent of the data onto trees of NIC transfers only, it rests on the unmeasured inputs more than the gain over ForestColl does, and it is the only part that needs a synthesizer and cannot be had from a hand-written schedule.
-- **Where the baseline may be misjudged.** Plain loads cost more than the model assumes (1.25 against 1.14 wire bytes per byte), so a real ForestColl schedule could be somewhat slower than ForestColl's optimum here, which would make the real gain larger, not smaller.
+- **Where the baseline may be misjudged.** Plain loads cost more than the model assumes (1.25 against 1.14 wire bytes per byte), so a real ForestColl schedule could be somewhat slower than the ForestColl speed computed here, which would make the real gain larger, not smaller.
 - **What would settle it**: two servers with NICs, and three measurements: the rate a NIC delivers from GPU memory; the two-shot rate while those NICs run at full rate; and the hierarchical schedule end to end.
 
 ## Session log
@@ -960,10 +1020,12 @@ The gain over the hierarchical schedule at 92% NIC efficiency and no penalty is 
 | 05:09–05:10 | Checks, partial servers and gap scans rerun to record their outputs (same seeds, same numbers) | | `checks.jsonl`, `partial.jsonl`, `gap_scan*.txt` |
 | 05:43–05:48 | Closed form under measured costs; 8-node gap scan (mostly cut value 1); scans with cut value ≥ 2 by column generation | A denser 8-node scan that listed every tree was stopped as too slow and replaced by column generation | `closed_form_measured.jsonl`, `colgen_trees_measured_2_92.json`, `gap_scan_8.json`, `gap_scan_cut_values.txt`, `gap_scan_cg.json` |
 | 2026-12-09, 01:52–02:00 | Column generation rerun for 8 systems with trees stored; all trees checked and drawn | `general_colgen.py` extended to record trees | `results/2026-12-09/trees_*.json`, `trees_index.json`, `figures/trees/` |
-| 2026-12-09, 02:07–02:13 | Trees of ForestColl's optimum, the hierarchical schedule, ForestColl's own trees before and after pruning, and the greedy construction exported, checked and drawn | One-server runs repeated with no NICs after the first gave a schedule 6.7% above the bound | `results/2026-12-09/schedules/`, `trees_index.json`, `figures/trees/` |
+| 2026-12-09, 02:07–02:13 | Trees of ForestColl, the hierarchical schedule, ForestColl's own trees before and after pruning, and the greedy construction exported, checked and drawn | One-server runs repeated with no NICs after the first gave a schedule 6.7% above the bound | `results/2026-12-09/schedules/`, `trees_index.json`, `figures/trees/` |
 | 2026-12-09, 05:41 | Sensitivity of the predicted gains to NIC efficiency and to a penalty on multimem | | `results/2026-12-09/sensitivity.jsonl`, `figures/sensitivity.png` |
 | 2026-12-09, 17:27 | Measured-cost predictions under three versions of the NVLink cost model, among them the packet cost model of `~/nccl/experiments` | | `results/2026-12-09/packet_model.jsonl` |
 | 2026-12-09, 18:10–18:12 | Measured-cost predictions, closed form, sensitivity and measured-cost trees rerun with the packet cost model as the single NVLink cost model; every 1.6 Tb/s NIC case removed from results, figures and stored trees | The 2026-12-04 measured-cost results used flat coefficients from raw counters; gains differ by at most 0.003 | `results/2026-12-09/measured_cost.jsonl`, `closed_form_measured.jsonl`, `sensitivity.jsonl`, `schedules/`, `figures/`; removed files in `removed_1p6Tb/` |
+| 2026-12-17, 02:04–02:58 | Unequal systems rerun against two baselines; both baselines checked with ForestColl's own code on 30 equal and 11 unequal systems; column generation for 8 + 7, 8 + 6 and 8 + 4 GPUs at b = 100. Run on the login node `alpha1` (x86_64, no GPU), Python 3.12.3, SciPy 1.18.1, NumPy 2.5.5, networkx 3.7 | `general_lp.py` and `general_colgen.py` had not allowed NIC transfers between GPUs of one server; fixed before these runs. The 2026-12-04 files `hetero.jsonl`, `partial.jsonl` and `general_colgen.jsonl` predate the fix. At b = 50, the column-generation schedules of 8 + 7, 8 + 6 and the server with two NIC-less GPUs stay optimal, because the bound did not change | `results/2026-12-16/` |
+| 2026-12-17, 03:15–03:49 | ForestColl with pruning, 242 runs: 14 systems, 11 numbers of trees per root, three hash seeds on 2 equal servers. Same machine and software as the row above | 8 servers left out, because the login node gives about 2 CPU cores and these cases take hours. Unlike the 2026-12-04 run, a tree's single transfer through an NVSwitch stays a plain transfer | `results/2026-12-16/pruning.jsonl`, `pruning_summary.json` |
 
 No GPU was used for any of these runs.
 
@@ -972,14 +1034,18 @@ No GPU was used for any of these runs.
 | File | What it is |
 |---|---|
 | `hyperarc_lp.py`, `general_lp.py` | Program (equal domains, any system); `COST_MODEL` selects idealized or measured costs |
-| `run_checks.py`, `run_grid.py`, `run_regime.py`, `run_measured.py`, `run_hetero.py`, `run_partial.py` | Sweeps |
-| `forestcoll_prune.py`, `run_prune_grid.sh`, `compare_prune.py` | ForestColl's trees with pruning |
+| `run_checks.py`, `run_grid.py`, `run_regime.py`, `run_measured.py`, `run_unequal.py` | Sweeps |
+| `run_baseline_check.py` | Compares both baselines with ForestColl's own code on equal servers |
+| `run_hetero.py`, `run_partial.py` | Earlier sweeps of unequal systems, replaced by `run_unequal.py` |
+| `run_pruning.py`, `summarize_pruning.py` | ForestColl's trees with pruning, 1 to 10 trees per root |
+| `forestcoll_prune.py`, `run_prune_grid.sh`, `compare_prune.py` | Earlier run of pruning with one tree per root and ForestColl's best number |
 | `hyper_trees.py`, `run_construct.sh`, `run_construct2.sh` | Greedy construction |
 | `colgen.py`, `general_colgen.py`, `run_colgen.sh` | Column generation |
 | `packing_bruteforce.py`, `fractional_check.py`, `gap_scan*.py`, `gap_scan_cg.py` | Exactness (listing all trees for small instances, column generation for larger ones) |
 | `closed_form_measured.py` | Closed form with two NIC-only shares under measured costs |
 | `run_trees.sh`, `run_schedules.sh`, `export_schedules.py`, `draw_trees.py` | Store the trees of every compared schedule and draw each from its JSON file |
 | `run_packet_model.py` | Measured-cost predictions under three versions of the NVLink cost model, among them the packet cost model of `~/nccl/experiments` |
+| `presentation/code_walkthrough/` | Illustrated walkthrough of ForestColl's code and of this study's code, with call chains: `trace_walkthrough.py` records real runs on a small system, `build_walkthrough.py` builds `index.html` from `template.html` |
 | `run_sensitivity.py` | Sensitivity of the predicted gains to NIC efficiency and to a penalty on multimem |
 | `make_figures.py` | All figures |
-| `results/2026-12-04/`, `results/2026-12-09/` | Results and figures; the second holds the stored trees and their drawings |
+| `results/2026-12-04/`, `results/2026-12-09/`, `results/2026-12-16/` | Results and figures; the second holds the stored trees and their drawings, the third the unequal systems and the baseline check |
