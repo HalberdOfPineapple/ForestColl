@@ -1,0 +1,202 @@
+{
+  "startUTC": "2026-12-27T03:22:52.430242+00:00",
+  "environment": {
+    "host": "brev-4ieq2eav4",
+    "cpu": "x86_64",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "gpu": "none"
+  },
+  "records": [
+    {
+      "file": "audit_b46.json",
+      "source": "results/2026-12-09/schedules/optimum_measured_k2_n8_b46.json",
+      "exact": "56465216/197523",
+      "rate": 285.86653706150673,
+      "recordedUTC": "2026-12-27T03:22:52.435895+00:00"
+    },
+    {
+      "file": "audit_b92.json",
+      "source": "results/2026-12-09/schedules/optimum_measured_k2_n8_b92.json",
+      "exact": "323490464/1029885",
+      "rate": 314.1034814566675,
+      "recordedUTC": "2026-12-27T03:22:52.440714+00:00"
+    },
+    {
+      "file": "allreduce_m2_b46.json",
+      "source": null,
+      "exact": "56465216/197523",
+      "rate": 285.86653706150673,
+      "recordedUTC": "2026-12-27T03:22:52.443182+00:00"
+    },
+    {
+      "file": "allgather_m2_b46.json",
+      "source": null,
+      "exact": "125984/285",
+      "rate": 442.04912280701757,
+      "recordedUTC": "2026-12-27T03:22:52.444348+00:00"
+    },
+    {
+      "file": "reducescatter_m2_b46.json",
+      "source": null,
+      "exact": "125984/285",
+      "rate": 442.04912280701757,
+      "recordedUTC": "2026-12-27T03:22:52.445602+00:00"
+    },
+    {
+      "file": "broadcast_m2_b46.json",
+      "source": null,
+      "exact": "368",
+      "rate": 368.0,
+      "recordedUTC": "2026-12-27T03:22:52.447887+00:00"
+    },
+    {
+      "file": "allreduce_m2_b92.json",
+      "source": null,
+      "exact": "323490464/1029885",
+      "rate": 314.1034814566675,
+      "recordedUTC": "2026-12-27T03:22:52.450091+00:00"
+    },
+    {
+      "file": "allgather_m2_b92.json",
+      "source": null,
+      "exact": "46656/95",
+      "rate": 491.11578947368423,
+      "recordedUTC": "2026-12-27T03:22:52.451331+00:00"
+    },
+    {
+      "file": "reducescatter_m2_b92.json",
+      "source": null,
+      "exact": "46656/95",
+      "rate": 491.11578947368423,
+      "recordedUTC": "2026-12-27T03:22:52.452637+00:00"
+    },
+    {
+      "file": "broadcast_m2_b92.json",
+      "source": null,
+      "exact": "8748/19",
+      "rate": 460.42105263157896,
+      "recordedUTC": "2026-12-27T03:22:52.455394+00:00"
+    },
+    {
+      "file": "allreduce_m4_b46.json",
+      "source": null,
+      "exact": "736/3",
+      "rate": 245.33333333333334,
+      "recordedUTC": "2026-12-27T03:22:52.457902+00:00"
+    },
+    {
+      "file": "allgather_m4_b46.json",
+      "source": null,
+      "exact": "8128/19",
+      "rate": 427.7894736842105,
+      "recordedUTC": "2026-12-27T03:22:52.459927+00:00"
+    },
+    {
+      "file": "reducescatter_m4_b46.json",
+      "source": null,
+      "exact": "8128/19",
+      "rate": 427.7894736842105,
+      "recordedUTC": "2026-12-27T03:22:52.461922+00:00"
+    },
+    {
+      "file": "broadcast_m4_b46.json",
+      "source": null,
+      "exact": "368",
+      "rate": 368.0,
+      "recordedUTC": "2026-12-27T03:22:52.466272+00:00"
+    },
+    {
+      "file": "allreduce_m4_b92.json",
+      "source": null,
+      "exact": "646980928/2128429",
+      "rate": 303.9711110870976,
+      "recordedUTC": "2026-12-27T03:22:52.470139+00:00"
+    },
+    {
+      "file": "allgather_m4_b92.json",
+      "source": null,
+      "exact": "279936/589",
+      "rate": 475.27334465195247,
+      "recordedUTC": "2026-12-27T03:22:52.472180+00:00"
+    },
+    {
+      "file": "reducescatter_m4_b92.json",
+      "source": null,
+      "exact": "279936/589",
+      "rate": 475.27334465195247,
+      "recordedUTC": "2026-12-27T03:22:52.474186+00:00"
+    },
+    {
+      "file": "broadcast_m4_b92.json",
+      "source": null,
+      "exact": "8748/19",
+      "rate": 460.42105263157896,
+      "recordedUTC": "2026-12-27T03:22:52.478768+00:00"
+    },
+    {
+      "file": "allreduce_m8_b46.json",
+      "source": null,
+      "exact": "1472/7",
+      "rate": 210.28571428571428,
+      "recordedUTC": "2026-12-27T03:22:52.482428+00:00"
+    },
+    {
+      "file": "allgather_m8_b46.json",
+      "source": null,
+      "exact": "2944/7",
+      "rate": 420.57142857142856,
+      "recordedUTC": "2026-12-27T03:22:52.485465+00:00"
+    },
+    {
+      "file": "reducescatter_m8_b46.json",
+      "source": null,
+      "exact": "2944/7",
+      "rate": 420.57142857142856,
+      "recordedUTC": "2026-12-27T03:22:52.488793+00:00"
+    },
+    {
+      "file": "broadcast_m8_b46.json",
+      "source": null,
+      "exact": "368",
+      "rate": 368.0,
+      "recordedUTC": "2026-12-27T03:22:52.496807+00:00"
+    },
+    {
+      "file": "allreduce_m8_b92.json",
+      "source": null,
+      "exact": "81029808/271633",
+      "rate": 298.30619990943666,
+      "recordedUTC": "2026-12-27T03:22:52.502978+00:00"
+    },
+    {
+      "file": "allgather_m8_b92.json",
+      "source": null,
+      "exact": "62208/133",
+      "rate": 467.7293233082707,
+      "recordedUTC": "2026-12-27T03:22:52.506324+00:00"
+    },
+    {
+      "file": "reducescatter_m8_b92.json",
+      "source": null,
+      "exact": "62208/133",
+      "rate": 467.7293233082707,
+      "recordedUTC": "2026-12-27T03:22:52.509938+00:00"
+    },
+    {
+      "file": "broadcast_m8_b92.json",
+      "source": null,
+      "exact": "8748/19",
+      "rate": 460.42105263157896,
+      "recordedUTC": "2026-12-27T03:22:52.519155+00:00"
+    },
+    {
+      "file": "five_node.json",
+      "source": "five_node_broadcast.json",
+      "exact": "3/2",
+      "rate": 1.5,
+      "recordedUTC": "2026-12-27T03:22:52.520357+00:00"
+    }
+  ]
+}

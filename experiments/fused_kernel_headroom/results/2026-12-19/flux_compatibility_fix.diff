@@ -1,0 +1,41 @@
+diff --git a/src/ths_op/flux_shm.cc b/src/ths_op/flux_shm.cc
+index 79106d7..e45478b 100644
+--- a/src/ths_op/flux_shm.cc
++++ b/src/ths_op/flux_shm.cc
+@@ -139,7 +139,9 @@ nvshmem_create_tensor_list(
+     } else {
+       void *rptr = nvshmem_ptr(ptr, rank_global);
+       FLUX_CHECK(rptr != nullptr) << "rank " << rank;
+-      tensors.emplace_back(at::from_blob(rptr, shape, option_gpu));
++      // The pointer maps a peer GPU's memory; target_device stops PyTorch from rejecting it
++      // because the memory's own device differs from the local one.
++      tensors.emplace_back(at::from_blob(rptr, shape, [](void *) {}, option_gpu, option_gpu.device()));
+     }
+   }
+ 
+@@ -332,7 +334,11 @@ cudaipc_create_tensor_list(
+         tensor = at::from_blob(ptr, shape, [](void *ptr) { cudaFree(ptr); }, option_gpu);
+       } else {
+         tensor = at::from_blob(
+-            ptrs[i], shape, [](void *ptr) { cudaIpcCloseMemHandle(ptr); }, option_gpu);
++            ptrs[i],
++            shape,
++            [](void *ptr) { cudaIpcCloseMemHandle(ptr); },
++            option_gpu,
++            option_gpu.device());  // peer GPU memory mapped locally, see above
+       }
+       tensors.emplace_back(tensor);
+     }
+@@ -352,7 +358,11 @@ cudaipc_create_tensor_list(
+         tensor = at::from_blob(ptr, shape, [](void *ptr) { cudaFree(ptr); }, option_gpu);
+       } else if (neighbors.count(i)) {
+         tensor = at::from_blob(
+-            ptrs[i], shape, [](void *ptr) { cudaIpcCloseMemHandle(ptr); }, option_gpu);
++            ptrs[i],
++            shape,
++            [](void *ptr) { cudaIpcCloseMemHandle(ptr); },
++            option_gpu,
++            option_gpu.device());  // peer GPU memory mapped locally, see above
+       } else {
+         // For non-adjacent ranks, use the current rank’s sync buffer to fill them.
+         // Undefined(nullptr) tensors are treated as None during pybind transmission, resulting in

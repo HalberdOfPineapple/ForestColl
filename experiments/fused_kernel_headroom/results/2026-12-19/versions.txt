@@ -1,0 +1,8 @@
+recorded_utc: 2026-12-19T21:24:34Z on brev-4ieq2eav4
+flux_commit: 19831ca2d820e3e782ed1d15d8b52d0898b78b26 (plus local changes: 10 modified files; the only one made for this experiment is flux_compatibility_fix.diff; the helper library libflux_cuda_ths_op.so was rebuilt on 2026-12-19, the kernel library libflux_cuda.so is the build of 2026-10-20)
+0, NVIDIA H100 80GB HBM3, 595.71.05
+Cuda compilation tools, release 13.0, V13.0.88
+python 3.11.17
+torch 2.14.1+cu132 cuda 13.2 nccl_loaded (2, 30, 7)
+flux 1.1.2
+nvidia-nvshmem-cu13    3.4.5

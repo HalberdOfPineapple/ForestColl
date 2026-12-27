@@ -1,0 +1,11 @@
+{
+  "nodes": 5,
+  "source": 0,
+  "resources": {"A": 1, "B": 1, "C": 1, "D": 1},
+  "operations": [
+    {"sender": 0, "receivers": [1, 3, 4], "cost": {"A": 1}},
+    {"sender": 4, "receivers": [1, 2, 3], "cost": {"B": 1}},
+    {"sender": 1, "receivers": [4], "cost": {"C": 1}},
+    {"sender": 0, "receivers": [2, 4], "cost": {"D": 1}}
+  ]
+}

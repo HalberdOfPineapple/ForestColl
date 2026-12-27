@@ -42,10 +42,6 @@ import json
 import math
 from dataclasses import dataclass, field
 
-import numpy as np
-import scipy.sparse as sparse
-from scipy.optimize import linprog
-
 
 @dataclass
 class Topology:
@@ -135,6 +131,11 @@ class LinearProgram:
         self.rowCount += 1
 
     def solve(self):
+        # The exact verifier also uses COSTS and needs no numerical solver.
+        import numpy as np
+        import scipy.sparse as sparse
+        from scipy.optimize import linprog
+
         matrix = sparse.csr_matrix((self.values, (self.rows, self.cols)), shape=(self.rowCount, len(self.variableNames)))
         result = linprog(c=-np.array(self.objective), A_ub=matrix, b_ub=np.array(self.rightHandSides),
                          bounds=(0, None), method="highs")
@@ -269,7 +270,9 @@ def portUsage(topology, unicastOrbits, hyperarcs, semantics, reference):
 
 def solveCollective(topology, collective, semantics, teamSizes=None):
     """collective: "allreduce", "allgather" or "reducescatter".
-    Returns dict with rootRate x per GPU and time per payload byte."""
+    Returns a flow bound with rootRate x per GPU and time per payload byte.
+    For exact schedules on the regular full fabric use multimem_optimal.optimize.
+    """
     unicastOrbits = unicastArcOrbits(topology)
     hyperarcs = hyperarcTeams(topology, semantics, teamSizes)
     hyperOrbitNames = sorted({orbit for orbit, _, _ in hyperarcs})

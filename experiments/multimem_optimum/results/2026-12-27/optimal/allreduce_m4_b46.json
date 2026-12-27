@@ -1,0 +1,94 @@
+{
+  "model": {
+    "m": 4,
+    "n": 8,
+    "B": "420",
+    "b": "46",
+    "cost": "measured"
+  },
+  "collective": "allreduce",
+  "root": 0,
+  "rotate": true,
+  "rate": "736/3",
+  "prices": [
+    "0",
+    "0",
+    "1/6"
+  ],
+  "streams": [
+    {
+      "phase": "broadcast",
+      "rate": "736/3",
+      "steps": [
+        [
+          "nic",
+          0,
+          8
+        ],
+        [
+          "nic",
+          0,
+          16
+        ],
+        [
+          "nic",
+          0,
+          24
+        ],
+        [
+          "multicast",
+          0
+        ],
+        [
+          "multicast",
+          8
+        ],
+        [
+          "multicast",
+          16
+        ],
+        [
+          "multicast",
+          24
+        ]
+      ]
+    },
+    {
+      "phase": "reduction",
+      "rate": "736/3",
+      "steps": [
+        [
+          "load_reduce",
+          24
+        ],
+        [
+          "load_reduce",
+          16
+        ],
+        [
+          "load_reduce",
+          8
+        ],
+        [
+          "load_reduce",
+          0
+        ],
+        [
+          "nic",
+          24,
+          0
+        ],
+        [
+          "nic",
+          16,
+          0
+        ],
+        [
+          "nic",
+          8,
+          0
+        ]
+      ]
+    }
+  ]
+}

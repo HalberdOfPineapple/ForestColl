@@ -1,0 +1,13 @@
+{
+  "host": "brev-4ieq2eav4",
+  "cpu": "x86_64",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "networkx": "3.7",
+  "gpu": "none",
+  "workers": 12,
+  "start": "2026-12-27T03:45:39.816970+00:00",
+  "hashSeed": 0,
+  "gitHead": "02d63ea5deccac309c5d702c29c7739773a3700a"
+}

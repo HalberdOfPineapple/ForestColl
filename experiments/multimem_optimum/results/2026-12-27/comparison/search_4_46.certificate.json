@@ -1,0 +1,105 @@
+{
+  "model": {
+    "m": 4,
+    "n": 8,
+    "B": "420",
+    "b": "46",
+    "cost": "measured"
+  },
+  "collective": "allreduce",
+  "root": 0,
+  "rotate": true,
+  "rate": "736/3",
+  "prices": [
+    "0",
+    "0",
+    "1/6"
+  ],
+  "streams": [
+    {
+      "phase": "broadcast",
+      "rate": "736/3",
+      "steps": [
+        [
+          "nic",
+          0,
+          14
+        ],
+        [
+          "nic",
+          0,
+          20
+        ],
+        [
+          "nic",
+          0,
+          28
+        ],
+        [
+          "multicast",
+          0
+        ],
+        [
+          "multicast",
+          14
+        ],
+        [
+          "multicast",
+          20
+        ],
+        [
+          "multicast",
+          28
+        ]
+      ]
+    },
+    {
+      "phase": "reduction",
+      "rate": "736/3",
+      "steps": [
+        [
+          "load_reduce",
+          25
+        ],
+        [
+          "load_reduce",
+          22
+        ],
+        [
+          "load_reduce",
+          8
+        ],
+        [
+          "load_reduce",
+          0
+        ],
+        [
+          "nic",
+          25,
+          0
+        ],
+        [
+          "nic",
+          22,
+          0
+        ],
+        [
+          "nic",
+          8,
+          0
+        ]
+      ]
+    }
+  ],
+  "audit": {
+    "originalShareSums": {
+      "broadcast": "1",
+      "reduction": "5000000000000001/5000000000000000"
+    },
+    "normalizedRate": "736/3",
+    "normalizedOptimal": true,
+    "bestRateOnOriginalTrees": "736/3",
+    "originalTreesSuffice": true,
+    "originalSharesExact": false
+  }
+}

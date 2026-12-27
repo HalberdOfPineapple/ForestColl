@@ -1,0 +1,15 @@
+{
+  "start": "2026-12-21T21:33:57.042313+00:00",
+  "host": "brev-4ieq2eav4",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.13.0+cu130",
+  "cuda": "13.0",
+  "nccl": [
+    2,
+    29,
+    7
+  ],
+  "visible": "0,1,2,3,4,5,6,7",
+  "revision": "67845f5fa48d05343dbbc1ba1403f11061f08d2d",
+  "source_sha256": "719b65d1392942f1bebbb86f570493b3adf85e4b174fe1f8b855b23fecdfe564"
+}

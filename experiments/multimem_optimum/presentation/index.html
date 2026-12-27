@@ -137,11 +137,12 @@ table.wire td:first-child{font-weight:600;width:27%}table.wire td:nth-child(2){w
 </defs></svg>
 <main>
 <header>
-  <div class="secnum">Experiment plan 01 of the series on collective synthesis with NVLink multimem · computed 2026-12-04, updated 2026-12-17</div>
+  <div class="secnum">Experiment plan 01 of the series on collective synthesis with NVLink multimem · computed 2026-12-04, updated 2026-12-24</div>
   <h1>What is the best AllReduce once NVLink multicast is part of the synthesis?</h1>
   <p class="lede">ForestColl computes the fastest possible communication schedule for a given cluster, but it treats every switch as a device that only forwards data. NVLink switches can do more: copy one write to many GPUs, and add up data read from many GPUs. This page explains ten modelling experiments that ask what changes when the optimizer knows about those two operations.</p>
   <div class="notice"><strong>Every result on this page is computed by a model.</strong> No hardware with several servers was used, and no schedule from this study was run on a GPU. Numbers for several servers are predictions: what the best schedule would reach if real hardware behaved like the cost model. Some inputs of the model were measured on one 8-GPU H100 server; <a href="#inputs">the last section</a> lists which. Figures are tagged <span class="tag model">model</span>, <span class="tag meas">measured</span> or <span class="tag mix">model vs measured</span>.</div>
   <h3>The answers in brief</h3>
+  <p><strong><a href="../ForestColl-01-Phase-Walkthrough.html#joint">Joint Planning followed by pruning (E1.11)</a>.</strong> On two H100 servers with 400 Gb/s NICs per GPU, pruning with fixed shares stays at 221.0 GB/s. Refitting the shares reaches 284.0 GB/s versus 285.9 GB/s with integrated optimization. All three use the measured packet model.</p>
   <div class="tiles">
     <div class="tile"><div class="big">1.29×</div><div class="what">predicted speedup over ForestColl without pruning on 2 H100 servers with 400 Gb/s network cards, with measured costs; 1.15 on 4 servers, none on 8 (experiment 4)</div></div>
     <div class="tile"><div class="big">1.04×</div><div class="what">the same speedup over ForestColl with pruning and the best number of trees per root; none on 4 servers. If the number is chosen as in the ForestColl paper, it stays 1.29 and 1.14 (experiment 5)</div></div>

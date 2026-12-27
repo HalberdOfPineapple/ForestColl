@@ -293,7 +293,9 @@ None.
 |---|---|---|
 | M2 | Above 1 where NVLink binds | Heterogeneous regimes |
 
-2026-12-16: `general_lp.py` and `general_colgen.py` did not let two GPUs of one server exchange data through their NICs, although ForestColl's graph allows it. The baseline was therefore too slow on some unequal systems. Both are fixed, and E1.10 was rerun with [`run_unequal.py`](run_unequal.py) against two baselines: ForestColl (main method, from its own code) and ForestColl + Joint Planning (its Appendix G).
+2026-12-16: `general_lp.py` and `general_colgen.py` did not let two GPUs of one server exchange data through their NICs, although ForestColl's graph allows it. The baseline was therefore too slow on some unequal systems.
+
+Both are fixed, and E1.10 was rerun with [`run_unequal.py`](run_unequal.py) against two baselines: ForestColl (main method, from its own code) and ForestColl + Joint Planning (its Appendix G).
 
 ## Addition (2026-12-09): store and draw the trees of the constructed schedules
 
@@ -332,7 +334,9 @@ Added 2026-12-09 about 02:30 UTC, before running, after the first addition showe
 
 ### Motivation
 
-Most sections compare several schedules by their rates alone: ForestColl's optimum, the hierarchical schedule, the multimem-aware optimum, ForestColl's trees before and after pruning, and the greedy construction. A reader who sees only rates cannot tell what the schedules being compared look like, or why one is faster. Each of these schedules is a set of trees, so each can be stored and drawn like the optimum.
+Most sections compare several schedules by their rates alone: ForestColl's optimum, the hierarchical schedule, the multimem-aware optimum, ForestColl's trees before and after pruning, and the greedy construction.
+
+A reader who sees only rates cannot tell what the schedules being compared look like, or why one is faster. Each of these schedules is a set of trees, so each can be stored and drawn like the optimum.
 
 ### Configuration
 
@@ -365,7 +369,9 @@ Added 2026-12-09 about 05:42 UTC, before running.
 
 ### Motivation
 
-The gains in this plan are predictions of a cost model. Hardware tests on this server (plans 02, 04 and 06 of the series) showed where that model holds and where it does not, and two of its inputs for several servers were never measured: how much of its line rate a NIC delivers, and whether multimem keeps its one-server speed while the NICs are busy. A reader deciding whether to pursue this needs to know which predictions rest on validated parts, and how fast the gains shrink if the unvalidated inputs are worse than assumed.
+The gains in this plan are predictions of a cost model. Hardware tests on this server (plans 02, 04 and 06 of the series) showed where that model holds and where it does not, and two of its inputs for several servers were never measured: how much of its line rate a NIC delivers, and whether multimem keeps its one-server speed while the NICs are busy.
+
+A reader deciding whether to pursue this needs to know which predictions rest on validated parts, and how fast the gains shrink if the unvalidated inputs are worse than assumed.
 
 ### Configuration
 
@@ -399,7 +405,9 @@ Added 2026-12-09 about 17:26 UTC, before running.
 
 ### Motivation
 
-The "measured costs" of this plan are nine flat coefficients per payload byte, taken from raw link counters. The NCCL experiments this plan builds on have a more detailed model, which splits each direction's bytes into request data, request protocol, response data and response protocol with the parameters η, α, ρ_own, ρ_switch, r_st and r_ld. The two are not the same thing, and the flat coefficients differ from the packet model in three places (the issuer's own read requests, the small responses to sums, and bytes outside the packet counters). The question is whether the predictions change when the program is given the packet model instead.
+The "measured costs" of this plan are nine flat coefficients per payload byte, taken from raw link counters. The NCCL experiments this plan builds on have a more detailed model, which splits each direction's bytes into request data, request protocol, response data and response protocol with the parameters η, α, ρ_own, ρ_switch, r_st and r_ld.
+
+The two are not the same thing, and the flat coefficients differ from the packet model in three places (the issuer's own read requests, the small responses to sums, and bytes outside the packet counters). The question is whether the predictions change when the program is given the packet model instead.
 
 ### Configuration
 
@@ -431,7 +439,9 @@ Added 2026-12-09 about 18:10 UTC, before running.
 
 ### Motivation
 
-Two choices of this plan made its results hard to read. First, three versions of the NVLink cost model were reported side by side; a reader needs one. The packet cost model of `~/nccl/experiments` reproduces the packets measured on 4 and on 8 GPUs, so it becomes the single cost model for all "measured costs" results, and the flat coefficients used before are retired. Second, NIC speeds of 1.6 Tb/s per GPU (b = 200 GB/s) do not exist and are removed from every result.
+Two choices of this plan made its results hard to read. First, three versions of the NVLink cost model were reported side by side; a reader needs one.
+
+The packet cost model of `~/nccl/experiments` reproduces the packets measured on 4 and on 8 GPUs, so it becomes the single cost model for all "measured costs" results, and the flat coefficients used before are retired. Second, NIC speeds of 1.6 Tb/s per GPU (b = 200 GB/s) do not exist and are removed from every result.
 
 ### Configuration
 
@@ -455,3 +465,141 @@ None; no GPU.
 | Metric | Expected | Separates |
 |---|---|---|
 | M1, M2 | Within 0.003 of the earlier values in gain (shown by the fourth addition) | That retiring the flat coefficients changes no conclusion |
+
+## E1.11 Joint Planning followed by multimem pruning
+
+2026-12-24 UTC. Does letting ordinary reduction and broadcast trees differ improve the result of pruning a throughput-optimal joint plan on equal servers?
+
+### Motivation
+
+E1.5 selects among ordinary ForestColl trees. An ordinary joint plan can use different routes for broadcast and reduction.
+
+If its network ports are already full, preserving those transfers during pruning should cap the gain. Changing the shares after pruning tests whether that constraint matters.
+
+### Configuration
+
+| Variable | Values |
+|---|---|
+| **Planning and pruning** | Ordinary Joint Planning, then standard pruning with fixed shares, then a separate test that refits shares on those same pruned trees |
+| **Servers and NIC line rate per GPU** | 2, 4, 8 equal servers, 400 Gb/s and hypothetical 800 Gb/s H100 |
+| Fixed | Eight GPUs per server, full network, H100 teams, measured packet costs, 420 GB/s NVLink per direction, NIC efficiency 92%, pipelined AllReduce |
+
+### Procedure
+
+1. Solve the joint tree allocation without multimem. Use trees with the fewest and most possible NIC transfers, and check the achieved rate against the unrestricted ordinary program.
+2. Apply E1.5 pruning separately to each direction. Keep positive-weight trees, routes between servers and data shares fixed. Replay all roots and check port loads.
+3. Separately optimize shares over the surviving pruned trees. Compare both rates with E1.5 and the integrated model. Check whether changing the ordinary optimum could improve the fixed-share result.
+
+### Privileged access
+
+None.
+
+### Metrics
+
+| Metric | Hypothesis |
+|---|---|
+| M1, M2 | If some NIC is full and pruning preserves its traffic, the fixed-share speed cannot rise. Refitting may help. |
+| M3 | The constructed ordinary schedule should match the unrestricted bound. |
+
+For the refit test, compare the solver’s choice with the average of that optimum and its direction-reversed counterpart. Both have the same ordinary port loads. The latter can retain more tree shapes in each direction.
+
+## E1.12 Can a fixed set of trees certify the packet-model optimum?
+
+### Motivation
+
+F and G can reassign data after pruning but can lose an efficient point-to-point route. Test whether keeping both versions in both phases closes the remaining gap to the integrated optimizer. An independent bound must also rule out faster trees.
+
+### Configuration
+
+| Variable | Values |
+|---|---|
+| **Allowed tree versions** | Pruned only, or pruned and original together, plus NIC-only in each phase |
+| Systems | E1.11 regular H100 cases, 2, 4 and 8 servers of 8 GPUs, full network, 400 and hypothetical 800 Gb/s NICs per GPU |
+| Model | Same packet costs, whole-server switch operations, fractional tree rates, 420 GB/s per NVLink direction and 92% NIC efficiency |
+
+### Procedure
+
+1. Establish a bound by counting required network crossings and peer deliveries per phase and pricing their port usage.
+2. Construct the three tree choices per phase for every root and check their port loads against the packet model.
+3. Solve both allocations with rational arithmetic. Check a feasible rate and a matching bound, then compare with the stored E1.11 and integrated rates.
+
+### Privileged access
+
+None.
+
+### Metrics
+
+| Metric | Expected | Separates |
+|---|---|---|
+| M1, M2 | Keeping point-to-point trees may recover the two remaining gaps | Missed trees versus restricted tree shares |
+| M3 | A feasible construction may reach the independent bound | Attainable throughput versus an upper bound alone |
+
+## E1.13 Can the emitted schedule itself certify optimality?
+
+### Motivation
+
+A flow allocation need not determine a broadcast schedule. A floating-point tree search can stop early. Check the actual sequence of operations, then compare the best achievable rate with an independent upper bound.
+
+Preserve a distinction between a saved allocation rounded to floating point and an exact allocation on the same trees.
+
+### Configuration
+
+| Variable | Setting |
+|---|---|
+| **Collective** | One-source broadcast, AllGather, ReduceScatter, AllReduce |
+| Network | Full network of 2, 4 or 8 servers with 8 GPUs each, 400 or hypothetical 800 Gb/s per GPU, 92% NIC efficiency, 420 GB/s NVLink per direction |
+| Costs | E1.11 packet model, whole-server groups, no latency or synchronization overhead |
+| Other checks | Recorded regular AllReduce trees, five-node broadcast with overlapping groups and independent unit capacities |
+
+### Procedure
+
+1. Construct exact fractional streams and replay each operation in dependency order. Verify the port loads and completion of each result.
+2. Check a matching rate bound with rational arithmetic independently of solver stopping conditions.
+3. Audit saved integrated trees at their normalized shares and refit the same routes with exact rates. Exercise a general forwarding solver on the five-node example where the cut is loose.
+
+### Privileged access
+
+None.
+
+### Metrics
+
+| Metric | Expectation | What it separates |
+|---|---|---|
+| M1, M3 | A legal schedule may match a proven upper bound exactly | A schedule versus a flow relaxation or an early solver stop |
+| M4 | The five-node forwarding rate should remain below the cut | An exact packing versus a loose multicast cut |
+
+## E1.14 What throughput do the exact AllReduce schedules achieve against all ten references?
+
+### Motivation
+
+A solver can report a correct limit even if the routes it emits omit a transfer or charge the wrong GPU. Replay the actual routes at every root and find the first port that fills.
+
+Compare this rate with the proof, the independent flow calculation and every approach in the regular-server study. Include the eight-server ForestColl runs needed for both pruning choices.
+
+### Configuration
+
+| Variable | Setting |
+|---|---|
+| **AllReduce approach** | Exact optimizer, ForestColl with and without pruning, joint planning before and after pruning with all three share rules, hierarchical reference, integrated flow bound, joint refit with both tree versions (A–J) |
+| **Servers and NIC line rate per GPU** | 2, 4, 8 servers × 400 or hypothetical 800 Gb/s, 8 GPUs per server, full network |
+| Port costs | E1.11 packet model, 420 GB/s NVLink and 92% of NIC line rate per direction, whole-server teams |
+| ForestColl | Seed 0, fixed counts 1 through 10 and automatic search. Select before pruning from 1 through 9 or after pruning from all runs |
+| Workload | One unit of payload per GPU, equal root shares, fractional chunks, steady state, no launch or synchronization time |
+
+### Procedure
+
+1. Generate the ForestColl candidates and replay both versions. If using a faster integer maximum-flow routine, check the tree counts and rates against the saved seed 0 results on two and four servers.
+2. Recompute the joint plans, the hierarchical reference, the integrated flow bound and the joint refit. Check against published results where available.
+3. Generate fresh exact schedules. Expand all root translations, check each operation and sum the wire bytes separately for every port. Divide each capacity by its load and take the minimum.
+4. Compare the replay with the exact certificate, then report throughput and gains over each reference. Keep an upper bound separate from an achieved schedule rate.
+
+### Privileged access
+
+None.
+
+### Metrics
+
+| Metric | Expectation | What it separates |
+|---|---|---|
+| M1, M2 | The exact schedule may tie some refits and improve on fixed shares | Throughput in GB/s and gain over each reference |
+| M3 | The replayed schedule may match the certified rate and the integrated flow bound | An achievable rate versus an upper bound |

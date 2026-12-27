@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optimal AllReduce schedules with multimem | ForestColl experiment 01</title>
+<style>
+:root{--ink:#182e38;--muted:#516873;--teal:#006c5e;--line:#d4dfde;--soft:#ebf4f1;--blue:#4166af;--orange:#c45c29}
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:#f3f5f3;color:var(--ink);font:17px/1.62 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:242px minmax(0,996px);max-width:1238px;margin:auto}
+aside{padding:38px 18px 32px 12px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+aside strong,.label,.ref,figcaption b{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--teal)}
+#jump{display:none}.files a{display:block;padding:7px 0;font:14px/1.4 monospace;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}.drawing svg{width:100%}aside strong{margin-left:10px}nav{margin-top:20px}nav a{display:block;font-size:14px;text-decoration:none;line-height:1.36;padding:8px 10px;color:var(--muted);border-left:2px solid var(--line)}nav a.active,nav a:hover{border-color:var(--teal);background:#dfede8;color:var(--teal)}
+main{background:#fff;padding:0 clamp(24px,5vw,76px) 64px;min-width:0;border-top:6px solid var(--teal)}
+section{padding:44px 0 36px;border-bottom:1px solid var(--line)}section:last-child{border:0}h1,h2{font:normal 43px/1.13 Georgia,serif;letter-spacing:-.032em;margin:12px 0 20px}h1{font-size:clamp(41px,4.2vw,62px)}h3{font-size:22px;letter-spacing:-.025em;line-height:1.3;margin:30px 0 10px}h4{font-size:17px;margin:20px 0 5px;color:var(--teal)}
+p,li{max-width:77ch;margin:8px 0 15px}li{padding-left:6px}ol,ul{padding-left:22px}ol li::marker{color:var(--teal);font-weight:bold}a{color:var(--teal);text-underline-offset:3px}
+.lead{font:normal 23px/1.48 Georgia,serif;color:#254452;margin-bottom:22px}
+.summary{border-left:3px solid var(--teal);padding:4px 18px;background:#f1f7f5;margin:22px 0}.summary p{margin:10px 0}
+.wrap{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;line-height:1.4}th,td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th:first-child{text-align:left}tbody th{font-weight:500}thead th{font-size:13px;background:#eaf0ef;font-weight:650}td{white-space:nowrap}
+.text td,.text th{text-align:left;white-space:normal}.text tbody th{width:42%}.text span[id]{scroll-margin-top:90px}.text span[id]:target{background:#fff0cf}
+.arm{display:inline;color:inherit;text-decoration:none;font-weight:600}.arm:hover{text-decoration:underline}.arm b,.text th b{color:var(--teal);font:700 12px monospace;margin-right:4px;display:inline-block;line-height:18px;min-width:18px;text-align:center;background:#e1efeb;border:1px solid #bedad2;border-radius:4px}
+figure{margin:24px 0 30px;break-inside:avoid}figure .wrap{margin:10px 0}figure img,svg{display:block;max-width:100%;height:auto;margin:auto}figure img{width:100%}figcaption,.note,.sources{font-size:14px;color:var(--muted);line-height:1.55;margin-top:10px}figcaption b{margin-right:8px}.sources{padding-top:10px;overflow-wrap:anywhere}code{font:14px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}svg text{font-family:system-ui,sans-serif;fill:var(--ink)}
+.measure{display:flex;align-items:center;gap:10px;min-width:132px}.measure span,.stack{background:#edf1f1;flex:1;min-width:66px;height:12px;display:flex}.measure i,.stack i{display:block}.measure strong{font-weight:550;width:55px}.stack{height:18px;min-width:125px}
+.green{background:var(--teal)}.blue{background:var(--blue)}.orange{background:var(--orange)}.eq{font:20px/1.6 Georgia,serif;background:#f2f6f6;padding:15px;text-align:center;overflow-wrap:anywhere}.ref{letter-spacing:.02em}
+#abstract tbody tr:last-child,#abstract tbody tr:nth-child(7){background:var(--soft)}
+#pruning figure tbody tr:first-child,#pruning figure tbody tr:nth-child(3){background:var(--soft)}
+#abstract .wrap th:first-child,#scaling .wrap th:first-child{min-width:260px}
+#appendix td,.long td{white-space:normal}.long{min-width:590px}
+@media(max-width:940px){.layout{display:block}aside{position:static;padding:15px 5%;max-height:none}nav{display:flex;flex-wrap:wrap;margin:8px 0 0}nav a{border:0;padding:5px 9px;font-size:13px}main{padding:0 5% 32px}}
+@media(max-width:590px){body{font-size:16px}h2{font-size:32px}.lead{font-size:20px}section{padding:30px 0}td,th{padding:9px 6px}table{font-size:13px}.text{min-width:0}.text tbody th{width:40%}#abstract .wrap th:first-child,#scaling .wrap th:first-child{min-width:132px}#abstract table,#scaling table{font-size:12px}figure .drawing{overflow:auto}.drawing svg,.drawing img{min-width:610px}nav a{font-size:12px}nav{display:none}#jump{display:block;width:100%;padding:10px;border:1px solid var(--line);background:white;color:var(--ink);margin-top:10px;font-size:15px}}
+@media print{@page{size:A4;margin:15mm}body{background:white;font-size:10.5pt}.layout{display:block}aside{display:none}main{padding:0}h1{font-size:31pt}h2{font-size:23pt}.files{break-inside:avoid}section{break-before:page;padding:14px 0;border:none}section:first-child{break-before:auto}h2,h3,h4,.label{break-after:avoid}tr,.summary{break-inside:avoid}.wrap{overflow:visible}table,thead th,.note,figcaption,code,.sources{font-size:9pt}td,th{padding:6px 4px;white-space:normal}.measure{min-width:90px}.measure span{min-width:30px}.arm b,.text th b{font-size:9pt}*{print-color-adjust:exact}}
+.source-links{display:flex;flex-wrap:wrap;gap:5px 14px;margin:10px 0 26px}
+.source-links button{color:var(--teal);border:0;border-bottom:1px solid #a4c7bf;background:transparent;padding:2px 0;text-align:left;cursor:pointer;font:13px/1.5 monospace;overflow-wrap:anywhere}
+.source-links button:hover{background:var(--soft)}
+#implementation h4[id]{font-size:18px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:22px}
+#implementation h4:target{background:var(--soft)}
+#implementation h4 .arm:hover{text-decoration:none}
+dialog{width:min(1050px,96vw);padding:20px;border:1px solid var(--line);color:var(--ink)}
+dialog::backdrop{background:#102a34aa}
+dialog header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+dialog header strong{font:600 14px/1.5 monospace;overflow-wrap:anywhere}
+dialog button{cursor:pointer;background:var(--teal);border:0;padding:8px 14px;color:white}
+dialog pre{font:14px/1.6 monospace;max-height:66vh;overflow:auto;padding:16px;background:#f1f5f3}
+@media print{dialog{display:none}.source-links button{font-size:8pt}}
+.phaseindex th:first-child{width:31%}.delta{min-width:775px;font-size:13px}.delta th:first-child{width:21%}.delta thead th{text-align:left;vertical-align:bottom}.delta td,.delta th{text-align:left;white-space:normal;padding:10px 7px}.delta tr:nth-child(even){background:#f5f8f7}.delta th a{font-weight:bold}#forestcoll h3{border-top:1px solid var(--line);padding-top:22px}#forestcoll .eq,#implementation .eq{font-size:18px}#forestcoll figure td{white-space:normal}#forestcoll .summary{margin-top:28px}
+.flowSteps>div,.choices>div,.sumCard,.blockDiagram,.pathPair>div,.fPanel{background:#f3f7f7;border:1px solid #d5e1e0;border-radius:10px;padding:16px;font-size:15px}
+.flowSteps>div{margin:0 auto 20px;position:relative;max-width:640px}
+.flowSteps>div:after{content:"↓";position:absolute;bottom:-22px;left:49%;color:#006c5e;font-weight:bold}
+.flowSteps b,.choices b{display:block;color:var(--teal);margin-bottom:4px}
+.choices,.twosums,.pathPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choices{grid-template-columns:repeat(3,minmax(0,1fr))}.choices>div{background:#e9f4f1}
+.sumCard,.blockDiagram,.pathPair,.fPanel{text-align:center}
+.twosums{margin:12px 0}.twosums>div,.rootSum,.crossing{padding:9px;border-radius:6px;background:#deefea;color:#005346}
+.crossing{background:#fbeadd;color:#943f12}.rootSum{margin:8px 0 20px;background:#244650;color:white;font-weight:600}
+.blockLine{display:grid;grid-template-columns:16% 22% 1fr;align-items:stretch;margin:4px 0;font-size:14px}
+.blockLine>*{display:grid;align-items:center;padding:6px 2px}.blockLine span{background:var(--teal);color:white;font-weight:600}.blockLine i{font-style:normal;background:#e1e8f4}
+.blockArrow{padding:9px;color:#006c5e;font-weight:600}.pathPair>div{padding:14px 4px 6px}.pathPair svg{width:100%}
+.fLegend,.fButtons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 0}.fLegend span:before{content:"";display:inline-block;background:var(--teal);height:11px;width:11px;margin-right:5px}.fLegend span+span:before{background:#ba4e1a}
+.fRow,.fMeter{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:10px;margin:8px 0}.fRow div{background:#ba4e1a}.fRow i,.fMeter i{display:block;background:var(--teal);height:18px}
+.fValues{font-size:15px;font-weight:600}.fControl{margin:15px 0;border-block:1px solid #c7d7d7;padding:12px 0 0}.fControl input{width:98%;accent-color:var(--teal);display:block;margin:12px auto}
+.fButtons button{border:1px solid #96b9b7;background:white;color:var(--teal);border-radius:5px;padding:8px;cursor:pointer;font-size:14px}.fButtons button[aria-pressed=true]{background:#006c5e;color:white}
+.fMeter{grid-template-columns:105px 1fr 88px;font-size:14px;text-align:right}.fMeter div{background:#e1e8e8}.fMeterTitle{font-weight:600}.fMeterTitle+.fMeter i{background:#ba4e1a}#fVerdict{margin-top:14px;font-weight:650;background:#234650;color:white;border-radius:6px;padding:10px}
+@media(max-width:720px){.pathPair,.choices{grid-template-columns:1fr}.blockLine{grid-template-columns:20% 24% 1fr;font-size:12px}.sumCard,.blockDiagram,.fPanel{font-size:14px;padding:10px}.fMeter{grid-template-columns:82px 1fr 72px;gap:4px;font-size:12px}.twosums{gap:5px}.twosums>div{padding:6px 2px}}
+@media print{.fControl{display:none}.flowSteps>div,.choices>div,.sumCard,.blockDiagram,.pathPair>div,.fPanel{font-size:10pt}}
+</style>
+</head><body><div class="layout"><aside><strong>ForestColl · Report 01</strong><nav aria-label="Contents">{{nav}}</nav><select id="jump" aria-label="Jump to section"></select></aside>
+<main>
+<section id="abstract" data-title="Overview">
+<div class="label">Experiment 01 &nbsp; / &nbsp; Collective synthesis &nbsp; / &nbsp; December 2026</div>
+<h1>Optimal AllReduce schedules with multimem</h1>
+<p class="lead">How much throughput do we gain by letting the optimizer use NVSwitch multicast and reduction when it chooses communication trees?</p>
+<p><strong>The optimizer reached the theoretical AllReduce limit in all six networks.</strong> With 400 Gb/s NICs, the gains over the fastest of the four ForestColl baselines were 29.34% on two servers, 14.29% on four and zero on eight.</p>
+<p>The <a href="ForestColl-01-Milestones.html">milestone tracker</a> compares ForestColl with and without joint planning, each with and without pruning after schedule selection. This detailed report also tests what happens if we change the selection rule or redistribute data after pruning.</p>
+<p class="note"><a href="#comparison">Compare all ten references</a> &nbsp; · &nbsp; <a href="#optimal">Verify a schedule</a> &nbsp; · &nbsp; <a href="#broadcast-bound">General broadcast bound</a> &nbsp; · &nbsp; <a href="#forestcoll">Follow the six phases of ForestColl</a> &nbsp; · &nbsp; <a href="#implementation">Compare changes by method</a></p><h3>Full comparison including additional experiments</h3>
+<p class="note"><b>Model with packet costs</b> · Each server has eight H100 GPUs and one 400 Gb/s network interface per GPU. All rates are predicted AllReduce payload bytes per GPU divided by time, in decimal GB/s. Higher is better.</p>
+{{main}}
+<p class="note">Select any method name for its implementation and source code. The last row comes from replaying the exact optimizer’s output. Row I replays the original integrated search at its saved proportions.</p>
+<p><b>Scope</b> · All multi-server results are model predictions. The experiment constructs communication trees and assigns traffic to them. It does not execute these schedules on GPUs or establish the fastest method at a particular message size.</p>
+</section>
+<section id="methods" data-title="1 · Hardware and terminology">
+<div class="label">1 &nbsp; / &nbsp; Study design</div>
+<h2>What each method optimizes</h2>
+<p>AllReduce sums a set of arrays element by element and returns the result to every GPU. The GPU responsible for completing a piece of the array is its <b>root</b>. A <b>tree</b> describes the paths between that root and the other GPUs.</p>
+<p>A reduction tree carries contributions toward the root and a broadcast tree distributes the sum from the root. Different pieces can move through both phases at the same time. This overlap is available to both {{A}} and {{B}}.</p>
+<h3>One element through two servers</h3>
+<p>NVLink connects GPUs within a server through an NVSwitch. A network interface card (NIC) moves data between servers. Multimem instructions let the switch sum values for a <b>load-reduce</b> or distribute one write to a group of GPUs for a <b>multicast</b>.</p>
+<figure><div class="drawing"><svg viewBox="0 0 880 228" role="img" aria-label="Four GPUs on each of two servers reduce one element locally. The two roots exchange sums and broadcast 36.">
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#007867"/></marker></defs>
+<rect x="20" width="304" height="226" rx="14" fill="#f0f4f3"/><text x="172" y="23" text-anchor="middle">Server A</text><path d="M66 57L172 109L66 187" fill="none" stroke="#7e9d9a" stroke-width="2"/><circle cx="66" cy="54" r="19" fill="#4166af"/><text x="66" y="59" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">1</text><circle cx="66" cy="190" r="19" fill="#007867"/><text x="66" y="195" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">36</text><path d="M136 57L172 109L136 187" fill="none" stroke="#7e9d9a" stroke-width="2"/><circle cx="136" cy="54" r="19" fill="#4166af"/><text x="136" y="59" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">2</text><circle cx="136" cy="190" r="19" fill="#007867"/><text x="136" y="195" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">36</text><path d="M206 57L172 109L206 187" fill="none" stroke="#7e9d9a" stroke-width="2"/><circle cx="206" cy="54" r="19" fill="#4166af"/><text x="206" y="59" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">3</text><circle cx="206" cy="190" r="19" fill="#007867"/><text x="206" y="195" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">36</text><path d="M276 57L172 109L276 187" fill="none" stroke="#7e9d9a" stroke-width="2"/><circle cx="276" cy="54" r="19" fill="#4166af"/><text x="276" y="59" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">4</text><circle cx="276" cy="190" r="19" fill="#007867"/><text x="276" y="195" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">36</text><rect x="22" y="94" width="300" height="32" rx="6" fill="#d8e8e3"/><text x="172" y="116" text-anchor="middle">A0 receives 10</text><rect x="556" width="304" height="226" rx="14" fill="#f0f4f3"/><text x="708" y="23" text-anchor="middle">Server B</text><path d="M602 57L708 109L602 187" fill="none" stroke="#7e9d9a" stroke-width="2"/><circle cx="602" cy="54" r="19" fill="#4166af"/><text x="602" y="59" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">5</text><circle cx="602" cy="190" r="19" fill="#007867"/><text x="602" y="195" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">36</text><path d="M672 57L708 109L672 187" fill="none" stroke="#7e9d9a" stroke-width="2"/><circle cx="672" cy="54" r="19" fill="#4166af"/><text x="672" y="59" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">6</text><circle cx="672" cy="190" r="19" fill="#007867"/><text x="672" y="195" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">36</text><path d="M742 57L708 109L742 187" fill="none" stroke="#7e9d9a" stroke-width="2"/><circle cx="742" cy="54" r="19" fill="#4166af"/><text x="742" y="59" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">7</text><circle cx="742" cy="190" r="19" fill="#007867"/><text x="742" y="195" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">36</text><path d="M812 57L708 109L812 187" fill="none" stroke="#7e9d9a" stroke-width="2"/><circle cx="812" cy="54" r="19" fill="#4166af"/><text x="812" y="59" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">8</text><circle cx="812" cy="190" r="19" fill="#007867"/><text x="812" y="195" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">36</text><rect x="558" y="94" width="300" height="32" rx="6" fill="#d8e8e3"/><text x="708" y="116" text-anchor="middle">B0 receives 26</text><path d="M327 109H553" stroke="#007867" stroke-width="3" marker-start="url(#arr)" marker-end="url(#arr)"/><g text-anchor="middle"><text x="440" y="69" font-weight="bold">NIC exchange</text><text x="440" y="93">10 + 26</text><text x="440" y="139">Both roots get 36</text></g></svg></div>
+<figcaption><b>Figure 1</b>Illustrative arrangement of {{H}} with four GPUs per server, read from top to bottom. The inputs in blue sum to 10 and 26 locally. Both roots exchange those sums, add them and multicast 36 to the GPUs in green.</figcaption></figure>
+<p>When all roots do this for different pieces, the first stage is a local <b>ReduceScatter</b>. Each GPU holds a different piece of the local sum. The last stage is a local <b>AllGather</b>, which assembles the completed pieces on every GPU.</p>
+<p>Within one server, the combination of load-reduce and multicast is called <b>two-shot</b>. The issuing GPU belongs to the switch team. Sending a multicast therefore uses the issuer’s incoming bandwidth too.</p>
+<h3>Hardware and modeling assumptions</h3>
+<table class="text"><thead><tr><th>Variable</th><th>Configuration</th></tr></thead><tbody>
+<tr><th>Primary topology</th><td>2, 4 or 8 equal servers with 8 GPUs each. Each server is one NVLink domain. The network allows any pair of NICs to communicate without an extra shared bottleneck.</td></tr>
+<tr><th>NIC line rate per GPU</th><td>400 Gb/s. Throughout this report, an asterisk marks a hypothetical 800 Gb/s H100 configuration. One byte has eight bits.</td></tr>
+<tr><th>Idealized model</th><td>Payload bytes only. The H100 NVLink rating used in the study is 478 GB/s per direction. A 400 Gb/s NIC supplies 50 GB/s.</td></tr>
+<tr><th>Model with packet costs</th><td>Communication costs include control traffic. The raw NVLink limit is 420 GB/s per direction. NICs are assumed to deliver 92% of line rate, or 46 GB/s at 400 Gb/s.</td></tr>
+<tr><th>Throughput and gain</th><td>Throughput is payload per GPU divided by time (reciprocal of M1). Gain is 100 × (candidate throughput ÷ baseline throughput − 1), derived from M2.</td></tr>
+<tr><th>Construction check</th><td>M3 is time for the constructed trees divided by the model’s lower bound on time. A ratio of 1 proves the constructed rate reaches the bound.</td></tr>
+</tbody></table>
+<p class="sources">Study design &nbsp;·&nbsp; <code>01_multimem_optimum.md</code> &nbsp;·&nbsp; <code>../00_common_setup.md</code> &nbsp;·&nbsp; <code>run_unequal.py</code></p>
+</section>
+<section id="forestcoll" data-title="1.1 · ForestColl in six phases">
+<div class="label">1.1 &nbsp; / &nbsp; The released implementation</div>
+<h2>From physical links to an AllReduce</h2>
+<p><b>ForestColl solves a broadcast problem first.</b> It determines how fast all GPUs can distribute their pieces, constructs trees that attain that rate, then reverses the trees to obtain reduction. That last choice is what several methods in this study reconsider.</p>
+<p>Paper references in this section use <i>ForestColl</i> §§5.2–5.7 and Appendices E–G.</p><p>The function <code>optimal_pipeline_spanning_trees</code> takes the physical graph through rate selection, switch removal, tree packing and path verification (P1–P5). ForestColl then reverses the broadcast trees to form AllReduce (<a href="#p6">P6</a>). These labels describe the Python implementation and are separate from the paper’s algorithm numbers.</p>
+<div class="wrap"><table class="text phaseindex"><thead><tr><th>Phase</th><th>Question answered</th><th>Output passed forward</th></tr></thead><tbody>
+<tr><th><a href="#p1">P1 · Build the graph</a></th><td>Which links can carry traffic?</td><td>Directed physical links and capacities</td></tr>
+<tr><th><a href="#p2">P2 · Find the rate</a></th><td>What common rate can every root sustain?</td><td>A rate and integer budgets for tree copies</td></tr>
+<tr><th><a href="#p3">P3 · Remove switches</a></th><td>Which GPU pairs can use those budgets?</td><td>A GPU graph and a map back to physical paths</td></tr>
+<tr><th><a href="#p4">P4 · Pack trees</a></th><td>How can all roots reach every GPU together?</td><td>Logical broadcast trees and copy counts</td></tr>
+<tr><th><a href="#p5">P5 · Restore paths</a></th><td>Which links carry each tree, and do they fit?</td><td>Physical routes and copy counts</td></tr>
+<tr><th><a href="#p6">P6 · Form AllReduce</a></th><td>How are contributions collected and results distributed?</td><td>Reversed reduction trees and forward broadcasts</td></tr>
+</tbody></table></div>
+<div class="summary"><p><b>One example through all six phases</b> · The saved code trace uses two servers, A and B, each with four GPUs. Its idealized bandwidths are 10 units for NVLink and 2 for the NIC, per GPU per direction. These are illustrative units, separate from the H100 performance tables.</p>
+<p>Imagine a 48 MB result split equally among eight GPUs. Each root owns 6 MB. We will follow A0’s 6 MB and see why the code divides it into pieces of 3, 2 and 1 MB.</p></div>
+<h3 id="p1">P1 · Build the physical graph</h3>
+<p>Each GPU has an outgoing and incoming link to its local NVSwitch and another pair to a shared network switch. GPU nodes originate and consume data. Switch nodes only forward it in the original graph.</p>
+<p>Following ForestColl §5.2, write <i>G = (V<sub>s</sub> ∪ V<sub>c</sub>, E)</i>. The sets <i>V<sub>s</sub></i> and <i>V<sub>c</sub></i> contain switches and compute nodes respectively. Each directed edge <i>e ∈ E</i> has bandwidth <i>b<sub>e</sub></i>.</p>
+<p>There are <i>N = |V<sub>c</sub>|</i> GPUs. Let <i>B<sup>+</sup>(S)</i> be the total bandwidth leaving a set of nodes <i>S</i>, and <i>B<sup>−</sup>(v)</i> the total bandwidth entering node <i>v</i>. For GPU A0, the incoming bandwidth is 10 + 2 = 12.</p>
+<p class="note">The paper uses integer link bandwidths for the search. The Python wrapper rescales fractional capacities to integers and converts back on return. The recorded example already has integer bandwidths.</p>
+{{srcP1}}
+<h3 id="p2">P2 · Find the fastest common broadcast rate</h3>
+<p>Each GPU broadcasts a shard of size <i>M/N</i>, where <i>M</i> is the full result size. In §5.2, <i>x</i> is the trial broadcast rate per root and <i>x<sup>∗</sup></i> is the largest feasible rate. Algorithm 1 searches for its reciprocal.</p>
+<div class="eq">T<sub>comm</sub> = (M/N) · (1/x)<br>1/x<sup>∗</sup> = max<sub>S ⊂ V, S ⊉ V<sub>c</sub></sub> |S ∩ V<sub>c</sub>| / B<sup>+</sup>(S) = p/q</div>
+<p>Take a set <i>S</i> that leaves at least one GPU outside. Each GPU inside must get its shard across the cut. Together they require <i>|S ∩ V<sub>c</sub>| · x ≤ B<sup>+</sup>(S)</i>.</p>
+<p>For example, put every node except A0 inside <i>S</i>. The seven other roots must send their shards through the links entering A0. That gives <i>7x ≤ 12</i>.</p>
+<h4>Algorithm 1 · Check all cuts with max-flow</h4>
+<p>Add a temporary source <i>s</i> and an edge of capacity <i>x</i> from it to each GPU. Let <i>F</i> denote maximum flow in this augmented graph. A target’s own shard can arrive directly from <i>s</i>, so the target must receive all <i>Nx</i> units.</p>
+<div class="eq">F(s, v) = Nx &nbsp; for every v ∈ V<sub>c</sub></div>
+<p>Each target is tested separately because a broadcast can reuse a transmission. If any target fails, the trial rate is too high. Binary search narrows the interval for <i>1/x<sup>∗</sup></i> until it contains a unique reduced fraction <i>p/q</i> with <i>q ≤ min<sub>v ∈ V<sub>c</sub></sub> B<sup>−</sup>(v)</i>.</p>
+<div class="eq">Trace &nbsp;·&nbsp; 1/x<sup>∗</sup> = p/q = 7/12 &nbsp; ⇒ &nbsp; x<sup>∗</sup> = q/p = 12/7</div>
+<h4>§5.2 · Determine the bandwidth per tree and the number of trees</h4>
+<p>Let <i>y</i> be the bandwidth assigned to one tree copy. Each GPU needs a whole number <i>k = x<sup>∗</sup>/y</i> of copies, and each link must accommodate a whole number <i>b<sub>e</sub>/y</i> of copies. ForestColl uses the greatest common divisor of <i>q</i> and the link bandwidths.</p>
+<div class="eq">y = gcd(q, {b<sub>e</sub>}<sub>e ∈ E</sub>) / p<br>k = x<sup>∗</sup> / y &nbsp; &nbsp; c<sub>e</sub> = b<sub>e</sub> / y</div>
+<p>The saved trace gives <i>p = 7</i> and <i>q = 12</i>. Since gcd(12, 10, 2) = 2, the tree bandwidth is <i>y = 2/7</i>. Dividing the root rate by the tree bandwidth gives <i>k = (12/7) ÷ (2/7) = 6</i>.</p>
+{{budget}}
+<p>Each of A0’s six copies carries 1 MB in the 48 MB example. Several copies can follow the same route.</p>
+<div class="summary"><p><b>Appendix E.1 and the Python implementation.</b> The paper also defines <i>U = 1/y</i>, which corresponds to <code>U</code> in <code>binary_search</code>. The variable <code>one_div_x_star</code> stores <i>p/q</i>.</p>
+<div class="eq">U = p / gcd(q, {b<sub>e</sub>}<sub>e ∈ E</sub>) = 7/2<br>U/k = 1/x<sup>∗</sup> = p/q = 7/12</div></div>
+<h4>Algorithm 5 · What changes when k is fixed?</h4>
+<p>In the default search above, <i>k</i> is an output. In the fixed-count search (§5.5, Appendix E.4), <i>k</i> is an input. For each fixed <i>k</i>, Algorithm 5 searches for the largest feasible <i>y<sup>∗</sup></i> by bisecting <i>1/y</i>.</p>
+<p>Link budgets now round down, because the prescribed count can prevent an exact division.</p>
+<div class="eq">c<sub>e</sub> = ⌊b<sub>e</sub>/y⌋ &nbsp; &nbsp; c(s,v) = k &nbsp; &nbsp; F(s,v) = Nk for every GPU v</div>
+<p>Here the search fraction represents <i>1/y<sup>∗</sup></i>. The resulting per-root rate is <i>ky<sup>∗</sup></i>, which may be below the unrestricted <i>x<sup>∗</sup></i>.</p>
+{{srcP2}}
+<h3 id="p3">P3 · Replace switch paths with logical GPU edges</h3>
+<p>To build a broadcast tree, ForestColl needs to know how many copies one GPU can send to another. The physical graph <i>G</i> gives separate budgets for the links into and out of a switch. Algorithm 2 pairs those links so the tree builder can work with one edge per GPU pair in <i>H = (V<sub>c</sub>, E′)</i>.</p>
+<h4>What does one split do?</h4>
+<p>Follow one copy along <b>A0 → network switch → A1</b>. It uses one unit on the way into the switch and one on the way out. ForestColl reserves both units together and gives the tree builder one unit on the logical edge <b>A0 → A1</b>.</p>
+<p>The data still travels over both physical links.</p>
+<p>In the paper, <i>u</i> is A0, <i>w</i> is the switch and <i>t</i> is A1. The two links are <i>e = (u,w)</i> and <i>f = (w,t)</i>. Their remaining budgets <i>c<sub>e</sub></i> and <i>c<sub>f</sub></i> count how many more copies each can carry across all roots.</p>
+<div class="eq">0 ≤ γ ≤ min(c<sub>e</sub>, c<sub>f</sub>)</div>
+<p><b>γ counts how many copies ForestColl assigns to this path.</b> Each copy needs both links, so the smaller remaining budget sets the upper limit. In Trace A both links have seven units available, which leaves a choice of any whole number from zero to seven.</p>
+<h4>Why does ForestColl choose four when both links can carry seven?</h4>
+<p>A0 and A1 share server A. The network switch sits outside the server and can send traffic back to A1. Every copy routed back this way uses one of server A’s outgoing network units that could otherwise carry data to server B.</p>
+<div class="wrap"><table class="text"><thead><tr><th>Server A’s outgoing network capacity</th><th>Copies</th></tr></thead><tbody>
+<tr><td>Four GPUs each have seven outgoing units.</td><td>4 × 7 = 28</td></tr>
+<tr><td>Each of the four roots on A has six copies. Every copy must reach B at least once.</td><td>4 × 6 = 24</td></tr>
+<tr><td>How many units can return to A while leaving enough for B?</td><td><b>28 − 24 = 4</b></td></tr>
+</tbody></table></div>
+<p>With four copies routed back to A1, 24 units remain for B. A fifth would leave only 23. This check of the boundary around server A gives one upper bound on γ.</p>
+<p>ForestColl must also check the rest of the graph. It chooses the largest γ that keeps the maximum flow from the artificial source <i>s</i> to each GPU <i>v</i> at <i>Nk</i>. Here all eight GPUs pass that test at <b>γ = 4</b>, with <i>F(s,v) = 8 × 6 = 48</i>.</p>
+<h4>How do the three capacities change?</h4>
+<p>Read ← as “replace the old value with the value on the right.” Starting with no logical capacity assigned between A0 and A1, the three updates for this path are simultaneous.</p>
+<div class="wrap"><table class="text"><thead><tr><th>Edge</th><th>Update</th><th>Copies</th></tr></thead><tbody>
+<tr><td>A0 → network switch</td><td><i>c<sub>e</sub> ← c<sub>e</sub> − γ</i></td><td>7 − 4 = <b>3</b></td></tr>
+<tr><td>Network switch → A1</td><td><i>c<sub>f</sub> ← c<sub>f</sub> − γ</i></td><td>7 − 4 = <b>3</b></td></tr>
+<tr><td>A0 → A1, logical edge</td><td><i>c<sub>(u,t)</sub> ← c<sub>(u,t)</sub> + γ</i></td><td>0 + 4 = <b>4</b></td></tr>
+</tbody></table></div>
+<p>The two subtractions account for the same four copies on successive links. The addition counts those four copies once at their destination. The remaining three units on each physical link are available for other pairings.</p>
+<figure>{{splitDiagram}}<figcaption><b>Trace A · All routes from A0 after pairing.</b> The four copies through the network switch and 35 through NVSwitch A give the tree builder 39 units on A0 → A1. The remaining three outbound network units from A0 go to B0.</figcaption></figure>
+<p>The implementation records the physical paths in <code>edge_map</code>, removes exhausted switch links and rechecks flow to every GPU. Each logical edge has one receiver, so the tree builder cannot use one send to deliver a copy to several GPUs through the switch.</p>
+{{srcP3}}
+<h3 id="p4">P4 · Pack broadcast trees into the GPU graph</h3>
+<p>Algorithm 4 starts with one unfinished tree per root <i>u</i>. Its reached set is <i>R<sub>u,1</sub> = {u}</i> and its multiplicity is <i>m(R<sub>u,1</sub>) = k</i>. A multiplicity of six means that six copies currently share the same edges.</p>
+<p>For the current tree <i>R<sub>1</sub></i>, pick an edge <i>(x,y)</i> from a reached node to an unreached one. Here <i>x</i> and <i>y</i> denote vertices, as in Appendix E.3. The remaining edge capacity is <i>g(x,y)</i>.</p>
+<p>In the auxiliary graph <i>D</i>, connect <i>x</i> to each other unfinished tree’s source with capacity equal to that tree’s multiplicity. Equation (4) gives the largest number <i>μ</i> of copies that may extend along this edge.</p>
+<div class="eq">μ = min{g(x,y), m(R<sub>1</sub>), F(x,y; D) − ∑<sub>i ≠ 1</sub> m(R<sub>i</sub>)}</div>
+<p>Zero means skip the edge. If only some copies fit, split the unfinished tree. Continue the accepted copies through the edge and leave the others free to take a different path.</p>
+<figure>{{packing}}<figcaption><b>Trace B</b> The first four edge tests for A0’s first unfinished tree. A0 → B0 accepts only three copies. A1 → B1 later accepts zero for this branch, even though another branch can use it.</figcaption></figure>
+<p>Each completed tree on eight GPUs has seven logical edges. For every root, the copy counts of its completed trees must add up to six.</p>
+{{srcP4}}
+<h3 id="p5">P5 · Restore the switch paths for each tree</h3>
+<div class="summary"><p><b>Where to look in the paper.</b> At the end of §5.4, follow <b>Figure 8(a) → 8(b)</b>. This report labels that transition P5 so we can see exactly where the experiment adds multimem pruning.</p>
+<p>Appendix E.3 explains how to recover the paths and shows another example in <b>Figure 16(c) → 16(d)</b>. Algorithm 3 creates the table called <code>routing</code> during switch removal. ForestColl reads that table here.</p></div>
+<h4>Why does the tree need a lookup table?</h4>
+<p>Suppose a tree says <b>A0 → A1</b>. We know who sends and who receives. But did the data travel through NVSwitch A or the network switch?</p>
+<div class="wrap"><table class="text"><thead><tr><th>Step</th><th>What we know about A0 → A1 in the saved trace</th></tr></thead><tbody>
+<tr><th>Remove switches (P3)</th><td>ForestColl combines 35 copies through NVSwitch A and 4 through the network switch into one logical edge with capacity 39. It saves the two amounts separately.</td></tr>
+<tr><th>Pack trees (P4)</th><td>The tree builder can use A0 → A1 up to 39 times across all roots. It sees only the endpoints and the available capacity.</td></tr>
+<tr><th>Restore paths (P5)</th><td>For each use of A0 → A1, ForestColl takes one unit from a saved route. For example, the first group below uses A0 → network switch → A1 three times.</td></tr>
+</tbody></table></div>
+<p><b>The sender, receiver and tree rate stay the same.</b> ForestColl fills in the switches along the path. If copies of one logical tree use different paths, the code lists those copies in separate groups.</p>
+<figure>{{mapped}}<figcaption><b>Trace C · Read the “A0 → A1 via” column.</b> Of the six copies rooted at A0, three use the network switch and three use NVSwitch A on this hop. The 39 units above also cover copies that A0 forwards for other roots.</figcaption></figure>
+<p>The data column follows directly from the copy counts. A0 owns 6 MB split into six equal pieces, so the first group carries 3 × 1 MB = 3 MB. Recovering the paths leaves that share unchanged.</p>
+<h4>What does the Python code check?</h4>
+<p>In <code>pipeline_allgather.py</code>, <code>flat_edge_map</code> follows the saved <code>edge_map</code> entries through any intermediate switches. <code>mapBackSwitchNodes</code> combines the resulting paths into the schedule for each tree.</p>
+<p>After mapping, <code>optimal_pipeline_spanning_trees</code> checks that each tree reaches every GPU, each root still has <i>k</i> copies and the combined traffic fits every directed link. These checks verify the schedule at the rate already selected.</p>
+<p><b>Figure 8(b) still shows point-to-point transfers.</b> In §5.6, Figure 8(b) → 8(c), ForestColl removes redundant sends through a multicast-capable switch. Methods C and D use the recovered paths to identify such opportunities on NVSwitch.</p>
+{{srcP5}}
+<h3 id="p6">P6 · Reverse the trees and pipeline AllReduce</h3>
+<figure><div class="drawing"><svg viewBox="0 0 800 214" role="img" aria-label="A0 tree one. Reduction follows arrows toward A0 through both branches. Broadcast reverses all arrows.">
+<defs><marker id="phArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#456573"/></marker>
+<g id="phaseNodes"><g fill="#e5f3ed"><rect x="70" y="16" width="280" height="68" rx="8"/><rect x="70" y="114" width="280" height="68" rx="8"/></g>
+<g fill="#183f4a"><circle cx="105" cy="50" r="19"/><circle cx="175" cy="50" r="19"/><circle cx="245" cy="50" r="19"/><circle cx="315" cy="50" r="19"/><circle cx="105" cy="148" r="19"/><circle cx="175" cy="148" r="19"/><circle cx="245" cy="148" r="19"/><circle cx="315" cy="148" r="19"/></g>
+<g text-anchor="middle" font-size="14"><text x="105" y="55" style="fill:white">A0</text><text x="175" y="55" style="fill:white">A1</text><text x="245" y="55" style="fill:white">A2</text><text x="315" y="55" style="fill:white">A3</text><text x="105" y="153" style="fill:white">B0</text><text x="175" y="153" style="fill:white">B1</text><text x="245" y="153" style="fill:white">B2</text><text x="315" y="153" style="fill:white">B3</text></g></g></defs>
+<use href="#phaseNodes"/><use href="#phaseNodes" x="380"/>
+<g fill="none" stroke="#456573" stroke-width="2.4" marker-end="url(#phArrow)">
+<path d="M154 50H126"/><path d="M224 50H196"/><path d="M294 50H266"/><path d="M154 148H126"/><path d="M224 148H196"/><path d="M294 148H266"/><path d="M105 127V71"/>
+<path d="M506 50H534"/><path d="M576 50H604"/><path d="M646 50H674"/><path d="M506 148H534"/><path d="M576 148H604"/><path d="M646 148H674"/><path d="M485 71V127"/></g>
+<g text-anchor="middle" font-weight="600"><text x="210" y="104">Reduce to A0</text><text x="590" y="104">Broadcast from A0</text></g></svg></div>
+<figcaption><b>Trace D</b> The first A0 tree, covering three 1 MB chunks. Upper and lower rows represent servers A and B. Arrows show logical transfers, with the same physical paths used in opposite directions.</figcaption></figure>
+<p>Consider one chunk from the first A0 tree. On the remote branch, reduction flows from B3 through B2 and B1 to B0, then across the network to A0. A0 combines the remote contribution with the local sum and broadcasts the result along the forward paths.</p>
+<p>A root can begin broadcasting one completed chunk while another chunk is still reducing. The topology determines how much traffic can overlap. For a directed physical link <i>e</i>, the reduction traffic is the forward tree load on its opposite link <i>ē</i>.</p>
+<div class="eq">Chunk size = M / (N · k)<br>AllReduce time = M / (N · k) × max<sub>e</sub> [(L<sub>e</sub> + L<sub>ē</sub>) / b<sub>e</sub>]</div>
+<p>In the trace, all 32 directed physical links fill their budgets. Each NVLink direction carries 35 forward and 35 reverse copies, while each NIC direction carries 7 and 7. The maximum is therefore both 70 ÷ 10 and 14 ÷ 2, or 7 time units per 1 MB chunk in the example.</p>
+<div class="eq">AllGather = 48 / 3.5 = 13.714 rate units<br>AllReduce = 48 / 7 = 6.857 rate units</div>
+<p>The factor of two follows from these balanced loads. The experiment checks the reversed-tree loads explicitly. Joint Planning removes the requirement that the reduction paths mirror the broadcast paths.</p>
+<p class="note">The XML exporter assigns chunks, channels and dependencies for prepared unit-copy trees. The experiment evaluates modeled loads. It does not time XML execution or run a GPU kernel.</p>
+{{srcP6}}
+<p class="sources">Recorded example &nbsp;·&nbsp; <code>presentation/code_walkthrough/trace_walkthrough.py</code> &nbsp;·&nbsp; <code>results/2026-12-17/walkthrough_trace.json</code> &nbsp;·&nbsp; <a href="#sources">Download original files</a></p>
+</section>
+<section id="implementation" data-title="1.2 · Changes by method">
+<div class="label">1.2 &nbsp; / &nbsp; From the released solver to the ten methods</div>
+<h2>Which ForestColl decisions change?</h2>
+<h3 id="transfer-types">What can the switch do for one piece of data?</h3>
+<p>Suppose A0 holds a 1 MB result that A1, A2 and A3 need. A <b>point-to-point transfer</b> has one sender and one receiver. It can travel through NVSwitch inside a server or through network cards (NICs) between servers.</p>
+<p>A0 sends one copy to A1, one to A2 and one to A3, for a total of 3 MB through NVSwitch. With a <b>multimem multicast</b>, A0 sends 1 MB into NVSwitch and the switch makes the copies. These numbers count payload before packet overhead.</p>
+<figure><div class="drawing"><svg viewBox="0 0 860 244" role="img" aria-label="Before pruning A0 sends three separate copies. After pruning A0 sends one and the switch distributes it to four GPUs. Both preserve one NIC transfer.">
+<defs><marker id="send" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#4166af"/></marker></defs>
+<rect width="416" height="244" rx="12" fill="#edf1f8"/><rect x="444" width="416" height="244" rx="12" fill="#e5f3ed"/>
+<g text-anchor="middle" font-weight="600"><text x="208" y="28">Point-to-point · three sends</text><text x="652" y="28">Multicast · one local send</text></g>
+<g fill="none" stroke="#4166af" stroke-width="2.5" marker-end="url(#send)"><path d="M196 83V117"/><path d="M208 83V117"/><path d="M220 83V117"/><path d="M140 151L101 190"/><path d="M208 151V190"/><path d="M276 151L315 190"/></g>
+<g fill="none" stroke="#007867" stroke-width="2.5" marker-end="url(#arr)"><path d="M652 83V117"/><path d="M562 151L523 190"/><path d="M622 151L609 190"/><path d="M682 151L695 190"/><path d="M742 151L781 190"/></g>
+<path d="M231 63H390M675 63H834" stroke="#bc4a20" stroke-width="2" stroke-dasharray="5 3"/>
+<g font-size="14"><text x="250" y="55">NIC → server B</text><text x="694" y="55">NIC → server B</text></g>
+<rect x="88" y="118" width="240" height="33" rx="6" fill="#4166af"/><rect x="532" y="118" width="240" height="33" rx="6" fill="#007867"/>
+<g text-anchor="middle"><text x="208" y="140" style="fill:white">NVSwitch</text><text x="652" y="140" style="fill:white">NVSwitch</text></g><circle cx="208" cy="63" r="19" fill="#4166af"/><text x="208" y="68" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">A0</text><circle cx="652" cy="63" r="19" fill="#007867"/><text x="652" y="68" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">A0</text><circle cx="101" cy="211" r="19" fill="#4166af"/><text x="101" y="216" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">A1</text><circle cx="208" cy="211" r="19" fill="#4166af"/><text x="208" y="216" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">A2</text><circle cx="315" cy="211" r="19" fill="#4166af"/><text x="315" y="216" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">A3</text><circle cx="523" cy="211" r="19" fill="#007867"/><text x="523" y="216" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">A0</text><circle cx="609" cy="211" r="19" fill="#007867"/><text x="609" y="216" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">A1</text><circle cx="695" cy="211" r="19" fill="#007867"/><text x="695" y="216" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">A2</text><circle cx="781" cy="211" r="19" fill="#007867"/><text x="781" y="216" text-anchor="middle" style="fill:white;font-size:15px;font-weight:600">A3</text></svg></div><figcaption><b>Figure 2</b>The H100 model counts A0 among the four multicast recipients. The issuer’s three local sends become one switch write, while the dashed transfer to the other server stays in place. Reversing the local operation gives a load-reduce.</figcaption></figure>
+<p>For <b>reduction</b>, suppose the four GPUs hold 1, 2, 3 and 4. With point-to-point sends, A0 can receive 2, 3 and 4 separately and add them to its own 1. With <b>multimem load-reduce</b>, NVSwitch combines all four contributions and returns 10 to A0.</p>
+<p>Both group operations are local to one NVSwitch domain in this experiment. A message between servers still has one sender and one receiver. A schedule can mix all three kinds of operation.</p>
+<h3>What does each method get to choose?</h3>
+<p>All ten methods must compute the same sum and deliver it to every GPU. Who chooses the routes for collecting contributions and distributing the result? When can that choice take advantage of the switch?</p>
+<p><b>Pruning</b> starts with a tree built from point-to-point sends. It replaces repeated local sends of the same piece with multicast, or combines contributions with load-reduce. The transfers between servers stay in place.</p>
+<p>A tree’s <b>share</b> is the fraction of a root’s data it carries. For example, a 90% share means 90 MB out of 100 MB. <b>Refitting</b> lets the solver change those amounts after pruning.</p>
+{{registry}}
+<p class="summary"><b>Two comparisons explain most of the experiment.</b> C and D ask which tree count to pick, while <a href="#tree-shares">E, F and G</a> ask how much data to put on routes we already have. Method I can also build new trees if another combination of transfers would be faster.</p>
+<h3 id="resources">What do links and ports measure?</h3>
+<p>Imagine A0 sending 1 MB to A1 through NVSwitch. Ignore packet overhead for this example. Both models account for the same traffic.</p>
+<div class="wrap"><table class="text"><thead><tr><th>Resource model</th><th>Where does the 1 MB count?</th><th>What limits the transfer?</th></tr></thead><tbody>
+<tr><th>Directed links</th><td>1 MB on A0 → NVSwitch and 1 MB on NVSwitch → A1.</td><td>Each arrow in the physical graph has its own bandwidth limit. All traffic using that arrow shares the limit.</td></tr>
+<tr><th>GPU ports</th><td>1 MB on A0’s outgoing NVLink port and 1 MB on A1’s incoming NVLink port.</td><td>Each GPU has four bandwidth limits. NVLink and the NIC each have separate send and receive limits.</td></tr>
+</tbody></table></div>
+<p>If A0 also sends 1 MB to A2, both models charge A0 for 2 MB. In the link model the two paths share A0 → NVSwitch. In the port model both sends use A0’s outgoing NVLink budget.</p>
+<p>These experiments assume the switches can carry all traffic allowed by their attached GPU links. That lets the joint solver charge an operation directly to the participating GPUs. A topology with a shared, bandwidth-limited link between switches would need an extra constraint for that link.</p>
+<p>The resource model and the allowed operations are separate choices. B uses ports with point-to-point sends only. I uses ports too, and can charge one multicast send to the issuer and a receive to every group member.</p>
+<h3>Phase comparison</h3><p>The second column describes the bandwidth limits used to build the initial plan. C and D build trees on a link graph and later use port traffic to score them. Select a column heading to revisit that decision.</p>
+<div class="wrap"><table class="delta"><thead><tr><th>Method</th><th><a href="#resources">Initial bandwidth limits</a></th><th><a href="#p2">Find the rate (P2)</a></th><th><a href="#p3">Remove switches (P3)</a> and <a href="#p4">build trees (P4)</a></th><th><a href="#p5">Restore paths (P5) and method-specific changes</a></th><th><a href="#p6">Plan reduction (P6)</a></th></tr></thead><tbody>
+<tr><th>{{A}}</th><td>Links</td><td>AllGather</td><td>Split switch paths, pack trees</td><td>Restore paths, keep copy counts</td><td>Reverse broadcast</td></tr>
+<tr><th>{{B}}</th><td>Ports</td><td>Joint rate without multimem</td><td>Allocate point-to-point transfers directly</td><td>Port limits in the solve</td><td>Plan with broadcast</td></tr>
+<tr><th>{{C}}</th><td>Links</td><td>Search rate at each fixed k</td><td>Split switch paths, pack trees</td><td>Rank before pruning</td><td>Reverse, load-reduce</td></tr>
+<tr><th>{{D}}</th><td>Links</td><td>Try fixed counts and the default search</td><td>Split switch paths, pack trees</td><td>Prune, then rank</td><td>Reverse, load-reduce</td></tr>
+<tr><th>{{E}}</th><td>Ports</td><td>Joint rate without multimem</td><td>Construct a plan matching B’s rate</td><td>Prune, keep shares</td><td>Prune separately</td></tr>
+<tr><th>{{F}}</th><td>Ports</td><td>Joint rate without multimem</td><td>Keep routes used in each phase</td><td>Prune, refit shares</td><td>Prune separately</td></tr>
+<tr><th>{{G}}</th><td>Ports</td><td>Joint rate without multimem</td><td>Allow each route in both directions</td><td>Prune, refit shares</td><td>Prune separately</td></tr>
+<tr><th>{{H}}</th><td>Local and NIC limits</td><td>Slower stage</td><td>Prescribe local and network stages</td><td>Fixed pieces by GPU index</td><td>Local load-reduce</td></tr>
+<tr><th>{{I}}</th><td>Ports</td><td>Joint with multimem</td><td>Search for trees with switch operations</td><td>Fit shares while adding trees</td><td>Plan with broadcast</td></tr>
+<tr><th>{{J}}</th><td>Ports</td><td>Joint rates on fixed trees</td><td>Keep original and pruned versions</td><td>Fit shares across all versions</td><td>Allow every reverse</td></tr>
+</tbody></table></div>
+<p class="note">Joint Planning and the multimem-integrated optimizer decide how much bandwidth to reserve for reduction while calculating the rate. Their reduction column describes that decision, even though it happens earlier in the calculation. Select any method name for the implementation.</p>
+<h3>How to read the performance comparisons</h3>
+<p>For the full AllReduce, let <i>l<sub>p</sub></i> be wire bytes at port <i>p</i> per byte of the input array on one GPU. Let <i>B<sub>p</sub></i> be that port’s capacity. For any fixed schedule, the busiest port determines its rate.</p>
+<div class="eq">R(schedule) = 1 / max<sub>p</sub> (l<sub>p</sub> / B<sub>p</sub>)</div>
+<p>For example, charging a 46 GB/s NIC 0.20 bytes per input byte caps the rate at 46 ÷ 0.20 = 230 GB/s. Reducing NVLink traffic alone cannot lift this cap. The methods below differ in what they can change before computing this score.</p>
+<p class="note">We now return to the packet model for two eight-GPU H100 servers at 400 Gb/s per GPU unless stated otherwise. Each example uses 100 MB per root to illustrate the recorded shares without assuming a measured latency. Select a function to inspect its source lines offline.</p>
+<h3>A and B · Who chooses the reduction routes?</h3>
+<h4 id="arm-A">{{A}}</h4>
+<p class="summary">Imagine drawing arrows from the GPU holding a result to every GPU that needs it. ForestColl uses that drawing twice. Contributions travel back along the arrows to form the sum, then the sum travels forward.</p>
+<p>If A0 sends to B0 and both GPUs forward copies to local peers, reverse every arrow to obtain the reduction tree. Those peers send contributions toward their leaders, and B0 sends its partial sum to A0.</p>
+<p><b>Implementation.</b> The released solver searches for the highest feasible AllGather rate, removes switches from the graph, builds GPU trees and maps the edges back to physical paths. It returns the paths and the number of copies of each tree, which determine the data split.</p>
+<p>The experiment reports half the optimized AllGather rate for AllReduce and checks the combined loads of forward and reversed trees. The XML exporter illustrates how chunks can overlap. The throughput experiment does not execute that XML.</p>
+{{srcA}}
+<h4 id="arm-B">{{B}}</h4>
+<p class="summary">What if the best way to collect contributions differs from the best way to distribute the sum? B lets the two phases take different routes while sharing the same link bandwidth. Every send still goes to one receiver.</p>
+<p>Original ForestColl <a href="#p2">finds the best AllGather rate (P2)</a> and later <a href="#p6">reverses the broadcast trees for reduction (P6)</a>. Joint Planning can choose different routes for the two directions because it considers their combined load from the start.</p>
+<p>The experiment’s joint solver represents point-to-point transfers directly. It bypasses ForestColl’s separate steps for <a href="#p3">removing switches (P3)</a> and <a href="#p4">packing broadcast trees (P4)</a>.</p>
+<p>Appendix G, Equation (5), assigns each GPU <i>v</i> a root rate <i>x<sub>v</sub></i>. Each link <i>(u,v)</i> has bandwidth reservations <i>c<sup>RE</sup><sub>(u,v)</sub></i> for reduction and <i>c<sup>BC</sup><sub>(u,v)</sub></i> for broadcast. The two directions must carry the same aggregate root rate.</p>
+<div class="eq">Maximize ∑<sub>v ∈ V<sub>c</sub></sub> x<sub>v</sub> &nbsp; · &nbsp; T<sub>comm</sub> = M / ∑<sub>v ∈ V<sub>c</sub></sub> x<sub>v</sub><br>c<sup>RE</sup><sub>(u,v)</sub> + c<sup>BC</sup><sub>(u,v)</sub> ≤ b<sub>(u,v)</sub><br>F(s,t) ≥ ∑<sub>v</sub> x<sub>v</sub> &nbsp; and &nbsp; F(t,s) ≥ ∑<sub>v</sub> x<sub>v</sub> &nbsp; for every GPU t</div>
+<p>The first flow test uses the broadcast reservations, and the reverse test uses the reduction reservations. The experiment implements the shared resource limits as GPU port constraints.</p>
+<p>B can send part of the 100 MB by a different route during broadcast than it used during reduction. In the two-server 400 Gb/s solution, 9.50 MB of broadcast traffic uses NICs alone and none of the reduction traffic does.</p>
+<p>With <code>semantics="none"</code>, the linear program allocates point-to-point transfers to both phases. It balances the total amounts reduced and broadcast by each root and limits their combined port traffic. The output is a rate and traffic allocation.</p>
+<p>Pruning needs actual trees. On these equal servers, E1.11 builds a tree with the fewest network transfers and another using NICs alone, then solves for their shares in each phase. It checks that the rate before pruning matches B’s unrestricted bound before using these trees in E–G.</p>
+{{srcB}}
+
+<h3 id="count-search">C and D · Why try several values of k if ForestColl already found one?</h3>
+<p class="summary"><b>One default ForestColl run gives one tree count.</b> C and D compare schedules from several independent runs. They ask whether the best schedule changes once NVSwitch can copy data or combine contributions.</p>
+<p>Here <i>k</i> counts tree copies per root. The <a href="#p2">rate search (P2)</a> has two modes. Both optimize point-to-point AllGather before any pruning.</p>
+<div class="wrap"><table class="text"><thead><tr><th>ForestColl call</th><th>What does the search decide?</th><th>Where does k come from?</th></tr></thead><tbody>
+<tr><th>Default · §5.2<br><code>binary_search()</code></th><td>Find the best common rate <i>x<sup>∗</sup></i> and derive the per-tree rate <i>y</i>.</td><td><b>Output.</b> Compute <i>k = x<sup>∗</sup>/y</i>. The two-server example gives 3,937.</td></tr>
+<tr><th>Fixed count · §5.5<br><code>binary_search_fixed_k(3)</code></th><td>Find the highest per-tree rate <i>y<sup>∗</sup></i> feasible with three copies. The root rate is <i>3y<sup>∗</sup></i>.</td><td><b>Input.</b> The caller supplies 3. It stays 3 throughout this run.</td></tr>
+</tbody></table></div>
+<p><b>Thousands of copies can complicate execution.</b> At the end of §5.5 the authors describe trying <i>k &lt; 10</i> when the default count is too large. In this example three copies already give 220.8 GB/s before pruning, close to 221.0 GB/s with 3,937.</p>
+<h4>Why does C choose three trees per root while D chooses one?</h4>
+<p>Suppose each root has 120 MB to broadcast. With <i>k = 1</i>, one tree carries all 120 MB. With <i>k = 3</i>, three trees carry 40 MB each.</p>
+<p><b>Pruning changes how a tree sends its data.</b> For example, if a GPU sends the same 40 MB to three local peers, it can send 40 MB once and let NVSwitch make the copies. That tree still carries 40 MB, and the other two trees still carry their own pieces.</p>
+<p>Here are the modeled AllReduce rates for those two choices on two eight-GPU servers with 400 Gb/s NICs per GPU. Both methods use multimem in the final schedule. They differ in whether the savings from multimem influence the choice of <i>k</i>.</p>
+<div class="wrap"><table class="text"><thead><tr><th>Trees per root</th><th>Point-to-point only<br>C chooses using these rates</th><th>After pruning<br>D chooses using these rates</th></tr></thead><tbody>
+<tr><th>1 × 120 MB</th><td>210.5 GB/s</td><td><b>275.1 GB/s · D picks 1</b></td></tr>
+<tr><th>3 × 40 MB</th><td><b>220.8 GB/s · C picks 3</b></td><td>220.8 GB/s</td></tr>
+</tbody></table></div>
+<h4 id="arm-C">{{C}}</h4>
+<p class="summary"><b>C chooses first, then prunes.</b> With only point-to-point transfers, three trees are faster than one (220.8 versus 210.5 GB/s). C commits to three trees, and pruning that schedule leaves its modeled throughput at <b>220.8 GB/s</b>.</p>
+<p>C compares fixed counts 1–9. Counts 3, 6 and 9 tie for first place before pruning, so C takes the smallest.</p>
+{{srcC}}
+<h4 id="arm-D">{{D}}</h4>
+<p class="summary"><b>D prunes first, then chooses.</b> With multimem, one tree is faster than three (275.1 versus 220.8 GB/s). D chooses one tree and achieves a modeled <b>275.1 GB/s</b>.</p>
+<p>D considers all completed runs, including the automatic choice. Limiting D to the same counts as C still gives one tree per root in this example. <a href="#pruning">Figure 4</a> shows every count tested.</p>
+<p><b>Implementation.</b> <code>run_pruning.py</code> saves both rates for each tree count so the experiment can test both rules without rebuilding trees. In <code>summarize_pruning.py</code>, C selects using <code>unpruned</code> and D selects using <code>pruned</code>. Both report the selected schedule’s <code>pruned</code> rate.</p>
+{{srcD}}
+
+</section>
+<section id="tree-shares" data-title="1.3 · E, F and G step by step">
+<div class="label">1.3 &nbsp; / &nbsp; Joint planning followed by pruning</div>
+<h2>How do E, F and G divide the work?</h2>
+<p class="lead">A tree tells us which GPUs communicate. A separate decision tells us which part of the array goes through that tree. F revisits this second decision after NVSwitch takes over some of the work.</p>
+<h3>The workflow before any numbers</h3>
+<p>AllReduce adds corresponding entries of the GPUs’ input arrays and gives every GPU the entire array of sums. To divide the work, each GPU takes responsibility for one part of the result. We call that GPU the <b>root</b> for its part.</p>
+<p>First, <b>reduction</b> brings together the contributions from all GPUs so the root gets the sums. Then <b>broadcast</b> delivers those sums to everyone. Different parts can follow different routes, and different parts can be in flight at the same time.</p>
+<figure id="shareFlow">
+<div class="flowSteps">
+<div><b>1 &nbsp; Plan with point-to-point transfers</b>Choose routes for both jobs together. Decide how much of the array each route will handle. Check that this plan achieves the joint planning rate from B.</div>
+<div><b>2 &nbsp; Replace repeated local transfers</b>Let NVSwitch combine contributions during reduction and make copies during broadcast. Keep the connections between servers. This is pruning.</div>
+<div><b>3 &nbsp; Decide whether to change the allocation</b>Some routes now use less GPU bandwidth. A different division of the array among the routes might finish sooner.</div>
+</div>
+<div class="choices"><div><b>E · Keep</b>Keep every assignment from step 1.</div><div><b>F · Reallocate</b>Divide the work again among routes used in each job.</div><div><b>G · Allow reversals</b>First include reversed routes in step 1. Then prune and reallocate as in F.</div></div>
+<figcaption><b>Workflow</b> E and F start from the same plan. G changes the starting plan so the solver has more routes to choose from later.</figcaption></figure>
+<p>In the <a href="#p4">original tree packing step</a>, equal-sized copies determine how much data takes each route. Here the joint planner can assign any fraction of a root’s part to each available tree. The experiment calls computing these fractions again after pruning a <b>refit</b>.</p>
+<h3 id="arm-E">{{E}}</h3>
+<p><b>E keeps the original division of work.</b> Each root has a set of reduction trees and a set of broadcast trees. A tree’s <b>share</b> (also called its weight) is the fraction of that root’s block the tree handles in its phase.</p>
+<p>E replaces eligible local transfers with multicast or load-reduce. It then calculates the new traffic on each GPU port while keeping every share unchanged. This measures how much pruning alone helps.</p>
+{{srcE}}
+<h3 id="arm-F">{{F}}</h3>
+<p class="lead">F keeps the pruned trees and decides how much data each should carry. It chooses all shares together because a route that is fast for one root can congest a port that other roots also need.</p>
+<h4>What does the solver do?</h4>
+<ol>
+<li><b>Identify the available trees.</b> For each root, list the trees that carried data during reduction and those that carried data during broadcast. F keeps the pruned version of each listed tree in its original phase.</li>
+<li><b>Calculate what each tree costs.</b> For one byte assigned to a tree, count how many bytes each GPU port sends or receives after pruning. A tree can use several ports, and multiple trees can compete for the same port.</li>
+<li><b>Choose all tree rates together.</b> Give every available tree its own variable for how much data it carries per second. Add the traffic from all trees using each port, including both phases and all roots, and keep the total within the port’s bandwidth.</li>
+<li><b>Maximize AllReduce throughput.</b> The solver looks for the highest rate at which the system can both produce sums and deliver them. For each root, its reduction trees must collectively produce data at the same rate as its broadcast trees distribute it.</li>
+<li><b>Convert rates into shares.</b> Divide each tree’s rate by the total rate for that root and phase. The resulting shares tell the implementation how to split the block before communication begins.</li>
+</ol>
+<p><b>What if there are more trees?</b> Every additional eligible tree gives the solver another rate to choose and another set of port costs to account for.</p>
+<p>A phase with only one tree assigns it the entire block. With several trees, the solver may split the work unevenly or give some trees zero data.</p>
+<p>Shares are never negative. They add up to 100% for reduction and separately to 100% for broadcast. F can stop using an existing tree, but it cannot introduce a route that the original plan left unused in that phase.</p>
+<details><summary><b>General allocation formula for any number of trees</b></summary>
+<p>For one root, let <i>m</i> be the number of reduction trees and <i>n</i> the number of broadcast trees. Let <i>rᵢ</i> and <i>bⱼ</i> be their nonnegative data rates. Both phases process that root’s block at the same total rate <i>R</i>.</p>
+<div class="eq">r₁ + ⋯ + r<sub>m</sub> = R = b₁ + ⋯ + b<sub>n</sub><br>Reduction share of tree i = rᵢ / R<br>Broadcast share of tree j = bⱼ / R</div>
+<p>For each port, multiply each tree’s rate by its traffic on that port per byte of data. Sum these products across all trees and roots. The linear program maximizes the total useful rate subject to those port limits and the balance between phases.</p>
+</details>
+<p><b>How the experiment implements F.</b> <code>colgen.py</code> passes one variable per supplied tree to the linear program in <code>solveMaster</code>. The experiment uses equal servers and rotates the same tree shapes across roots. It therefore calculates one set of shares that applies to all roots.</p>
+{{srcF}}
+<h3 id="arm-G">{{G}}</h3>
+<p class="lead">If two plans are equally fast before pruning, does it matter which one the solver returns? It can matter for F, because F drops any tree that carried no data in a phase. G tests whether that decision discards a useful route too early.</p>
+<h4>Why could an unused route become useful?</h4>
+<p>Before pruning, reversing a point-to-point send swaps the sender and receiver. On the symmetric systems studied here, reversing the whole plan and swapping reduction with broadcast gives another equally fast plan. The solver can choose either one even if they assign very different amounts to each phase.</p>
+<p>After pruning, multicast and load-reduce put different demands on GPU ports. A multicast sends one copy into NVSwitch and delivers copies to many GPUs. A load-reduce takes contributions from many GPUs and returns one sum.</p>
+<p>Suppose outgoing NVLink bandwidth runs out first. Moving some reduction traffic to a network route could free that bandwidth. F cannot test this change if the original solver used that route only for broadcast.</p>
+<h4>Why take the average?</h4>
+<p>Imagine using the original plan for half of the array and its reverse for the other half. Each route used by either plan now carries data in the combined plan. Because traffic scales with the amount of data, each port carries the average of its loads in the two plans.</p>
+<p>In all six configurations, the original and averaged plans have the same port loads before pruning. This lets the experiment change which routes survive F’s selection rule while holding the starting performance fixed.</p>
+<p><b>The 50/50 split is convenient because it keeps routes from both plans available.</b> Other mixtures can do this too.</p>
+<p> The code uses those starting shares only to decide which trees qualify for the refit. The final allocation can favor either direction or drop a route entirely.</p>
+<p>G can always reproduce F’s allocation by giving the extra routes zero data. It improves throughput only when one of those routes helps relieve a bottleneck. <a href="#example-G">The worked example</a> shows both outcomes.</p>
+{{srcG}}
+<h3 id="share-example">Worked example · Two tree shapes on two servers</h3>
+<p class="summary"><b>Why two trees here?</b> The experiment driver <code>run_joint_pruning.py</code> supplies two shapes per phase, one that minimizes network crossings and one that uses only the network. It checks that their initial mix reaches B’s point-to-point rate.</p>
+<p>Follow <a href="#oneSum">one sum</a>, then <a href="#blockPicture">a whole block</a> and <a href="#broadcastPaths">the two routes</a>. To compare the allocations directly, <a href="#tryF">try the interactive split</a>.</p>
+<h4>Follow one array entry through AllReduce</h4>
+<p>Use two servers, A and B, with eight GPUs each. Consider a single array position assigned to GPU A0. Suppose the values at that position are 0 through 7 on server A and 8 through 15 on server B.</p>
+<figure id="oneSum">
+<div class="sumCard">
+<b>Reduction · find the sum at A0</b>
+<div class="twosums"><div>Server A · A0 to A7<br><strong>0 + 1 + … + 7</strong><br>↓ NVSwitch adds<br><b>A0 holds 28</b></div><div>Server B · B0 to B7<br><strong>8 + 9 + … + 15</strong><br>↓ NVSwitch adds<br><b>B0 holds 92</b></div></div>
+<div class="crossing">B0 sends its partial sum 92 to A0</div>
+<div class="rootSum">A0 adds 28 + 92 and gets 120</div>
+<b>Broadcast · give every GPU the sum</b>
+<div class="crossing">A0 sends the result 120 to B0</div>
+<div class="twosums"><div>A0 multicasts 120<br>↓<br><b>All 8 GPUs on A have 120</b></div><div>B0 multicasts 120<br>↓<br><b>All 8 GPUs on B have 120</b></div></div>
+</div>
+<figcaption><b>One array position</b> Each input is a number. The example uses one network transfer in each direction and local switch operations on both servers.</figcaption></figure>
+<h3>What does 100 MB refer to?</h3>
+<p>To repeat the addition at many array positions, give each of the 16 GPUs an input array of 1,600 MB. Divide every input at the same boundaries into 16 blocks of 100 MB. Assign the first block to A0, the second to A1, and so on.</p>
+<figure id="blockPicture">
+<div class="blockDiagram">
+<div class="blockLine"><b>A0 input</b><span>100 MB</span><i>15 other blocks</i></div>
+<div class="blockLine"><b>A1 input</b><span>100 MB</span><i>15 other blocks</i></div>
+<div class="blockLine"><b>⋮</b><span>⋮</span><i>Same block boundaries</i></div>
+<div class="blockLine"><b>B7 input</b><span>100 MB</span><i>15 other blocks</i></div>
+<div class="blockArrow">↓ Add matching entries in the 16 highlighted blocks</div>
+<div class="blockLine"><b>A0 result</b><span>100 MB</span><i>Other roots compute these blocks</i></div>
+<div class="blockArrow">↓ Send the highlighted result to the other 15 GPUs</div>
+<div class="blockLine"><b>Each GPU</b><span>100 MB</span><i>15 results from the other roots</i></div>
+</div>
+<figcaption><b>One block per root</b> The highlighted block is enlarged for readability. Every GPU contributes its own first block, even though only A0 is responsible for producing its sum.</figcaption></figure>
+<p><b>All 16 GPUs contribute different 100 MB input blocks.</b> Element-wise addition produces one block of sums that is still 100 MB. Partial sums can be combined on the way to A0, as in the example above.</p>
+<p><b>A0 now has 100 MB of answers that all 15 other GPUs need.</b> They each receive a copy. Those 100 MB describe the size of the answer, while the total bytes sent depend on the path each copy takes.</p>
+<p>The experiment models throughput per byte. We chose this array size so that 1% of A0’s block is exactly 1 MB. It serves as an illustration of the recorded percentages.</p>
+<h3>How can the same piece take two different routes?</h3>
+<p>Compare two ways of delivering 1 MB of A0’s completed block to the 15 other GPUs. In each drawing, an orange arrow carries one copy between servers using a network card (NIC). Green arrows stay inside a server.</p>
+<figure id="broadcastPaths">
+{{broadcastPair}}
+<figcaption><b>Two broadcast trees from A0</b> Dark circles are GPUs on A, blue circles are GPUs on B. Read each tree from A0 outward. Both deliver the same 1 MB to every peer.</figcaption>
+</figure>
+<p><b>On the one-crossing tree, A0 sends the piece to B0 once.</b> A0 and B0 each use NVSwitch to deliver the piece to their seven local peers. Only A0 → B0 crosses between servers, so the network carries <b>1 MB</b>.</p>
+<p><b>On the NIC-only tree, A0 sends a separate copy to each of B0 through B7.</b> B0 then forwards its copy to A1 through A7. This round trip lets the tree reach A0’s local peers without using NVLink.</p>
+<div class="summary"><p>A0 sends 8 copies × 1 MB = <b>8 MB</b>. B0 sends 7 copies × 1 MB = <b>7 MB</b>. Together their NICs send <b>15 MB</b>.</p>
+<p>These are 15 deliveries to different GPUs. They can overlap in time. We count each delivery once at its sender and exclude packet overhead in this example.</p></div>
+<p>Choosing the one-crossing tree for this piece reduces the total payload sent between servers from 15 MB to 1 MB. The remaining 14 deliveries happen locally. This saves network bandwidth at the cost of more NVLink traffic.</p>
+<p class="note">The drawing shows the peers who need the result. The H100 model also charges the issuing GPU for receiving its own multicast, as shown in <a href="#transfer-types">Figure 2</a>.</p>
+<p>Why keep the NIC-only tree at all? If NVLink is already busy, making some deliveries through the network can let both kinds of hardware work at the same time. F decides how much of the array should take each path.</p>
+<h3>Where does the first allocation come from?</h3>
+<p>The experiment builds both trees for every root. To construct reduction routes, it reverses the arrows. For example, reversing the NIC-only tree makes A1 through A7 send contributions to B0, which adds them to its own contribution before sending a partial sum to A0.</p>
+<p>Before pruning, the one-crossing tree uses seven separate local sends per server during broadcast. The joint planner chooses how to split each root’s work across the trees so reduction and broadcast together fit within each GPU’s send and receive bandwidth.</p>
+<p>For the two-server case with 400 Gb/s NICs, this gives the following plan. The table follows A0. All other roots use the same division with the GPU labels rotated.</p>
+<div class="wrap"><table><thead><tr><th>A0’s job</th><th>One crossing + local delivery</th><th>NIC only</th><th>Block size</th></tr></thead><tbody>
+<tr><th>Compute sums</th><td>100 MB</td><td><b>0 MB</b></td><td>100 MB</td></tr>
+<tr><th>Distribute sums</th><td>90.50 MB</td><td>9.50 MB</td><td>100 MB</td></tr>
+</tbody></table></div>
+<p>For example, all sums can arrive at A0 by the first route. Once A0 has those sums, it can broadcast the first 90.50 MB by that route and the remaining 9.50 MB through NICs alone. Every peer receives both pieces and reconstructs the complete block.</p>
+<p>The NIC-only broadcast share is 9.50 MB divided by 100 MB, or 0.095. The zero in the reduction row means that the starting plan uses no NIC-only reduction tree.</p>
+<h3 id="example-E">E keeps the original split</h3>
+<p class="summary"><b>E changes how local transfers work.</b> Keep the block boundaries in the table. Replace the seven local sends on each server with one multicast, and use load-reduce to combine local contributions during reduction.</p>
+<p>The NIC-only part has no local transfers to combine. All network sends remain where they were. At the original throughput of 221.0 GB/s the NICs are still fully occupied, even though incoming NVLink utilization has fallen from 100% to 74.7%.</p>
+<p>That explains why E gets no faster. More work per second would require more network bandwidth than the NICs have. See <a href="#joint">Figure 5</a> for the four port loads.</p>
+<h3 id="example-F">F chooses a new broadcast split</h3>
+<p>In this example, the starting plan uses only the one-crossing tree for reduction. F must keep all reduction work on it. Both broadcast trees carry data, so F can choose how to divide the broadcast block between them.</p>
+<p>With E the network cards are full, but NVLink has spare capacity. Assigning a larger part of the broadcast to the one-crossing tree reduces network traffic and uses some of that spare capacity.</p>
+<figure id="tryF">
+<div class="fPanel">
+<b>Divide A0’s 100 MB result between the two broadcast trees</b>
+<div class="fLegend"><span>One crossing + local delivery</span><span>NIC only</span></div>
+<div class="fRow"><b>E</b><div><i style="width:90.500381%"></i></div></div>
+<div class="fValues">90.50 MB + 9.50 MB</div>
+<div class="fRow"><b id="splitName">F</b><div><i id="localBar" style="width:95.77644%"></i></div></div>
+<div class="fValues" id="splitAmounts">95.78 MB + 4.22 MB</div>
+<div class="fControl">
+<label for="nicFraction">Adjust the MB sent through NICs only</label>
+<input type="range" min="0" max="100" step="0.01" value="4.22" id="nicFraction">
+<div class="fButtons"><button data-z="0">All via multicast</button><button data-z="{{fShare}}">F · best split</button><button data-z="{{eShare}}">E · original split</button><button data-z="1">All via NICs only</button></div>
+</div>
+<div class="fMeterTitle">Time each port needs for the full AllReduce</div>
+<div class="fMeter"><span>NIC in / out</span><div><i></i></div><output></output></div>
+<div class="fMeter"><span>NVLink in</span><div><i></i></div><output></output></div>
+<div class="fMeter"><span>NVLink out</span><div><i></i></div><output></output></div>
+<div id="fVerdict" aria-live="polite"></div>
+</div>
+<figcaption><b>Try F’s decision</b> Choose E, F or either extreme, or drag the slider. The two NIC directions have equal loads. The longest bar sets the modeled completion time, and the bars rescale together as you change the split.</figcaption>
+</figure>
+<p>Try the E preset and then “All via multicast.” Leaving 9.50 MB on the NIC-only tree keeps the network busy for too long. Sending the entire block through the one-crossing tree makes incoming NVLink the slowest resource instead.</p>
+{{splitLimits}}
+<p><b>F puts the boundary at 95.78 MB.</b> At this point incoming NVLink and the NICs finish together. That leaves 4.22 MB for the NIC-only tree and gives a modeled 284.0 GB/s.</p>
+<p>Relative to E, the portion between 90.50 MB and 95.78 MB now uses local multicast. The difference of 5.28 MB follows from the two plans. The model combines the work of all 16 roots when predicting throughput.</p>
+<p class="note">The time bars include all 16 roots and both phases. For this illustrative 1,600 MB array, 1,600 MB divided by 5.633 ms gives 284.0 GB/s. The displayed times are bandwidth estimates and exclude launch and synchronization delays.</p>
+<details><summary><b>How the solver gets 4.22 MB</b></summary>
+<p>Let <i>z</i> be the fraction of broadcast data on the NIC-only tree. The one-crossing tree carries the remaining <i>1 − z</i>. For this example the reduction assignment is fixed.</p>
+<p>The code rotates the root across all 16 GPUs, so each GPU sees the same loads. For one byte per root, reduction uses one network send, and broadcast uses <i>1 − z</i> plus <i>15z</i>. Each NIC direction therefore carries <i>2 + 14z</i> bytes per GPU.</p>
+<p>Incoming NVLink traffic per GPU is 18.144 bytes for a fully multicast broadcast and 6.282 bytes for reduction, including packet overhead. Only the multicast part scales with <i>1 − z</i>. Divide each load by its bandwidth to compare the time it needs.</p>
+<div class="eq">NIC time = (2 + 14z) / 46<br>Incoming NVLink time = [6.282 + 18.144(1 − z)] / 420</div>
+<p>With bandwidth in GB/s these times are in nanoseconds per byte per root. Increasing <i>z</i> raises NIC time and lowers incoming NVLink time. Equating the two gives <i>z ≈ 0.04224</i>, and outgoing NVLink is only 95.4% busy at that point.</p>
+<p>In <code>run_joint_pruning.py</code>, <code>fit</code> treats an initial share at or below 10<sup>−10</sup> as zero to ignore numerical noise. In <code>colgen.py</code>, <code>solveMaster</code> chooses nonnegative rates for the remaining trees. Dividing each rate by its phase total gives the new share.</p>
+</details>
+<h3 id="example-G">G also allows NIC-only reduction</h3>
+<p class="summary"><b>G asks whether the zero in the starting table ruled out a useful route.</b> F cannot put any reduction data on the NIC-only tree. G lets the solver try that tree in reverse.</p>
+<p>Before pruning, G averages the starting plan with a copy in which reduction and broadcast exchange roles. The NIC-only tree starts with <b>(9.50 + 0) / 2 = 4.75 MB</b> in each phase. Each one-crossing tree starts with 95.25 MB.</p>
+<figure id="gOptions"><div class="choices">
+<div><b>Original plan</b>NIC-only broadcast<br><strong>9.50 MB</strong><br>NIC-only reduction<br><strong>0 MB</strong></div>
+<div><b>Reverse the routes</b>NIC-only broadcast<br><strong>0 MB</strong><br>NIC-only reduction<br><strong>9.50 MB</strong></div>
+<div><b>Average the two</b>NIC-only broadcast<br><strong>4.75 MB</strong><br>NIC-only reduction<br><strong>4.75 MB</strong></div>
+</div><figcaption><b>G’s starting plan</b> The NIC-only route now carries data in both phases, so the solver can assign work to either direction. The solver can still choose zero.</figcaption></figure>
+<p>Now both trees qualify for both phases. G prunes them and runs the same allocation solver as F. Only the starting amounts must match across phases.</p>
+<p><b>At 400 Gb/s, the extra option goes unused.</b> The solver takes the NIC-only reduction share back to zero. F and G both reach 284.0 GB/s.</p>
+<h4>When does the extra route help?</h4>
+<p>Now increase the NIC speed to a hypothetical 800 Gb/s per GPU on the same two servers. F fills both NIC directions and outgoing NVLink, while incoming NVLink is only 95.0% busy. Moving more broadcast data onto multicast would help the NICs but would also add work to the already full outgoing NVLink port.</p>
+<figure id="gBenefit">{{gBenefit}}<figcaption><b>Two servers · hypothetical 800 Gb/s NICs</b> Each row shows how much of a root’s 100 MB block travels through NICs alone in each phase. The other bytes use the one-crossing tree. Rates and utilization come from the saved packet model.</figcaption></figure>
+<p>G sends some reduction contributions through NICs instead of feeding them into NVSwitch. That frees outgoing NVLink bandwidth. It also moves some broadcast data off the NICs and onto multicast, using spare incoming NVLink bandwidth.</p>
+<p>Both NVLink directions and both NIC directions now reach 100% together. The new allocation raises modeled throughput by <b>2.37%</b>. Simply averaging the starting shares and pruning without a refit leaves both starting plans at 245.6 GB/s.</p>
+<h4>Worked example · How much of the root’s 100 MB uses only NICs?</h4>
+{{allocations}}
+<p class="note">The rest of A0’s 100 MB block uses the one-crossing tree. “G before refit” is an intermediate allocation. * Hypothetical H100 configuration.</p>
+
+</section>
+<section id="design" data-title="1.4 · H, I and J">
+<div class="label">1.4 &nbsp; / &nbsp; Hierarchy and integrated planning</div>
+<h2>H, I and J · Who designs the routes around multimem?</h2>
+<h4 id="arm-H">{{H}}</h4>
+<p class="summary">Use the same recipe for every piece. Combine values inside each server, exchange partial sums between matching GPUs on different servers, then distribute the answer locally. The search for trees disappears.</p>
+<p><b>Hierarchical AllReduce fixes the routes in advance.</b> Each GPU index determines which peers exchange sums across servers. Because the three stages are prescribed, this method skips ForestColl’s rate search, switch removal, tree packing and path restoration (P2–P5).</p><p>A0 and B0 load-reduce their corresponding 100 MB pieces within their servers, exchange the partial sums and multicast the completed piece locally. Other GPU indices process other pieces, with different chunks in flight at once.</p>
+<p>The tree exporter constructs the fixed routes directly. The packet-model driver estimates throughput as the lower of the one-server bound and the NIC limit. It uses 278.1 GB/s for the local bound, while the explicit two-shot calculation gives 275.1 GB/s.</p>
+<div class="eq">R<sub>H</sub> = min(local throughput, network throughput limit)</div>
+{{srcH}}
+<h4 id="arm-I">{{I}}</h4>
+<p class="summary">Let the solver design trees knowing what the switch can do. It can choose multicast for one piece and one point-to-point transfer per destination for another, even on the same server. It can also introduce a route missing from the pruned plans.</p>
+<p>ForestColl’s <a href="#p3">switch removal (P3)</a> turns each path through a switch into a point-to-point edge. The integrated optimizer keeps multicast and load-reduce available as operations involving several GPUs.</p>
+<p>This changes both the <a href="#p2">rate calculation (P2)</a> and <a href="#p4">tree construction (P4)</a>. The rate calculation accounts for the traffic a switch operation generates on every participating GPU. The tree search can use that operation to reach several receivers at once.</p>
+<p>For the 100 MB broadcast, I assigns 87.94 MB to the multicast route, 7.96 MB to a route with point-to-point local sends and 4.10 MB to NIC-only relays. F and G cannot introduce the point-to-point local route once their trees have been pruned.</p>
+<p>First, <code>solveCollective</code> with <code>semantics="h100"</code> includes switch operations in the port and reachability constraints. This gives an upper bound. Separately, <code>columnGeneration</code> searches over explicit trees to construct a schedule that can reach it.</p>
+<p>The allocation solver prices scarce ports. The tree search uses those prices to propose a new broadcast or reduction tree, and the allocation solver fits the enlarged set again. <a href="#routes">Section 8</a> shows the resulting trees and their shares.</p>
+<p>If a port is scarce, its price rises. For each phase the search tries to find a tree whose cost at those prices would improve the allocation. F and G can change weights, while I can also add a new tree.</p>
+<div class="eq">Tree price = ∑<sub>p</sub> port price<sub>p</sub> × wire bytes of that tree on p per payload byte</div>
+{{srcI}}
+<p class="note">The experiment reports a constructed schedule when its weighted trees meet the bound. A schedule specifies routes and shares. Running it still requires GPU kernels, chunking and synchronization.</p>
+<h4 id="arm-J">{{J}}</h4>
+<p class="lead">F and G revisit how much data to put on each tree after pruning. We can also revisit whether to prune each part of the data at all.</p>
+<p><b>Start with a collection of valid trees.</b> For every tree, keep its original and pruned versions and their valid reverses. Give each available version its own nonnegative rate, even if the initial planner assigned it no data.</p>
+<p>Choose all rates at once under the shared port limits. For each root, the total rate of reduction must match the total broadcast rate. The two phases can use different trees and different shares.</p>
+<p>Restricting the choices to the pruned trees used in each phase recovers F. Also allowing pruned reverses recovers G’s choices on these systems. J keeps both the pruned and original versions, so it can reproduce either allocation without averaging the starting plan.</p>
+<p><b>J optimizes over a fixed list.</b> I can search for a route outside that list. A larger search can help if the list misses a useful route.</p>
+<p><b>Experiment E1.12</b> starts from the two tree shapes in <a href="#broadcastPaths">the broadcast diagram</a>. Pruning leaves the NIC-only tree unchanged, so there are three distinct choices per phase. The <a href="#certificate">proof and exact results</a> show why those six rates suffice here.</p>
+{{srcJ}}
+</section>
+<section id="model" data-title="2 · Optimization model">
+<div class="label">2 &nbsp; / &nbsp; Formulation</div>
+<h2>How multimem enters the optimization</h2>
+<p>{{A}} finds the best AllGather rate, removes switches by converting link capacities into GPU-to-GPU paths, and packs trees into those paths. The study uses the released solver unchanged. Its AllReduce baseline takes half the AllGather rate and checks that result against the overlapped forward and reverse trees.</p>
+<p>{{B}} implements the joint linear program from Appendix G of the ForestColl paper. It assigns rates to point-to-point transfers in both directions. {{I}} extends this formulation by permitting switch operations while the solver selects traffic.</p>
+<p>See <a href="#transfer-types">Figure 2</a> for the traffic generated by one local multicast.</p>
+<h3>From one transfer to a group operation</h3>
+<p>A directed edge represents a single sender and receiver. A <b>hyperarc</b> represents one operation with several receivers or contributors.</p><p>A multicast charges the issuer once for sending and each member for receiving. A load-reduce charges each member for contributing and the issuer for receiving the sum.</p>
+<ol>
+<li>Assign rates to point-to-point transfers, multicasts and load-reduces. Require every GPU to receive the completed result and contribute its input. Each root must reduce and broadcast the same amount.</li>
+<li>Charge every operation against the four limits on each GPU. NVLink and the NIC each have separate incoming and outgoing limits. Sum both phases on every port.</li>
+<li>Maximize the sum of root rates. Use the result as a throughput upper bound until a set of communication trees reaches it.</li>
+</ol>
+<div class="eq">For each port, ∑ (operation rate × wire bytes per payload byte) ≤ port bandwidth</div>
+<p>In the packet model, sending 100 GB/s of point-to-point NVLink payload uses 114 GB/s of outgoing capacity and 114 GB/s of incoming capacity at the receiving GPU. The coefficients for switch operations depend on whether the GPU issues the instruction or belongs to its team.</p>
+<table><thead><tr><th>Operation and role</th><th>Outgoing wire bytes</th><th>Incoming wire bytes</th></tr></thead><tbody>
+<tr><th>Multicast issuer</th><td>1.125</td><td>0</td></tr><tr><th>Each multicast member</th><td>0.125</td><td>1.134</td></tr>
+<tr><th>Load-reduce issuer</th><td>0.250</td><td>1.125</td></tr><tr><th>Each load-reduce member</th><td>1.125</td><td>0.252</td></tr>
+</tbody></table>
+<p class="note">Costs per payload byte. The issuer pays both its own row and the member row. The communication model applies the coefficients only in the port constraints.</p>
+<h3>Why optimization of both phases matters</h3>
+<p>In an idealized eight-GPU domain, point-to-point broadcast sends seven copies and point-to-point reduction sends seven contributions. Multicast sends one copy into the switch. Load-reduce sends eight contributions, including the issuer’s.</p>
+<figure><div class="wrap"><table><thead><tr><th>Outgoing bytes per byte of each phase</th><th>Broadcast</th><th>Reduction</th><th>Combined</th></tr></thead><tbody>
+<tr><th>Point-to-point transfers</th><td>7</td><td>7</td><td><div class="measure"><span><i class="blue" style="width:87.5%"></i></span><strong>14</strong></div></td></tr>
+<tr><th>Switch operations</th><td>1</td><td>8</td><td><div class="measure"><span><i class="green" style="width:56.25%"></i></span><strong>9</strong></div></td></tr>
+</tbody></table></div><figcaption><b>Figure 3</b>Idealized traffic across one eight-GPU domain for one broadcast and one reduction. Bars run from 0 to 16 outgoing bytes. Incoming costs reverse the two phase columns and give the same totals.</figcaption></figure>
+<p>Multicast saves outgoing capacity while load-reduce saves incoming capacity. The schedule can exploit both savings by processing different chunks at the same time. The reduction in combined port demand is 5 ÷ 14, or 35.7%.</p>
+<p class="sources">Implementation &nbsp;·&nbsp; <code>hyperarc_lp.py</code> &nbsp;·&nbsp; <code>general_lp.py</code> &nbsp;·&nbsp; <code>colgen.py</code></p>
+</section>
+<section id="checks" data-title="3 · Validation">
+<div class="label">3 &nbsp; / &nbsp; E1.1 and E1.2</div><h2>Validation on known systems</h2>
+<h3>Motivation</h3><p>The model should reproduce the ForestColl baseline when switch operations are disabled. It should also identify when the cost of including the issuer makes a switch operation unhelpful.</p>
+<h3>Setup and method</h3>
+<p>Use idealized links. Vary the <b>GPU count</b> and <b>permitted multicast teams</b> in one domain. Compare the program with direct byte counts and check the point-to-point two-server result against ForestColl’s own binary search.</p>
+<p>For <i>n</i> GPUs and per-direction bandwidth <i>B</i>, point-to-point AllReduce reaches <i>Bn / [2(n − 1)]</i>. Two-shot reaches <i>B / (1 + 1/n)</i>. The integrated program can choose either or combine them.</p>
+<h3>Results</h3>
+<p class="note">Idealized AllReduce throughput in GB/s, counting the issuer as a team member unless explicitly excluded in the hypothetical control.</p>
+{{single}}
+<p>On eight GPUs, AllGather and ReduceScatter each reach 546.3 GB/s with or without switch operations. Across two servers with 400 Gb/s per GPU, the corresponding standalone rate is 563.2 GB/s. The point-to-point two-server AllReduce rate is half of that, 281.6 GB/s.</p>
+<h4>Allowing every team size</h4>
+<p>For each issuer, enumerate every nonempty subset of the other GPUs. Include the issuer in the hardware cost. Solve again with point-to-point transfers available.</p>
+{{teams}}
+<h3>Interpretation and limits</h3>
+<p>On two GPUs point-to-point transfers win, and on three GPUs they tie two-shot. In the team-size sweep, the program selects whole-domain operations and matches two-shot. The baseline check also finds equal rates for {{A}} and {{B}} across 30 equal-server cases.</p>
+<p>That one-domain optimality result uses idealized costs. With packet costs, the eight-GPU two-shot prediction is 275.1 GB/s and the unrestricted program gives a 278.1 GB/s upper bound. The two numbers play different roles in the comparison below.</p>
+<p class="sources">Evidence &nbsp;·&nbsp; <code>run_checks.py</code> &nbsp;·&nbsp; <code>2026-12-04/checks.jsonl</code> &nbsp;·&nbsp; <code>2026-12-16/baseline_check.jsonl</code></p>
+</section>
+<section id="scaling" data-title="4 · Server count and NIC speed">
+<div class="label">4 &nbsp; / &nbsp; E1.3 and E1.4</div><h2>Throughput across regular systems</h2>
+<h3>Motivation</h3>
+<p>Multimem reduces local traffic. Its benefit depends on whether the NICs have enough spare bandwidth to carry the extra work. Comparing different server counts and NIC speeds separates the local and network limits.</p>
+<h3>Setup and method</h3>
+<p>Vary the <b>number of equal domains</b>, <b>GPUs per domain</b> and <b>NIC rate</b>. First count payload only. Then solve the eight-GPU systems again using measured packet costs, taking the lower of the local and inter-server rates for {{H}}.</p>
+<p>For <i>m</i> servers with <i>n</i> GPUs each and usable network bandwidth <i>b</i> per GPU, every piece needs at least <i>m − 1</i> network transfers to reduce and another <i>m − 1</i> to distribute. All <i>mn</i> NICs can work concurrently.</p>
+<div class="eq">Network throughput limit = m × n × b ÷ [2 × (m − 1)]</div>
+<h3>Results with idealized costs</h3>
+<p class="note">Predicted AllReduce rates in GB/s. The 72-GPU rows model NVL72-sized domains at their link ratings. * Hypothetical for H100.</p>
+{{ideal}}
+<p>On two eight-GPU servers with 400 Gb/s NICs, {{I}} gains 42% over {{A}} and ties {{H}}. In the 72-GPU cases it gains 85–90% over A but only 2–5% over H. The distinction between those comparisons matters when assessing the value of a new optimizer.</p>
+<h3>Results with packet costs</h3>
+<p>At 400 Gb/s per GPU, the network ceilings for two, four and eight servers are 368.0, 245.3 and 210.3 GB/s. The first table in the <a href="#abstract">overview</a> shows all ten references and the exact schedule. The faster-NIC comparison below uses the same methods and cost model.</p>
+<h4 id="fast-rates">Hypothetical H100 configuration · 800 Gb/s per GPU</h4>
+{{fast}}
+<p>See the <a href="#gains">gain over each method</a> and the <a href="#comparison">check of the actual transfers</a>. The exact schedule and the original integrated search are separate runs.</p>
+<h3>Interpretation and limits</h3>
+<p>On four servers with 400 Gb/s NICs, {{D}} reaches the network limit. On eight servers, {{A}} already does. Faster NICs leave room to change the mix of routes, particularly on two servers.</p>
+<p>The packet-model implementation of {{H}} uses the 278.1 GB/s one-server optimization bound for its local stage. A literal two-shot implementation would use 275.1 GB/s. At 400 Gb/s on two servers, these imply respective gains of 2.8% and 3.9% for {{I}}.</p>
+<p class="sources">Evidence &nbsp;·&nbsp; <code>run_grid.py</code> &nbsp;·&nbsp; <code>run_measured.py</code> &nbsp;·&nbsp; <code>2026-12-04/grid.jsonl</code> &nbsp;·&nbsp; <code>2026-12-09/measured_cost.jsonl</code></p>
+</section>
+<section id="pruning" data-title="5 · Selecting the tree count">
+<div class="label">5 &nbsp; / &nbsp; E1.5</div><h2>When should ForestColl select the tree count?</h2>
+<h3>Motivation</h3>
+<p>{{C}} and {{D}} apply exactly the same pruning rule. The question is whether the fastest point-to-point schedule remains the fastest after the switch takes over local transfers.</p>
+<h3>Setup and method</h3>
+<ol><li>Make ten <a href="#count-search">fixed-count calls</a> with <i>k</i> from 1 to 10 and one default call that derives <i>k</i> from the optimal rate. Three trees with equal shares would each carry 40 MB of a root’s 120 MB piece.</li>
+<li>For each candidate, add the wire traffic of broadcast and reversed reduction on each GPU port. Divide each load by the corresponding bandwidth. The longest time determines throughput.</li>
+<li>Repeat after combining repeated local transfers through the same NVSwitch into a multicast or load-reduce. Retain single local transfers and every NIC transfer. Check that every GPU remains reachable.</li>
+<li>C ranks counts 1–9 by the score before pruning, while D ranks every tested candidate by its pruned score. Both report the throughput <em>after</em> pruning. The smallest count wins ties.</li></ol>
+<h3>Results</h3>
+<figure>{{sweep}}<figcaption><b>Figure 4</b>Each row shows a ForestColl candidate on two eight-GPU H100 servers with 400 Gb/s NICs and packet costs. Bars run from 0 to 300 GB/s for point-to-point transfers (blue) and after pruning (green). Shading marks the two winning rows.</figcaption></figure>
+<p>Counts 3, 6 and 9 tie at 220.8 GB/s before pruning, so C selects 3. With one tree per root, the score before pruning is just 210.5 GB/s, but its pruned score is 275.1 GB/s. D selects 1 even if both rules use only counts 1–9.</p>
+<p>The unrestricted automatic search reaches 221.0 GB/s. Its 3,937 trees per root are outside C’s candidate range. That explains the small difference between A and C.</p>
+<h4>Final pruned throughput, with the chosen tree count in parentheses</h4>
+<p class="note">Packet model, GB/s. Eight GPUs per server. * Hypothetical for H100.</p>
+{{selection}}
+<h3>Interpretation and limits</h3>
+<p>With three trees per root, ForestColl routes enough data across servers to fill the NICs before pruning. Pruning reduces local traffic while preserving that network load. With one tree, the NICs have room, so the same operation improves throughput.</p>
+<p>At two servers and 400 Gb/s, changing the selection rule improves the final rate by 24.6%. {{I}} adds a further 3.9% over {{D}}. This comparison tests a finite set of candidates.</p>
+<p>The original two-server test gave identical rates across three hash seeds. The comparison uses seed 0 for all server counts.</p>
+<p>An additional pruning variant removed redundant NIC deliveries, but the resulting traffic could concentrate on a few NICs. The main comparison retains all NIC transfers.</p>
+<p class="sources">Evidence &nbsp;·&nbsp; <code>run_pruning.py</code> &nbsp;·&nbsp; <code>summarize_pruning.py</code> &nbsp;·&nbsp; <code>2026-12-16/pruning.jsonl</code> &nbsp;·&nbsp; <code>2026-12-27/comparison/candidates.jsonl</code></p>
+</section>
+<section id="joint" data-title="6 · Pruning a joint plan">
+<div class="label">6 &nbsp; / &nbsp; E1.11</div><h2>Pruning after Joint Planning</h2>
+<h3>Motivation</h3>
+<p>Section 5 chose among trees generated by {{A}}. An equally fast point-to-point schedule from {{B}} may distribute work differently. The next test separates the effect of pruning from the effect of changing how much data travels on each retained tree.</p>
+<h3>Setup and method</h3>
+<p>Use the same six regular H100 configurations and packet costs as in Section 4. Vary the <b>allocation of data after pruning</b> and the <b>choice of point-to-point optimum</b>. Two tree shapes span the range of network use.</p>
+<table class="text"><thead><tr><th>Tree shape</th><th>Broadcast for root A0 on two servers</th></tr></thead><tbody>
+<tr><th>Minimum network traffic</th><td>A0 sends once to B0. Each leader sends to seven local peers. After pruning, each leader multicasts locally.</td></tr>
+<tr><th>Maximum network traffic</th><td>A0 sends to all eight GPUs on B. B0 serves the seven remaining GPUs on A. All 15 transfers use NICs and survive pruning.</td></tr></tbody></table>
+<ol><li>Reverse each path for reduction. Shift server and GPU indices cyclically to construct a copy for every root. Solve for separate broadcast and reduction shares before pruning and compare the rate with the unrestricted point-to-point model.</li>
+<li>For {{E}}, prune both phases but keep their shares fixed. For {{F}}, solve again for the shares of the retained trees. F can use a tree in a phase only if it carried data in that phase before pruning.</li>
+<li>For {{G}}, first average the point-to-point solution with its direction-reversed copy. This leaves throughput before pruning unchanged but can retain a NIC-only option for both phases. Prune and refit this second plan.</li></ol>
+<h3>Results</h3>
+<figure>{{ports}}<figcaption><b>Figure 5</b>Each bar shows wire traffic divided by port capacity (0–100%) on two H100 servers with 400 Gb/s NICs. The cyclic shifts balance loads over GPUs. Green marks NVLink and blue marks NICs.</figcaption></figure>
+<p>Pruning leaves incoming NVLink at 74.7% utilization but both NIC directions at 100%. Throughput stays at 221.0 GB/s. Refitting moves the NIC-only share of broadcast from 9.50% to 4.22% and keeps all reduction data on the one-crossing tree.</p>
+<table><thead><tr><th>Two servers · 400 Gb/s per GPU</th><th>NIC-only broadcast</th><th>Throughput</th></tr></thead><tbody>
+<tr><th>{{B}}</th><td>9.50%</td><td>221.0 GB/s</td></tr><tr><th>{{E}}</th><td>9.50%</td><td>221.0 GB/s</td></tr>
+<tr><th>{{F}}</th><td>4.22%</td><td>284.0 GB/s</td></tr><tr><th>{{G}}</th><td>4.22%</td><td>284.0 GB/s</td></tr>
+<tr><th>{{I}}</th><td>4.10%</td><td>285.9 GB/s</td></tr></tbody></table>
+<h3>Interpretation and limits</h3>
+<p>All six point-to-point constructions reach the unrestricted point-to-point bound. Each saturates either the network limit or the combined network and NVLink limit, both of which require full NIC use. Keeping the NIC bytes per payload byte unchanged leaves no opportunity to raise throughput.</p>
+<p>With hypothetical 800 Gb/s NICs on two servers, {{F}} reaches 306.8 GB/s. {{G}} retains the NIC-only option in reduction too and reaches 314.1 GB/s, matching {{I}}. At 400 Gb/s, both refits agree in all three configurations.</p>
+<p><strong>Choosing routes and assigning traffic are separate decisions.</strong> F and G already use multimem costs when assigning shares. Their small gaps to I quantify the additional value of changing routes on these networks.</p><p>The study does not search every possible pruned tree set.</p>
+<p class="sources">Evidence &nbsp;·&nbsp; <code>run_joint_pruning.py</code> &nbsp;·&nbsp; <code>2026-12-24/joint_pruning.jsonl</code></p>
+</section>
+<section id="construction" data-title="7 · Constructing schedules">
+<div class="label">7 &nbsp; / &nbsp; E1.6 and E1.7</div><h2>Can real trees reach the bound?</h2>
+<h3>Motivation</h3>
+<p>The linear program assigns traffic to operations. That allocation alone does not prove that complete broadcast and reduction trees can use it. This experiment compares two ways to construct trees for {{I}}.</p>
+<h3>Setup and method</h3>
+<h4>Greedy construction</h4><p>Round capacities down to whole tree copies and try 1–40 copies per root, allowing successively more slack in the target rate. Add an edge only if the remaining capacity still passes a flow check for every receiver. Retry when a partial tree cannot reach all GPUs.</p>
+<h4>Column generation</h4><p>Start with one tree in each direction. A linear program fits their weights and assigns higher prices to scarce ports. A mixed-integer solver searches for lower-cost trees to add, with a 120-second limit per search.</p>
+<p>Check the final trees for connectivity and sum their actual port loads. Divide the constructed time by the lower bound on time. A value above 1 means the constructed schedule takes longer.</p>
+<h3>Results</h3>
+<h4>Greedy construction · idealized costs</h4>
+<p class="note">Slack is the fraction of the target rate surrendered before rounding. The hub variant merges multicast choices within a domain for the search. * Hypothetical 800 Gb/s per GPU on H100.</p>
+{{greedy}}
+<h4>Column generation · packet costs</h4>
+<p class="note">Eight GPUs per server · “Pricing solved” records whether every search proved its cheapest tree was optimal. CPU time is solver runtime. * Hypothetical for H100.</p>
+{{construct}}
+<h3>Interpretation and limits</h3>
+<p>Greedy construction reaches the bound to the reported precision on small systems, but larger cases require slack. Column generation reaches the bound in every regular packet-model construction shown. Even if a search times out, a feasible tree set matching an independent upper bound certifies the rate.</p>
+<p>For example, the two-server 400 Gb/s case converged in three iterations. The four-server case took around 260 seconds and hit a pricing limit. The eight-server 400 Gb/s rate is already attainable with point-to-point trees.</p>
+<p class="sources">Evidence &nbsp;·&nbsp; <code>hyper_trees.py</code> &nbsp;·&nbsp; <code>colgen.py</code> &nbsp;·&nbsp; <code>general_colgen.py</code> &nbsp;·&nbsp; <code>2026-12-09/colgen_measured.jsonl</code></p>
+</section>
+<section id="routes" data-title="8 · Communication trees">
+<div class="label">8 &nbsp; / &nbsp; Constructed schedules</div><h2>Where the extra throughput comes from</h2>
+<h3>Motivation</h3><p>At 400 Gb/s on two servers, the difference between {{G}} and {{I}} is only 1.84 GB/s before rounding. The exported trees reveal the additional route that the integrated solver uses.</p>
+<h3>Setup and method</h3>
+<p>Use the packet model and follow the trees of one root, GPU A0, using cyclic shifts for the other roots. For each phase, divide the rate of each tree by the total rate of that phase. Verify that every tree reaches all GPUs and the weighted traffic fits the port limits.</p>
+<h3>Results for {{I}}</h3>
+<figure>{{shares}}<figcaption><b>Figure 6</b>Each bar covers 100% of a root’s data in one phase across two eight-GPU servers. Green uses local switch operations, blue uses point-to-point local transfers and orange uses NICs alone. * Hypothetical for H100.</figcaption></figure>
+<p>Figures 7–10 show the four trees carrying data at 400 Gb/s per GPU. Read the labeled GPUs in each server. Orange links cross the network, green arcs carry point-to-point local transfers, and the switch connects the members of a multicast or load-reduce.</p><p class="note">The diagrams show the exported routes. Their port-use labels count payload transfers before packet overhead. The traffic shares come from the packet-cost optimization.</p>
+<figure><div class="drawing">{{local}}</div><figcaption><b>Figure 7</b>For broadcast with local multicast, A0 sends one copy to B3. Each server uses one multicast to reach its local GPUs. This tree carries 87.94% of A0’s broadcast data.</figcaption></figure>
+<figure><div class="drawing">{{plain}}</div><figcaption><b>Figure 8</b>Broadcast with point-to-point local transfers. A0 sends across the network to B4, and GPUs forward copies to other GPUs inside each server. This route carries 7.96%.</figcaption></figure>
+<figure><div class="drawing">{{relay}}</div><figcaption><b>Figure 9</b>Broadcast over NICs alone, carrying 4.10%. The longest dependency chain runs from A0 through B5, A7, B6, A1, B4 and A2 to B3. It saves NVLink traffic at the cost of seven dependent network transfers.</figcaption></figure>
+<figure><div class="drawing">{{reduce}}</div><figcaption><b>Figure 10</b>Reduction for A0. This single tree accounts for all reduction data. The local load-reduces and the network transfer combine the contributions for this root.</figcaption></figure>
+<h3>Interpretation and limits</h3>
+<p>The local multicast and reduction pair uses 24.42 incoming and 22.75 outgoing NVLink wire bytes per payload byte across the two servers. Broadcast accounts for 18.14 of the incoming bytes. Changing the broadcast routes therefore eases pressure on the busiest direction.</p>
+<p>Forbidding point-to-point NVLink transfers brings {{I}} down to 284.0 GB/s, the rate reached by {{G}}. The 7.96% route in Figure 8 accounts for the remaining modeling opportunity. The solver does not charge for the synchronization required by the seven dependent transfers in Figure 9.</p>
+<p class="sources">Evidence &nbsp;·&nbsp; <code>export_schedules.py</code> &nbsp;·&nbsp; <code>draw_trees.py</code> &nbsp;·&nbsp; <code>2026-12-09/trees_index.json</code> &nbsp;·&nbsp; <code>2026-12-09/figures/trees/</code></p>
+</section>
+<section id="broadcast-bound" data-title="8.1 · Broadcast bounds">
+<div class="label">8.1 &nbsp; / &nbsp; General networks · Broadcast</div>
+<h2>What bounds broadcast throughput with multicast?</h2>
+<p class="lead">One GPU holds a message. Every other GPU needs an identical copy. How many distinct bytes per second can the source distribute when switches can replicate data?</p>
+<p><b>Every cut limits throughput.</b> A multicast carrying one byte across a cut delivers at most one new byte of information across that cut, even if many receivers get a copy. For arbitrary multicast groups, the tightest such cut can still overestimate what forwarding can achieve.</p>
+<h3>1 · What crosses a cut?</h3>
+<p>Let <i>V</i> contain the network nodes and <i>V<sub>c</sub></i> the GPUs. A cut puts a set <i>S</i> of nodes on one side and the rest on the other. For a broadcast from <i>r</i>, consider every <i>S</i> containing <i>r</i> with at least one destination GPU outside.</p>
+<figure id="broadcastCut">
+<svg viewBox="0 0 700 288" role="img" aria-label="The source sends the same stream to three receivers beyond one cut. Three point-to-point sends cross it three times. One multicast crosses it once and replicates afterward.">
+<defs><marker id="boundTip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006c5e"/></marker></defs>
+<rect width="343" height="288" rx="10" fill="#f0f5f7"/><rect x="357" width="343" height="288" rx="10" fill="#f0f5f7"/>
+<g font-size="17" font-weight="650" text-anchor="middle"><text x="171" y="27">Three point-to-point transfers</text><text x="528" y="27">Multicast</text></g>
+<g stroke="#ab4a14" stroke-width="2" stroke-dasharray="6 5"><path d="M141 64V229M498 64V229"/></g>
+<g text-anchor="middle" font-size="14"><text x="141" y="55">Cut</text><text x="498" y="55">Cut</text></g>
+<g fill="none" stroke="#006c5e" stroke-width="2.6" marker-end="url(#boundTip)">
+<path d="M80 136L264 84"/><path d="M80 145H264"/><path d="M80 154L264 206"/>
+<path d="M437 145H548"/><path d="M568 140L622 88"/><path d="M568 145H621"/><path d="M568 150L622 202"/></g>
+<circle cx="558" cy="145" r="9" fill="#006c5e"/>
+<g fill="#234650"><circle cx="56" cy="145" r="24"/><circle cx="413" cy="145" r="24"/></g>
+<g fill="#4166af"><circle cx="287" cy="80" r="21"/><circle cx="287" cy="145" r="21"/><circle cx="287" cy="210" r="21"/><circle cx="644" cy="80" r="21"/><circle cx="644" cy="145" r="21"/><circle cx="644" cy="210" r="21"/></g>
+<g font-size="16" text-anchor="middle" font-weight="650" style="fill:white"><text x="56" y="151" style="fill:white">r</text><text x="413" y="151" style="fill:white">r</text>
+<text x="287" y="86" style="fill:white">A</text><text x="287" y="151" style="fill:white">B</text><text x="287" y="216" style="fill:white">C</text>
+<text x="644" y="86" style="fill:white">A</text><text x="644" y="151" style="fill:white">B</text><text x="644" y="216" style="fill:white">C</text></g>
+<g font-size="16" font-weight="600" text-anchor="middle"><text x="171" y="265">3 copies cross</text><text x="528" y="265">1 copy crosses</text></g></svg>
+<figcaption><b>One source, three receivers</b> In both drawings the receivers learn the same message. On the right, the switch replicates it after the cut. Each receiving GPU still needs bandwidth to accept its copy.</figcaption></figure>
+<p>Suppose the message contains <i>M</i> bytes and takes <i>T<sub>comm</sub></i> seconds. At least <i>M</i> distinct bytes must leave <i>S</i> because a receiver outside starts with none of them. We measure broadcast throughput as <i>R = M / T<sub>comm</sub></i>, counting the message once.</p>
+<h3>2 · Replace the link sum by a sum over communication operations</h3>
+<p>Represent an allowed operation <i>a</i> by a sender <i>u<sub>a</sub></i> and a set of receivers <i>D<sub>a</sub></i>. One receiver gives a point-to-point send. Several receivers give a directed hyperarc, the mathematical representation of one multicast.</p>
+<p>Let <i>x<sub>a</sub></i> be the payload rate reserved for that operation. It crosses the cut when its sender is inside <i>S</i> and at least one receiver is outside. Include the rate once, irrespective of the number outside.</p>
+<div class="eq">B<sup>+</sup><sub>x</sub>(S) = ∑<sub>a : uₐ ∈ S, Dₐ ∖ S ≠ ∅</sub> x<sub>a</sub></div>
+<p>Over the whole broadcast, crossing operations can carry at most <i>T<sub>comm</sub> B<sup>+</sup><sub>x</sub>(S)</i> bytes. Some may be duplicates. Requiring enough capacity for the original message gives</p>
+<div class="eq">M ≤ T<sub>comm</sub> B<sup>+</sup><sub>x</sub>(S) &nbsp; for every eligible S<br>
+R ≤ min<sub>S : r ∈ S, V<sub>c</sub> ∖ S ≠ ∅</sub> B<sup>+</sup><sub>x</sub>(S).</div>
+<p>With independently provisioned operations, set each rate to its capacity. With only directed point-to-point links, this reduces to the familiar minimum outgoing cut separating the source from at least one destination.</p>
+<h3>3 · Multimem operations share hardware</h3>
+<p>Two operations using the same NVLink output cannot each assume that they own its full bandwidth. Let <i>b<sub>p</sub></i> be the bandwidth of resource <i>p</i>, such as a physical link or a GPU port. Let <i>c<sub>pa</sub></i> be the wire bytes that operation <i>a</i> consumes there per payload byte.</p>
+<p>One multicast charges the sending port and the receiving ports of all participating GPUs, including the issuer when the hardware requires it. The set of feasible rate allocations is</p>
+<div class="eq">X = { x ≥ 0 : ∑<sub>a</sub> c<sub>pa</sub> x<sub>a</sub> ≤ b<sub>p</sub> &nbsp; for every resource p }.</div>
+<p>Every real schedule in this model gives one feasible vector of average operation rates. Optimize over that vector to obtain a bound independent of the schedule.</p>
+<div class="summary"><p><b>Single-source broadcast bound with shared resources</b></p>
+<div class="eq">R<sup>∗</sup><sub>broadcast</sub> ≤ max<sub>x ∈ X</sub> min<sub>S : r ∈ S, V<sub>c</sub> ∖ S ≠ ∅</sub> B<sup>+</sup><sub>x</sub>(S).</div>
+<p>Choose one allocation for the entire network. Find its weakest cut. The best such weakest cut is an upper bound on achievable throughput.</p></div>
+<p>For example, if a sender has a 100 GB/s output shared by three possible multicasts, the sum of their payload rates cannot exceed 100 GB/s even with zero overhead. Assigning 100 GB/s independently to each would invent 200 GB/s of capacity.</p>
+<h4>When can we certify a broadcast rate immediately?</h4>
+<p>Consider one ideal NVSwitch with equal send and receive limits of <i>B</i> bytes/s per GPU. Suppose one multicast can reach all peers and consumes one byte of sender bandwidth and one byte at each receiving port per payload byte. Ignore packet overhead and any other traffic.</p>
+<p>The cut around the source limits the rate to <i>B</i>. Sending the entire stream through that multicast at rate <i>B</i> respects every port limit, so the optimum is exactly <i>B</i>. The matching construction is what establishes equality.</p>
+<h3>4 · How this relates to ForestColl’s equation (⋆)</h3>
+<p>ForestColl §4 considers <b>AllGather</b>. Each of <i>N</i> GPUs starts with a different <i>M/N</i>-byte block and broadcasts it to every other GPU. A cut must carry all the distinct blocks originating inside it.</p>
+<div class="wrap"><table class="text"><thead><tr><th>Collective</th><th>Distinct bytes that must leave S</th><th>Upper bound on M / T<sub>comm</sub> for fixed x</th></tr></thead><tbody>
+<tr><th>Broadcast from r</th><td>M if r is inside</td><td>B<sup>+</sup><sub>x</sub>(S)</td></tr>
+<tr><th>Equal-block AllGather</th><td>(M/N) |S ∩ V<sub>c</sub>|</td><td>N B<sup>+</sup><sub>x</sub>(S) / |S ∩ V<sub>c</sub>|</td></tr></tbody></table></div>
+<p>For AllGather, consider cuts with at least one GPU on each side. Using the paper’s time convention, the corresponding inequality for a fixed allocation is</p>
+<div class="eq">T<sub>comm</sub> ≥ (M/N) max<sub>S</sub> |S ∩ V<sub>c</sub>| / B<sup>+</sup><sub>x</sub>(S).</div>
+<p>With only physical point-to-point links and fixed capacities, this is equation (⋆). Under ForestColl’s topology assumptions, its construction reaches the bound. Section 5.6 explains why adding switch replication while retaining the same physical cut capacities and original schedules cannot improve an already tight AllGather bound.</p>
+<p>This argument needs both facts. The physical cut must remain valid, and some schedule must already attain it. A general set of multicast operations with shared resource costs need not have the second property.</p>
+<h3 id="cut-gap">5 · Why the minimum cut can be insufficient</h3>
+<p>In the <a href="#counterexample">five-node experiment</a>, GPU 0 broadcasts using the four operations below. Each has independent capacity one payload unit per second. This example allows overlapping multicast groups.</p>
+<div class="wrap"><table><thead><tr><th>Operation</th><th>Sender</th><th>Receivers</th></tr></thead><tbody>
+<tr><th>A</th><td>0</td><td>1, 3, 4</td></tr><tr><th>B</th><td>4</td><td>1, 2, 3</td></tr><tr><th>C</th><td>1</td><td>4</td></tr><tr><th>D</th><td>0</td><td>2, 4</td></tr>
+</tbody></table></div>
+<p><b>The cut containing only 0 has capacity 2.</b> In any cut with 4 outside the source side, both A and D cross. With 4 inside, B and at least one of A or D cross to a missing receiver.</p>
+<p><b>Forwarding achieves at most 1.5</b> because every complete broadcast of a piece needs at least two of A, B and D. Only those operations can deliver to nodes 1, 2 and 3, and B needs the piece at 4 first. Together they have capacity 3, so the rate is at most 3/2.</p>
+<p><b>The rate 1.5 is attainable.</b> Give each of the three plans A then B, D then B, and A plus D a rate of 0.5. Every plan reaches all nodes and each of A, B and D carries exactly 1 unit per second.</p>
+<p>This disproves a universal minimum-cut equality for uncoded forwarding with arbitrary multicast groups. It leaves open whether a particular restricted family of NVSwitch operations always reaches its cut bound.</p>
+<h3>6 · What exactly characterizes the forwarding optimum?</h3>
+<p>Let <i>𝒯<sub>r</sub></i> contain every valid way to deliver one piece from <i>r</i> to all receivers using copying and forwarding. A sender must already have the piece. A single plan may mix point-to-point sends with multicasts.</p>
+<p>Let <i>ℓ<sub>pT</sub></i> count the wire bytes that delivery plan <i>T</i> consumes on resource <i>p</i> per payload byte. Give each resource a nonnegative price <i>y<sub>p</sub></i>. Choose prices so that every complete delivery plan costs at least one.</p>
+<div class="eq">R<sup>∗</sup><sub>forwarding</sub> = min<sub>y ≥ 0</sub> ∑<sub>p</sub> b<sub>p</sub> y<sub>p</sub><br>
+subject to &nbsp; ∑<sub>p</sub> ℓ<sub>pT</sub> y<sub>p</sub> ≥ 1 &nbsp; for every T ∈ 𝒯<sub>r</sub>.</div>
+<p>Why is this an upper bound? Every delivered byte costs at least one, while the network can supply only the priced capacity per second. In the example, pricing A, B and D at ½ each and C at zero proves the 1.5 bound.</p>
+<p>Why is it exact in the fractional model? Assign a nonnegative rate <i>f<sub>T</sub></i> to every complete plan and maximize <i>∑<sub>T</sub> f<sub>T</sub></i> subject to <i>∑<sub>T</sub> ℓ<sub>pT</sub> f<sub>T</sub> ≤ b<sub>p</sub></i> for every resource. The displayed price problem is its linear programming dual, so their optima agree.</p>
+<p>This equality assumes arbitrarily divisible streams, feasible pipelining under the stated resource limits and no network coding. Checking only some trees gives an achievable rate. Proving optimality requires a matching bound valid for all plans.</p>
+</section>
+<section id="certificate" data-title="8.2 · Regular AllReduce">
+<div class="label">8.2 &nbsp; / &nbsp; Special case · E1.12</div>
+<h2>AllReduce on equal servers with whole-server groups</h2>
+<p>This separate result concerns paired reduction and broadcast on six regular systems. It uses additional symmetry assumptions to construct schedules that attain a packet-model bound.</p>
+<h3>Assumptions and units</h3>
+<p>There are <i>m</i> equal servers of <i>n = 8</i> GPUs, with <i>N = mn</i>. Every GPU has NVLink bandwidth <i>B = 420 GB/s</i> and effective NIC bandwidth <i>b = 46 or 92 GB/s</i> in each direction. The network is fully connected with no internal bottleneck.</p>
+<p>Each result byte uses a reduction tree and a broadcast tree with the same root. Allowed operations are local point-to-point sends, network sends and whole-server multicast or load-reduce including the issuer. The model allows fractional shares and overlapped traffic subject to port limits.</p>
+<h3>1 · Count what must cross each cut</h3>
+<p>In broadcast, every GPU except the root must receive each result byte. For reduction, reverse the arrows for counting so every non-root GPU must be reached again. We keep the actual reduction packet costs.</p>
+<p>Let <i>K</i> count network sends, <i>L</i> local point-to-point sends and <i>H</i> whole-server switch operations per payload byte. Consider the cuts around each server and then around each GPU.</p>
+<div class="eq">K ≥ m − 1<br>K + L + (n − 1)H ≥ N − 1</div>
+<p><b>Server cuts.</b> Each server other than the root’s needs a network crossing. One network send can enter only one server.</p>
+<p><b>A point-to-point send crosses at most one new GPU cut.</b> A whole-server operation reaches at most <i>n − 1</i> new GPUs because the issuer is already present. Counting the issuer’s own packet cost does not give it another useful delivery.</p>
+<h3>2 · Turn the counts into a throughput bound</h3>
+<p>Assign nonnegative prices <i>α, β, γ</i> to one byte of outgoing NVLink, incoming NVLink and network traffic. A network send consumes one outgoing and one incoming NIC byte. Total outgoing and incoming NIC capacities match, so we count the send once.</p>
+<p>The following costs are totals across GPUs. The table uses the <a href="#model">packet coefficients</a> per payload byte. The prices are mathematical weights used to prove an inequality.</p>
+<div class="wrap"><table><thead><tr><th>Operation</th><th>NVLink out</th><th>NVLink in</th><th>NIC sends</th></tr></thead><tbody>
+<tr><th>One network send</th><td>0</td><td>0</td><td>1</td></tr>
+<tr><th>One local send</th><td>1.14</td><td>1.14</td><td>0</td></tr>
+<tr><th>One multicast</th><td>2.125</td><td>9.072</td><td>0</td></tr>
+<tr><th>One load-reduce</th><td>9.250</td><td>3.141</td><td>0</td></tr>
+</tbody></table></div>
+<p>Write <i>P = 1.14(α + β)</i> for one local send. The price of one switch operation is <i>S<sub>B</sub> = 2.125α + 9.072β</i> in broadcast and <i>S<sub>R</sub> = 9.250α + 3.141β</i> in reduction.</p>
+<p>First pay for the mandatory <i>m − 1</i> network sends. At least <i>N − m = m(n − 1)</i> deliveries remain. Each costs at least the cheapest of another network send, one local send or a switch operation divided over its maximum useful recipients.</p>
+<div class="eq">C<sub>d</sub> = (m − 1)γ + m(n − 1) min{γ, P, S<sub>d</sub> / (n − 1)}<br>d ∈ {B, R}</div>
+<p>Indeed, the remaining cost is <i>(K − m + 1)γ + LP + HS<sub>d</sub></i>. Factoring out the smallest unit price leaves at least <i>K − m + 1 + L + (n − 1)H ≥ N − m</i> units. This holds for every tree, including mixtures of operations inside one tree.</p>
+<p>Each output byte costs at least <i>C<sub>B</sub> + C<sub>R</sub></i>. The total priced capacity of all ports per second bounds the total price of the work they can do. For any prices with a positive denominator, AllReduce throughput satisfies</p>
+<div class="eq">R ≤ N[B(α + β) + bγ] / (C<sub>B</sub> + C<sub>R</sub>)</div>
+<p>Taking <i>α = β = 0</i> and <i>γ = 1</i> recovers the network cut <i>R ≤ Nb / [2(m − 1)]</i>. Other prices capture the extra constraint from local traffic. The tightest bound minimizes this ratio over nonnegative prices.</p>
+<h3>3 · Construct trees that attain the bound</h3>
+<p>Each choice inside the minimum corresponds to a complete tree. Use the following three trees independently for each phase. The reduction version reverses every path and replaces multicast with load-reduce.</p>
+<div class="wrap"><table class="text"><thead><tr><th>Route for one root</th><th>Construction for broadcast</th></tr></thead><tbody>
+<tr><th>Switch operations</th><td>Send once to a leader on each other server. Each leader, including the root, multicasts locally.</td></tr>
+<tr><th>Point-to-point local delivery</th><td>Use the same leaders. Each sends to its seven local peers separately.</td></tr>
+<tr><th>NIC only</th><td>Send to the other servers’ leaders and all their peers over the network. One remote leader sends back to the root’s seven peers.</td></tr>
+</tbody></table></div>
+<p>Maximize the common total rate of the two phases over six nonnegative tree rates. The total outgoing NVLink, incoming NVLink and NIC loads must fit within <i>NB, NB, Nb</i>. Each phase has its own three rates, with equal totals so that every reduced byte can be broadcast.</p>
+<p>Split every rate evenly over the <i>N</i> roots. Rotate the server and GPU indices of each tree by the root’s indices. Every GPU then sees exactly 1/<i>N</i> of each aggregate load, so every individual port fits.</p>
+<p>The two phase splits can differ because a root may partition the completed sums again.</p>
+<p>The cheapest complete tree in each phase costs exactly <i>C<sub>d</sub></i>. Thus the price bound is the dual of this six-rate linear program after normalizing <i>C<sub>B</sub> + C<sub>R</sub> = 1</i>. Linear programming duality gives equality, and we also check it directly with exact fractions for each row below.</p>
+<h3>4 · Compare the achieved rates with the bounds</h3>
+<p class="note">Packet model · eight GPUs per server · GB/s · * hypothetical H100 NIC speed. F and G use numerical fits, while J and the bound use exact fractions. I uses the routes returned by the original integrated search.</p>
+{{certTable}}
+<figure id="certificateMix">{{certMix}}<figcaption><b>J’s tree shares</b> Each row shows one optimal split, rounded to two decimals. Other allocations may tie when only the NICs limit the result. The two rows with a strict gain over G use local point-to-point broadcast alongside multicast.</figcaption></figure>
+<details><summary><b>Check one exact certificate · two servers, 400 Gb/s</b></summary>
+<p>Use prices <i>(α, β, γ) = (109200, 585500, 791958) / 18369639</i>. The cheapest broadcast and reduction prices are <i>1319930/2041071</i> and <i>721141/2041071</i>. They sum to one.</p>
+<p>The capacity bound is <i>6720(α + β) + 736γ = 56465216/197523</i> GB/s. Assign all reduction to load-reduce. For broadcast, the respective fractions on multicast, local point-to-point and NIC-only trees are <i>6109/6947</i>, <i>1965975/24703532</i> and <i>1013953/24703532</i>.</p>
+<p>At this rate the three aggregate loads equal 6720, 6720 and 736 GB/s exactly. Thus the feasible construction and the bound coincide at about 285.867 GB/s. The downloadable records contain the fractions for every case.</p>
+</details>
+<p><b>Scope.</b> This proof covers the fractional two-phase tree model above. See <a href="#optimal">Section 8.3</a> for the scope of the stronger AllReduce proof and the independent verifier.</p>
+<p class="sources">E1.12 · 2026-12-27 00:22:58 UTC · CPU only · Python 3.12.16 · <code>certify_refit.py</code> and <code>results/2026-12-27/refit_certificates.jsonl</code> in <a href="#sources">Records and sources</a>.</p>
+</section>
+<section id="optimal" data-title="8.3 · Verify a schedule">
+<div class="label">8.3 &nbsp; / &nbsp; E1.13 · Exact optimization and verification</div>
+<h2>Is the schedule we actually produced optimal?</h2>
+<p class="lead">A bound tells us how fast a collective could possibly be. A schedule tells us which GPU sends what to whom. If the schedule works, fits every port and reaches the bound exactly, we have a proof for that model.</p>
+<h3>What can the existing optimizer tell us?</h3>
+<div class="wrap"><table class="text"><thead><tr><th>Output</th><th>What we can conclude</th></tr></thead><tbody>
+<tr><th>Flow allocation</th><td>The rate from <code>hyperarc_lp.py</code> is an upper bound. A flow allocation alone cannot prove that every piece has a complete delivery path.</td></tr>
+<tr><th>Explicit trees and shares</th><td>The trees from <code>colgen.py</code> can demonstrate feasibility after checking the operations and loads. A numerical stopping test or a timeout alone cannot exclude a better tree.</td></tr>
+<tr><th>Verified certificate</th><td>The new solver saves the ordered operations, exact rates and a matching upper bound. A separate check replays the operations and rejects a mismatch, even if the solver reported success.</td></tr>
+</tbody></table></div>
+<p><b>The objective is steady-state throughput for arbitrarily divisible data.</b> The model assumes independent GPU ports and free pipelining after startup. A claim about finite-message latency or the fastest GPU kernel requires hardware measurements.</p>
+<h3>How the verifier checks a schedule</h3>
+<ol>
+<li><b>Replay one piece.</b> A broadcast sender must already have that piece. A reduction consumes disjoint partial sums, leaving one sum containing every original contribution at the intended root.</li>
+<li><b>Recompute every load.</b> Count wire bytes from the actual operations, multiply by stream rates and add across streams. Check both directions of every NIC and NVLink port, including the issuer’s own traffic.</li>
+<li><b>Check the bound using exact fractions.</b> Use the source cuts for regular broadcast, resource prices for simultaneous roots, or a search over complete deliveries for an arbitrary broadcast graph. Equality certifies optimality.</li>
+</ol>
+<p>For AllGather, use only the broadcast term of the <a href="#certificate">price bound</a>. For ReduceScatter, use only the reduction term. For AllReduce, check both and require identical total rates for the two phases.</p>
+<p>For regular AllReduce, the repository’s <code>notes/optimality_proof.md</code> gives a stronger argument. It orders the operations on one position and counts how many inputs must have left their owners and how many outputs still need to receive data. Under its assumptions the price bound also covers interleaved uncoded schedules.</p>
+{{srcVerify}}
+<h3>Single-source broadcast on equal servers</h3>
+<p>Here the full network connects any pair of GPUs. Let <i>L = B/a</i> be the payload rate of one local link, where <i>a</i> is the wire cost per payload byte. Each GPU has effective NIC rate <i>b</i> in each direction.</p>
+<p><b>Each distinct byte must leave the source.</b> A local multicast charges the source at least as much outgoing traffic as a local point-to-point send in both cost models. The source can inject at most <i>L + b</i> bytes per second.</p>
+<p><b>Cut around the source server.</b> With two or more servers, every distinct byte must leave the source server at least once. Its <i>n</i> NICs can carry at most <i>nb</i> bytes per second.</p>
+<div class="eq">R<sup>∗</sup><sub>broadcast</sub> = min(L + b, nb) &nbsp; for m ≥ 2</div>
+<p>The cuts prove the upper bound. To prove equality, number the GPUs on each server from 0 to <i>n − 1</i> and choose GPU 0 on the first server as the source. Divide the message into <i>n</i> streams of rate <i>t = min(b, L/(n − 1))</i> and, if needed, one extra stream.</p>
+<ol>
+<li>On the source server, send streams 1 through <i>n − 1</i> down the local chain 0 → 1 → … → <i>n − 1</i>. Keep stream 0 at the source for now.</li>
+<li>GPU <i>i</i> sends stream <i>i</i> by NIC to GPU <i>i</i> on the next server. Repeat down the line of servers. On each remote server, forward stream <i>i</i> along a local chain starting at GPU <i>i</i> and wrapping around until everyone has it.</li>
+<li>On the last server, each GPU except GPU 0 returns stream 0 by NIC to its matching peer on the source server. Those peers now have the missing piece.</li>
+</ol>
+<p>Each local port carries at most <i>(n − 1)t</i> payload bytes/s. Each NIC direction carries at most <i>t</i>. A chain visiting all GPUs by NIC alone can carry another <i>b − t</i> when positive.</p>
+<div class="eq">Achieved rate = nt + (b − t) = min(L + b, nb)</div>
+<p>This construction reaches the bound using point-to-point sends alone. Multicast is allowed, but it cannot raise the proven single-source ceiling here. The result depends on full connectivity and the stated port costs.</p>
+<figure id="sourceRates"><div class="drawing">{{sourceRates}}</div><figcaption><b>One-source broadcast · packet model</b> The horizontal axis shows payload GB/s for the source message. Each row uses one NIC speed per GPU, with one green segment per stream and orange for the extra chain. The number on the right is the sum of the rates.</figcaption></figure>
+<p>At 400 Gb/s, the effective rate is 46 GB/s per NIC. Eight independent streams carry 8 × 46 = 368 GB/s. The source itself could inject 420/1.14 + 46 ≈ 414.42 GB/s, so the whole server’s NICs set the tighter limit.</p>
+{{srcSingle}}
+<h3>What if the multicast groups overlap arbitrarily?</h3>
+<p>For small graphs the solver uses the <a href="#broadcast-bound">general forwarding formulation</a>. A state records exactly which nodes have the piece. A send or multicast can add its receivers only if the sender is already in that state.</p>
+<p>At given resource prices, a shortest-path search finds the cheapest complete delivery. If it costs less than one, add it to the available schedules and refit the rates. Otherwise the prices bound <em>every</em> complete delivery, including those never selected.</p>
+<p>On the five-node example, the solver finds rate 3/2 and prices ½, ½, 0 and ½ for A, B, C and D. The minimum cut was 2. The search may need exponentially many states, so the regular construction is preferable on large symmetric systems.</p>
+{{srcGraph}}
+<h3>Results from the emitted schedules</h3>
+<p class="note">Packet model · eight GPUs per server · effective NIC rate 46 or 92 GB/s · * hypothetical 800 Gb/s H100 configuration. Values are predicted GB/s, rounded after verification. Broadcast counts one source message, AllGather the assembled array, and the reduction collectives one GPU’s input array.</p>
+{{rateChecks}}
+<p>All 24 generated schedules passed. The verifier read their saved JSON, checked delivery and port use, and matched the rate to the applicable upper bound without a numerical tolerance.</p>
+<h4>Did the original integrated search find optimal routes?</h4>
+<p>Both saved two-server packet-model AllReduce exports did. Their decimal shares have rounding errors. The audit first normalizes those shares in each phase, then separately solves for exact shares using only the exported routes.</p>
+{{legacyChecks}}
+<p>The tiny gaps describe the normalized decimal proportions. Exact shares on the same routes close them. The <a href="#search-runs">six new runs</a> save every route for the same check.</p>
+<h4>Run the proof check</h4>
+<p>From <code>experiments/multimem_optimum</code>, run <code>python3 multimem_optimal.py verify results/2026-12-27/optimal/audit_b46.json</code>. It returns the exact certified rate of 56465216/197523 GB/s. The <a href="#sources">source archive</a> includes the optimizer, verifier, guide and saved schedules.</p>
+<p class="sources">E1.13 · CPU only · 27 December 2026 · <code>run_optimal.py</code> · <code>results/2026-12-27/optimal/index.json</code></p>
+</section>
+<section id="comparison" data-title="8.4 · All ten comparisons">
+<div class="label">8.4 &nbsp; / &nbsp; E1.14 · AllReduce · packet model</div>
+<h2>What rate do the optimizer’s schedules deliver?</h2>
+<h3>Motivation</h3>
+<p>A flow calculation can place a limit on speed without telling the GPUs which transfers to perform. To check an optimizer, we need to read its actual instructions, verify that every GPU gets the sum and work out how quickly those instructions can run.</p>
+<p>We also want to know how much a new search buys us. The comparison includes the original integrated search and each simpler way to choose routes or redistribute data.</p>
+<h3>Setup</h3>
+<div class="wrap"><table class="text"><thead><tr><th>Variable</th><th>Settings</th></tr></thead><tbody>
+<tr><th><b>AllReduce method</b></th><td>Exact optimizer and <a href="#implementation">methods A–J</a>. Each GPU contributes one array and receives the same sum.</td></tr>
+<tr><th><b>Network</b></th><td>2, 4 or 8 servers, each with eight GPUs. Each GPU has a 400 or hypothetical 800 Gb/s NIC. Any pair of servers can communicate.</td></tr>
+<tr><th>Per direction, per GPU</th><td>NVLink provides 420 GB/s. At 92% efficiency the NIC provides 46 or 92 GB/s. The <a href="#transfer-types">packet costs</a> include switch traffic at the issuer and every member.</td></tr>
+<tr><th>Workload</th><td>Equal shares per root, a steady stream of arbitrarily small pieces, and no startup delay. Each multicast or load-reduce uses one whole server.</td></tr>
+</tbody></table></div>
+<h3>Method</h3>
+<ol>
+<li><b>Build the references.</b> Run ForestColl eleven times per network with seed 0. Recompute both <a href="#pruning">pruning choices</a>, the joint fits, the hierarchical reference, the integrated flow bound and the original integrated tree search.</li>
+<li><b>Generate and save the exact schedule.</b> The optimizer chooses shares among the <a href="#certificate">three routes per phase</a>. Its output gives the operation order for a single root and specifies how to move those routes to each other root.</li>
+<li><b>Expand every root.</b> For each piece, combine distinct inputs from the GPUs into partial sums without counting any input twice. Check that the root has all of them, then follow the broadcast of the completed sum to every GPU.</li>
+<li><b>Compute bandwidth from the routes.</b> Split one byte in the saved proportions for each phase and add the wire traffic on each GPU’s four ports. Divide each port’s capacity by the bytes it carries and take the smallest result.</li>
+</ol>
+<div class="eq">Achievable GB/s = min over used ports (port GB/s ÷ wire bytes per payload byte)</div>
+<p>The replay can compute this rate without reading the solver’s claimed total. We then check the exact rate against the <a href="#certificate">price bound</a> and compare it numerically with the independent flow program.</p>
+<div class="summary"><p><b>Follow one piece on four servers at 400 Gb/s.</b> Each server combines eight inputs locally, then the three remote leaders send their partial sums to the root. The root sends the completed sum back to those three leaders, then all four leaders multicast it.</p>
+<p>That takes six NIC sends per piece across the system. Rotating the root over 32 GPUs gives 6/32 = 0.1875 bytes sent and the same amount received per GPU per payload byte. Each NIC direction can therefore sustain 46/0.1875 = 245.333 GB/s with capacity left on NVLink.</p></div>
+{{srcCompare}}
+<h3>Results</h3>
+<p class="note">We count trees carrying data for individual roots and count each send or switch operation as one step. Full ports reach capacity in both directions. * Hypothetical 800 Gb/s NICs on H100.</p>
+{{expanded}}
+<p>The exact rate equals the price bound on every system. The flow calculation agrees to within a relative tolerance of 10<sup>−9</sup>. The proof uses exact fractions throughout.</p>
+<figure id="gains">{{gains}}<figcaption><b>Gain over each reference</b> Each cell is 100 × (exact replay rate ÷ row rate − 1). For two servers at 400 Gb/s, 285.867 ÷ 221.025 gives 29.34% over ForestColl. See the rates at <a href="#abstract">400 Gb/s</a> and <a href="#fast-rates">800 Gb/s</a>.</figcaption></figure>
+<h4 id="search-runs">How close was the original integrated search?</h4>
+<p>At each iteration of column generation, {{I}} searches for a cheaper tree under the current port prices. Each such search has a 120-second limit. A timeout can leave the cheapest tree unknown.</p>
+<p>We replay I using its saved proportions, normalized to sum to one in each phase. The relative gap is one minus that rate divided by the exact optimum. “Routes suffice” asks whether changing only those proportions can reach the exact bound.</p>
+{{searchRuns}}
+<p><b>All six searches returned routes that can attain the exact optimum.</b> Three hit a time limit while checking potential trees. The largest relative gap at normalized decimal shares was below 2 × 10<sup>−16</sup>, and exact shares closed it without changing any routes.</p>
+<h3>Interpretation and limits</h3>
+<ul>
+<li><b>The baseline determines most of the gain.</b> On two servers at 400 Gb/s, the exact schedule gains 29.34% over {{A}}, 3.91% over {{D}} and 0.65% over {{G}}.</li>
+<li><b>Keeping local sends removes the two small gaps.</b> At 400 Gb/s on two servers and 800 Gb/s on eight, NVLink input and output both fill. {{J}} balances those loads by mixing some point-to-point delivery with multicast.</li>
+<li><b>Network capacity can settle the comparison.</b> At 400 Gb/s on eight servers, even ForestColl fills the NICs with the minimum required exchanges. All methods reach the same rate.</li>
+</ul>
+<p>The scoring rules for A–H include the optimized single-server rate for H’s local stage. Only the exact schedule and the integrated search undergo the full replay above. These are modeled rates with no GPU execution or latency estimate.</p>
+<p class="sources">E1.14 · CPU only · 27 December 2026 · <code>run_comparison.py</code> · <a href="#sources">comparison.jsonl, replay.jsonl, 66 candidates, schedules and search certificates</a></p>
+</section>
+<section id="theory" data-title="9 · Bounds and exactness">
+<div class="label">9 &nbsp; / &nbsp; E1.8 and E1.9</div><h2>When the bandwidth bound is attainable</h2>
+<h3>Motivation</h3><p>The regular systems suggest that two kinds of trees suffice under idealized costs. The mathematical question is whether this observation extends to other networks and arbitrary multicast groups.</p>
+<h3>Setup and method</h3>
+<p>Start with <i>m</i> equal domains of <i>n</i> GPUs, with <i>n</i> at least three and <i>N = mn</i>. Let <i>s</i> be the fraction assigned to NIC-only trees in each phase. The remaining fraction uses one inter-domain tree and local distribution in each domain.</p>
+<p>For each tree pair, the local traffic coefficient <i>c</i> is <b>2(n − 1)</b> for point-to-point transfers and <b>n + 1</b> for whole-domain switch operations. Distribute the work over all roots and compare total port usage with available capacity.</p>
+<div class="eq">NVLink time per payload byte = m · c · (1 − s) / (N · B)<br>NIC time per payload byte = 2[(m − 1)(1 − s) + (N − 1)s] / (N · b)</div>
+<p>Here <i>B</i> and <i>b</i> are the NVLink and NIC rates per GPU per direction, and the objective is to minimize the larger time. If the NIC already limits throughput at zero, set <i>s</i> to zero. Otherwise use the share at which the times match.</p>
+<h4>Why the two shapes suffice under these assumptions</h4>
+<p>Give each NVLink port use a nonnegative price and each NIC port use another price. Each remote domain needs at least one incoming network transfer and one return transfer per pair. To reach the remaining local GPUs, choose the cheaper of one switch pair and individual network deliveries.</p>
+<p>Point-to-point local transfers cost at least as much as the switch pair for <i>n ≥ 3</i> under idealized costs. Each domain faces the same prices, so one of the two endpoint trees minimizes cost. A mixture of those endpoints balances the available resources.</p>
+<h3>Results</h3>
+<figure><div class="drawing">{{formula}}</div><figcaption><b>Figure 11</b>Each dot is one idealized configuration in the 132-case bandwidth-ratio sweep. Both axes express throughput as a fraction of the NVLink rate. The diagonal marks agreement between the formula and the optimization.</figcaption></figure>
+<p>The formula and program agreed to within a relative difference of 9 × 10⁻¹⁶ over 164 idealized cases with and without multimem. With packet costs and separate shares per phase, the two tree types reproduce four of six rates. The remaining differences are 0.65% and 0.14%.</p>
+<h4 id="counterexample">Counterexample with arbitrary multicast groups</h4>
+<p>The <a href="#cut-gap">five-node example in Section 8.1</a> has cut value 2 and optimal fractional forwarding rate 1.5. The following tests check how often this gap occurs in other networks.</p>
+<p class="note">Random network tests. A gap means the minimum cut exceeds the maximum combined tree weight. The last column divides the cut by that weight (M4).</p>
+{{cuts}}
+<h3>Interpretation and limits</h3>
+<p>The five-node case overstates achievable throughput by one third. No gap appeared in the 300 nontrivial eight- and nine-node samples with whole-domain teams. Those tests support further study, but do not establish a general theorem.</p>
+<p class="sources">Evidence &nbsp;·&nbsp; <code>run_regime.py</code> &nbsp;·&nbsp; <code>closed_form_measured.py</code> &nbsp;·&nbsp; <code>2026-12-04/counterexample.txt</code> &nbsp;·&nbsp; <code>gap_scan_cg.py</code></p>
+</section>
+<section id="limits" data-title="10 · Hardware and limits">
+<div class="label">10 &nbsp; / &nbsp; Sensitivity and external validity</div><h2>How much of the gain might survive on hardware?</h2>
+<h3>Motivation</h3>
+<p>The cost model uses traffic measurements from one H100 server. The predicted differences between the strongest methods are small enough that extra packet traffic, synchronization or changes in effective NIC speed could matter.</p>
+<h3>Setup and method</h3>
+<p>Compare the one-server predictions with previously recorded NCCL library rates. Then vary <b>NIC efficiency</b> and the <b>cost of multimem operations</b> separately. The two sensitivity tables hold the NIC rating at 400 Gb/s per GPU.</p>
+<h3>Results</h3>
+<table><thead><tr><th>Eight GPUs on one H100 server</th><th>Packet model</th><th>Hardware measurement</th></tr></thead><tbody>
+<tr><th>Two-shot and NCCL symmetric-memory AllReduce</th><td>275.1 GB/s</td><td>276.2 GB/s</td></tr>
+<tr><th>Point-to-point transfers and NCCL Ring</th><td>210.5 GB/s</td><td>207.7 GB/s</td></tr></tbody></table>
+<p>The modeled two-shot traffic is 1.422 bytes sent and 1.527 received per payload byte. Dividing 420 GB/s by the unrounded larger charge gives 275.1 GB/s. The one-server check does not test concurrent NIC traffic.</p>
+<h4>Throughput ratio I ÷ A as NIC efficiency changes</h4>
+{{nic}}
+<h4>Throughput ratio I ÷ A as multimem cost increases</h4>
+{{penalty}}
+<p class="note">Each entry is one prediction for {{I}} divided by {{A}}. A ratio of 1.00 means equal throughput. A cost factor of 1.10 increases the modeled multimem traffic charge by 10%.</p>
+<p>At four servers, reducing NIC efficiency from 92% to 70% eliminates the gain over A. At two servers, a 10% increase in multimem cost reduces the predicted ratio from 1.29 to 1.19. These sweeps compare against A, so they cannot establish how robust the smaller difference between I and G is.</p>
+<h3>Message size and execution time</h3>
+<p>Experiment 01 assumes sustained throughput. Dividing payload bytes by throughput gives a projection with no launch, pipeline or synchronization delays. The difference is the additional delay that would erase the predicted advantage of I over G.</p>
+<p class="note">Two eight-GPU servers with 400 Gb/s per GPU. Times in microseconds, calculated from unrounded packet-model rates. One MiB is 1,048,576 bytes.</p>
+{{time}}
+<p>Experiment 03 measured library kernels on a single server. It did not compare the schedules in this study. The missing hardware test is an end-to-end comparison over message sizes with both NIC and NVLink traffic active.</p>
+<h3>Interpretation and limits</h3>
+<p>Mixing point-to-point stores and load-reduce can perform worse than the model predicts, and Figure 8 relies on that mix. The estimates also assume a full network and evenly distributed traffic. They cannot establish which method will be fastest on an oversubscribed network or for a short message.</p>
+<p class="sources">Evidence &nbsp;·&nbsp; <code>run_sensitivity.py</code> &nbsp;·&nbsp; <code>2026-12-09/sensitivity.jsonl</code> &nbsp;·&nbsp; <code>../small_messages_corun/README.md</code></p>
+</section>
+<section id="conclusion" data-title="11 · Conclusions">
+<div class="label">11 &nbsp; / &nbsp; Conclusions</div><h2>What the experiment establishes</h2>
+<p>On two H100 servers at 400 Gb/s per GPU, the gains depend on the decision being evaluated. The comparisons below separate the effect of using switch operations from the value of choosing new routes.</p>
+<table class="text"><thead><tr><th>Comparison</th><th>Finding under the packet model</th></tr></thead><tbody>
+<tr><th>{{I}} versus {{A}}</th><td>The full change from the ForestColl baseline raises predicted throughput by 29.3%.</td></tr>
+<tr><th>{{D}} versus {{C}}</th><td>Changing when the tree count is chosen improves the pruned result by 24.6%.</td></tr>
+<tr><th>{{E}} versus {{B}}</th><td>Pruning leaves the same NIC load and the same rate of 221.0 GB/s.</td></tr>
+<tr><th>{{F}} versus {{E}}</th><td>Reallocating data on the existing routes raises throughput to 284.0 GB/s.</td></tr>
+<tr><th>{{I}} versus {{G}}</th><td>Keeping point-to-point local routes available increases throughput by 0.65% on two servers. At four and eight servers it adds no throughput.</td></tr>
+</tbody></table>
+<p><strong>{{J}} closes the remaining gap to {{I}} on all six regular cases.</strong> Allowing the solver to keep some local point-to-point transfers is enough here. The <a href="#certificate">matching bound</a> establishes optimality for the stated model, while real execution still depends on kernels and synchronization.</p>
+</section>
+<section id="appendix" data-title="A · Unequal systems">
+<div class="label">Appendix A &nbsp; / &nbsp; E1.10</div><h2>Unequal systems and standalone collectives</h2>
+<h3>Motivation and method</h3>
+<p>Different server sizes can make one direction more expensive than the other. To separate the effect of planning the phases together from the effect of multimem, compare A, B and I on the same topology under idealized costs.</p>
+<p>Run ForestColl’s binary search for AllGather, halve its rate for AllReduce and independently check its overlapping reversed trees. The general solver allows different root shares. Repeat with equal shares forced and check selected solutions with column generation.</p>
+<h3>Results and interpretation</h3>
+<p class="note">AllReduce throughput in GB/s by GPU count on each server. * Hypothetical 800 Gb/s H100 NICs. The 8 + 6 GPU entry at 800 Gb/s is a bound.</p>
+{{unequal}}
+<p>{{B}} improves six of eleven results over {{A}}. On the 8 + 4 GPU case with 400 Gb/s NICs it accounts for the entire gain. Forcing equal shares across roots did not change the rates in the table.</p>
+<p>In the hypothetical 8 + 6 case at 800 Gb/s, construction stopped after 100 iterations. The best trees reach 435.8 GB/s against a 440.2 GB/s upper bound. Their predicted time is 1.010166 times the lower bound.</p>
+<p>Standalone AllGather and ReduceScatter did not improve with multimem in the reported comparisons. Their complementary use of opposite directions is available when they run together.</p>
+<p class="sources">Evidence &nbsp;·&nbsp; <code>run_unequal.py</code> &nbsp;·&nbsp; <code>2026-12-16/unequal.jsonl</code> &nbsp;·&nbsp; <code>general_colgen.py</code></p>
+</section>
+<section id="sources" data-title="B · Records and sources">
+<div class="label">Appendix B &nbsp; / &nbsp; Reproducibility</div><h2>Experiment records</h2>
+<p>All CPU model runs are documented under <code>experiments/multimem_optimum/</code>. Dated paths below it refer to <code>results/</code>. The original report, experiment plan, selected scripts and records are embedded for offline inspection.</p>
+<table class="text"><thead><tr><th>Recorded session · UTC</th><th>Work</th></tr></thead><tbody>
+<tr><th>4 December 2026</th><td>Idealized checks, topology sweep, construction, closed forms and multicast counterexamples.</td></tr>
+<tr><th>9 December · 01:52–18:12</th><td>Tree exports, sensitivity and packet-cost comparisons. The archive has 268 trees across 28 schedules.</td></tr>
+<tr><th>17 December · 02:04–03:49</th><td>Baseline verification and 242 pruning runs. The result directory is dated 16 December.</td></tr>
+<tr><th>24 December · 22:46:52</th><td>Six joint-plan pruning tests on x86_64 with Python 3.12.16, NumPy 2.5.5 and SciPy 1.18.1.</td></tr>
+<tr><th>27 December · 00:22:58</th><td>Checked six exact AllReduce bounds for equal servers using the packet model.</td></tr>
+<tr><th>27 December · 03:22:52</th><td>Replayed 24 regular schedules, two saved route sets and the general broadcast example. CPU only, Python 3.12.16, NumPy 2.5.5 and SciPy 1.18.1.</td></tr>
+</tbody></table>
+<h3>Original files</h3><p class="note">These files retain the original terminology. For consistent report labels, see <a href="#implementation">Section 1.2</a>. Some records use <code>k</code> for server count and the pruning sweep uses <code>treesPerRoot</code> for the tree count.</p>
+{{files}}
+</section>
+</main></div>
+<dialog id="viewer" aria-labelledby="codeTitle">
+<header><strong id="codeTitle"></strong><form method="dialog"><button>Close ×</button></form></header>
+<pre id="codeBody" tabindex="0"></pre><a id="fullFile">Download complete file</a>
+</dialog>
+<script>
+const viewer=document.getElementById('viewer');
+const codeBody=document.getElementById('codeBody');
+const sourceFiles=new Map(Array.from(document.querySelectorAll('.files a'),a=>[a.download,a]));
+document.querySelectorAll('button[data-code]').forEach(button=>{
+ button.onclick=()=>{
+  const {file,path,start,end}=button.dataset;
+  const link=sourceFiles.get(file);
+  const raw=atob(link.href.split(',')[1]);
+  const code=new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0)));
+  document.getElementById('codeTitle').textContent=path+' · lines '+start+'–'+end;
+  codeBody.textContent=code.split('\n').slice(start-1,end).map((line,i)=>String(Number(start)+i).padStart(4)+'  '+line).join('\n');
+  const full=document.getElementById('fullFile');
+  full.href=link.href;
+  full.download=file;
+  viewer.showModal();
+  codeBody.scrollTo(0,0);
+ };
+});
+const jump=document.getElementById('jump');
+const links=Array.from(document.querySelectorAll('nav a'));
+links.forEach(a=>jump.add(new Option(a.textContent,a.hash)));
+jump.onchange=()=>{location.hash=jump.value};
+function mark(){
+ const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<110).at(-1)||links[0];
+ jump.value=current.hash;
+ links.forEach(a=>a.classList.toggle('active',a===current));
+}
+addEventListener('scroll',mark,{passive:true});mark();
+
+(()=>{
+ const panel=document.getElementById('tryF'), slider=panel.querySelector('input');
+ const buttons=[...panel.querySelectorAll('button')];
+ function display(z,preset){
+   const ms=[100*(2+14*z)/46,100*(6.282+18.144*(1-z))/420,100*(18.5+4.25*(1-z))/420];
+   const slow=Math.max(...ms);
+   panel.querySelectorAll('.fMeter').forEach((row,i)=>{
+     row.querySelector('i').style.width=(100*ms[i]/slow)+'%';
+     row.querySelector('output').textContent=ms[i].toFixed(3)+' ms';
+   });
+   document.getElementById('splitName').textContent=preset===buttons[1]?'F':'Trial';
+   document.getElementById('localBar').style.width=(100*(1-z))+'%';
+   document.getElementById('splitAmounts').textContent=(100*(1-z)).toFixed(2)+' MB + '+(100*z).toFixed(2)+' MB';
+   const limit=Math.abs(ms[0]-ms[1])<1e-7?'NIC and incoming NVLink finish together':ms[0]>ms[1]?'NIC limits throughput':'Incoming NVLink limits throughput';
+   document.getElementById('fVerdict').textContent=limit+' · '+(1600/slow).toFixed(1)+' GB/s';
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===preset)));
+ }
+ buttons.forEach(b=>b.onclick=()=>{slider.value=100*Number(b.dataset.z);display(Number(b.dataset.z),b)});
+ slider.oninput=()=>display(Number(slider.value)/100);
+ buttons[1].click();
+})();
+</script></body></html>

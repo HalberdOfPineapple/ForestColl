@@ -1,0 +1,231 @@
+{
+  "model": {
+    "m": 2,
+    "n": 8,
+    "B": "420",
+    "b": "46",
+    "cost": "measured"
+  },
+  "collective": "allreduce",
+  "root": 0,
+  "rotate": true,
+  "rate": "56465216/197523",
+  "prices": [
+    "36400/6123213",
+    "585500/18369639",
+    "263986/6123213"
+  ],
+  "streams": [
+    {
+      "phase": "broadcast",
+      "rate": "49653952/197523",
+      "steps": [
+        [
+          "nic",
+          0,
+          11
+        ],
+        [
+          "multicast",
+          0
+        ],
+        [
+          "multicast",
+          11
+        ]
+      ]
+    },
+    {
+      "phase": "broadcast",
+      "rate": "16223248/1382661",
+      "steps": [
+        [
+          "nic",
+          0,
+          8
+        ],
+        [
+          "nic",
+          0,
+          13
+        ],
+        [
+          "nic",
+          13,
+          5
+        ],
+        [
+          "nic",
+          5,
+          10
+        ],
+        [
+          "nic",
+          5,
+          15
+        ],
+        [
+          "nic",
+          13,
+          7
+        ],
+        [
+          "nic",
+          7,
+          14
+        ],
+        [
+          "nic",
+          14,
+          1
+        ],
+        [
+          "nic",
+          1,
+          12
+        ],
+        [
+          "nic",
+          12,
+          2
+        ],
+        [
+          "nic",
+          2,
+          11
+        ],
+        [
+          "nic",
+          15,
+          3
+        ],
+        [
+          "nic",
+          3,
+          9
+        ],
+        [
+          "nic",
+          15,
+          4
+        ],
+        [
+          "nic",
+          15,
+          6
+        ]
+      ]
+    },
+    {
+      "phase": "broadcast",
+      "rate": "10485200/460887",
+      "steps": [
+        [
+          "nvlink",
+          0,
+          6
+        ],
+        [
+          "nic",
+          0,
+          12
+        ],
+        [
+          "nvlink",
+          6,
+          2
+        ],
+        [
+          "nvlink",
+          2,
+          1
+        ],
+        [
+          "nvlink",
+          2,
+          3
+        ],
+        [
+          "nvlink",
+          2,
+          4
+        ],
+        [
+          "nvlink",
+          6,
+          5
+        ],
+        [
+          "nvlink",
+          6,
+          7
+        ],
+        [
+          "nvlink",
+          12,
+          9
+        ],
+        [
+          "nvlink",
+          9,
+          14
+        ],
+        [
+          "nvlink",
+          12,
+          15
+        ],
+        [
+          "nvlink",
+          14,
+          8
+        ],
+        [
+          "nvlink",
+          14,
+          11
+        ],
+        [
+          "nvlink",
+          11,
+          10
+        ],
+        [
+          "nvlink",
+          10,
+          13
+        ]
+      ]
+    },
+    {
+      "phase": "reduction",
+      "rate": "56465216/197523",
+      "steps": [
+        [
+          "load_reduce",
+          11
+        ],
+        [
+          "nic",
+          11,
+          1
+        ],
+        [
+          "load_reduce",
+          0
+        ]
+      ]
+    }
+  ],
+  "audit": {
+    "originalShareSums": {
+      "broadcast": "125000000000000023/125000000000000000",
+      "reduction": "2500000000000001/2500000000000000"
+    },
+    "normalizedRate": "140000000000000025760000/489739028006197753131",
+    "normalizedOptimal": false,
+    "bestRateOnOriginalTrees": "56465216/197523",
+    "originalTreesSuffice": true,
+    "originalSharesExact": false
+  }
+}

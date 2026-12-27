@@ -1,0 +1,177 @@
+{
+  "model": {
+    "m": 8,
+    "n": 8,
+    "B": "420",
+    "b": "46",
+    "cost": "measured"
+  },
+  "collective": "allreduce",
+  "root": 0,
+  "rotate": true,
+  "rate": "1472/7",
+  "prices": [
+    "0",
+    "0",
+    "1/14"
+  ],
+  "streams": [
+    {
+      "phase": "broadcast",
+      "rate": "1472/7",
+      "steps": [
+        [
+          "nic",
+          0,
+          43
+        ],
+        [
+          "multicast",
+          0
+        ],
+        [
+          "multicast",
+          43
+        ],
+        [
+          "nic",
+          44,
+          36
+        ],
+        [
+          "multicast",
+          36
+        ],
+        [
+          "nic",
+          32,
+          18
+        ],
+        [
+          "nic",
+          32,
+          30
+        ],
+        [
+          "nic",
+          34,
+          48
+        ],
+        [
+          "multicast",
+          18
+        ],
+        [
+          "nic",
+          20,
+          15
+        ],
+        [
+          "nic",
+          23,
+          59
+        ],
+        [
+          "multicast",
+          15
+        ],
+        [
+          "multicast",
+          30
+        ],
+        [
+          "multicast",
+          48
+        ],
+        [
+          "multicast",
+          59
+        ]
+      ]
+    },
+    {
+      "phase": "reduction",
+      "rate": "1472/7",
+      "steps": [
+        [
+          "load_reduce",
+          61
+        ],
+        [
+          "load_reduce",
+          55
+        ],
+        [
+          "load_reduce",
+          18
+        ],
+        [
+          "nic",
+          18,
+          42
+        ],
+        [
+          "load_reduce",
+          44
+        ],
+        [
+          "load_reduce",
+          33
+        ],
+        [
+          "load_reduce",
+          25
+        ],
+        [
+          "nic",
+          33,
+          10
+        ],
+        [
+          "load_reduce",
+          12
+        ],
+        [
+          "nic",
+          12,
+          5
+        ],
+        [
+          "load_reduce",
+          0
+        ],
+        [
+          "nic",
+          61,
+          0
+        ],
+        [
+          "nic",
+          55,
+          0
+        ],
+        [
+          "nic",
+          25,
+          44
+        ],
+        [
+          "nic",
+          44,
+          0
+        ]
+      ]
+    }
+  ],
+  "audit": {
+    "originalShareSums": {
+      "broadcast": "1",
+      "reduction": "1"
+    },
+    "normalizedRate": "1472/7",
+    "normalizedOptimal": true,
+    "bestRateOnOriginalTrees": "1472/7",
+    "originalTreesSuffice": true,
+    "originalSharesExact": true
+  }
+}

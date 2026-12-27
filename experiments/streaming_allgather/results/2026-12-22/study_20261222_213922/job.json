@@ -1,0 +1,54 @@
+{
+  "start": "2026-12-22T21:39:23.276573+00:00",
+  "host": "brev-4ieq2eav4",
+  "shape": [
+    32768,
+    32768,
+    2048
+  ],
+  "seed": 797975562,
+  "usage": {
+    "0": [
+      "0",
+      "0"
+    ],
+    "1": [
+      "0",
+      "0"
+    ],
+    "2": [
+      "0",
+      "0"
+    ],
+    "3": [
+      "0",
+      "0"
+    ],
+    "4": [
+      "0",
+      "0"
+    ],
+    "5": [
+      "0",
+      "0"
+    ],
+    "6": [
+      "0",
+      "0"
+    ],
+    "7": [
+      "0",
+      "0"
+    ]
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "driver": "595.71.05",
+  "tk_revision": "67845f5fa48d05343dbbc1ba1403f11061f08d2d",
+  "hashes": {
+    "ag_gemm_h100.cu": "719b65d1392942f1bebbb86f570493b3adf85e4b174fe1f8b855b23fecdfe564",
+    "_C.so": "59608713270dc14a6882c50b90499538cfd80b174b639e916edcb90deddb5c91",
+    "bench.py": "df290299fc9ef6dc3ef38bb2d42062cc022c1c13fa6d4471b70d250cf15a0cf0",
+    "choices.py": "95fe0dfeecb77530a5a18530bf4ee48fe1e9bd48afe9d5ec1ea547d00739ac5b",
+    "build.py": "06c2f1e3b6efd4f23abeeee28965be4d6fb0a6c11b97d15644c79094fc729b96"
+  }
+}

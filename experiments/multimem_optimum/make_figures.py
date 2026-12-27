@@ -353,3 +353,138 @@ def sensitivityFigure():
     figure.tight_layout()
     figure.savefig(os.path.join(HERE, "results", "2026-12-09", "figures", "sensitivity.png"), dpi=150)
     print("wrote sensitivity.png")
+
+
+def joint_pruning():
+    """E1.11, also callable alone with python -c 'import make_figures as f; f.joint_pruning()'."""
+    folder = os.path.join(HERE, "results", "2026-12-24")
+    with open(os.path.join(folder, "joint_pruning.jsonl")) as source:
+        rows = list(map(json.loads, source))
+    figure, axes = plt.subplots(1, 2, figsize=(10, 3.7), sharey=True)
+    for axis, speed in zip(axes, [400, 800]):
+        group = [r for r in rows if r["nicGbps"] == speed]
+        series = [
+            ("Fixed shares", "#4166af", [r["variants"]["solver"]["fixed"]["algBW"] for r in group]),
+            ("Refit, solver trees", "#007867", [r["variants"]["solver"]["refit"]["algBW"] for r in group]),
+            ("Refit, symmetric trees", "#8756aa", [r["variants"]["symmetric"]["refit"]["algBW"] for r in group]),
+            ("Integrated", "#bc4a20", [r["integrated"] for r in group]),
+        ]
+        for j, (label, color, values) in enumerate(series):
+            axis.bar([i + (j - 1.5) * .2 for i in range(len(group))], values, .18, color=color, label=label)
+        axis.set_xticks(range(len(group)), [str(r["servers"]) for r in group])
+        axis.set_xlabel("Servers (8 H100 GPUs each)")
+        axis.set_title(f"{speed} Gb/s per GPU" + (" · hypothetical" if speed == 800 else ""))
+        axis.set_ylim(0, 350)
+        axis.set_axisbelow(True)
+        axis.grid(axis="y", color="#dce3e1")
+        axis.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylabel("Predicted AllReduce throughput (GB/s)")
+    figure.legend(*axes[0].get_legend_handles_labels(), ncol=4, loc="upper center", frameon=False)
+    figure.tight_layout(rect=(0, 0, 1, .90))
+    os.makedirs(os.path.join(folder, "figures"), exist_ok=True)
+    figure.savefig(os.path.join(folder, "figures", "joint_pruning.png"), dpi=120)
+    plt.close(figure)
+
+
+if __name__ == "__main__":
+    joint_pruning()
+
+
+def refit_certificates():
+    """E1.12. Run separately with python -c 'import make_figures as f; f.refit_certificates()'."""
+    from fractions import Fraction
+    folder = os.path.join(HERE, "results", "2026-12-27")
+    with open(os.path.join(folder, "refit_certificates.jsonl")) as source:
+        rows = sorted(map(json.loads, source), key=lambda r: (r["nicGbps"], r["servers"]))
+    figure, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
+    colors = ["#006c5e", "#4166af", "#ba4e1a"]
+    for axis, phase in zip(axes, ["B", "R"]):
+        edges = [0.] * len(rows)
+        for key, color, label in zip(["switch", "plain", "nic"], colors,
+                                     ["Switch operations", "Local point-to-point", "NIC only"]):
+            values = [100*float(Fraction(r["full"]["shares"][phase+"_"+key])) for r in rows]
+            axis.barh(range(len(rows)), values, left=edges, height=.58, color=color, label=label)
+            edges = [x+y for x, y in zip(edges, values)]
+        axis.set_title("Broadcast" if phase == "B" else "Reduction")
+        axis.set_xlabel("Share of the block (%)")
+        axis.set_xlim(0, 100)
+        axis.spines[["top", "right", "left"]].set_visible(False)
+    axes[0].set_yticks(range(len(rows)), [
+        f"{r['servers']} servers · {r['nicGbps']} Gb/s" + (" *" if r["nicGbps"] == 800 else "") for r in rows])
+    axes[0].invert_yaxis()
+    figure.legend(*axes[0].get_legend_handles_labels(), ncol=3, loc="upper center", frameon=False)
+    figure.text(.5, .025, "Packet model · 8 GPUs per server · NIC speed per GPU · * hypothetical for H100", ha="center")
+    figure.tight_layout(rect=(0, .07, 1, .92))
+    os.makedirs(os.path.join(folder, "figures"), exist_ok=True)
+    figure.savefig(os.path.join(folder, "figures", "refit_shares.png"), dpi=115)
+    plt.close(figure)
+
+
+def broadcast_streams():
+    """Run with python -c 'import make_figures as f; f.broadcast_streams()'."""
+    from fractions import Fraction
+    folder = os.path.join(HERE, "results", "2026-12-27")
+    fig, ax = plt.subplots(figsize=(9, 3.1))
+    for i, b in enumerate([46, 92]):
+        with open(os.path.join(folder, 'optimal', f'broadcast_m2_b{b}.json')) as f:
+            data = json.load(f)
+        start = Fraction()
+        for j, stream in enumerate(data['streams']):
+            width = Fraction(stream['rate'])
+            nic_only = all(step[0] == 'nic' for step in stream['steps'])
+            color = '#ba4e1a' if nic_only else '#006c5e'
+            ax.barh(i, float(width), left=float(start), height=.53, edgecolor='white', color=color)
+            ax.text(float(start+width/2), i, str(j) if not nic_only else '+', color='white',
+                    ha='center', va='center', weight='bold')
+            start += width
+        ax.text(float(start)+5, i, f"{float(start):.1f}", ha='left', va='center')
+    ax.set_xlabel("One-source broadcast rate (GB/s)")
+    ax.set_xlim(0, 515)
+    ax.set_xticks(range(0,501,100))
+    ax.set_yticks([0,1],["400 Gb/s","800 Gb/s *"])
+    ax.invert_yaxis()
+    ax.spines[['top','right','left']].set_visible(False)
+    ax.set_title("Two servers · eight GPUs per server · packet model", pad=13)
+    fig.text(.5,.04,"Green 0–7 = one stream per sending GPU    ·    Orange + = extra NIC chain    ·    * hypothetical for H100",
+             ha='center', color='#314450', fontsize=9)
+    fig.tight_layout(rect=(0,.08,1,1))
+    os.makedirs(os.path.join(folder, 'figures'), exist_ok=True)
+    fig.savefig(os.path.join(folder, 'figures', 'broadcast_streams.png'), dpi=125)
+    plt.close(fig)
+
+
+def comparison_figure():
+    """Run from this directory with python -c 'import make_figures as f; f.comparison_figure()'."""
+    from pathlib import Path
+    from matplotlib.colors import LinearSegmentedColormap
+    from presentation.build_findings import ARMS
+
+    folder = Path(HERE) / "results/2026-12-27"
+    rows = [json.loads(line) for line in (folder/"comparison/comparison.jsonl").read_text().splitlines()]
+    rows.sort(key=lambda r: (r["nicGbps"], r["servers"]))
+    values = [[max(0, row["gainPercent"][k]) for row in rows] for k in ARMS]
+    colors = LinearSegmentedColormap.from_list("gain", ["#f1f5f4", "#a7dad0", "#006c5e"])
+    fig, ax = plt.subplots(figsize=(11, 5.5))
+    fig.subplots_adjust(left=.425, right=.98, top=.82, bottom=.14)
+    ax.imshow(values, aspect="auto", cmap=colors, vmin=0, vmax=30)
+    ax.set_yticks(range(len(ARMS)), [f"{k}   {name}" for k, (name, _) in ARMS.items()])
+    ax.set_xticks(range(len(rows)), [str(r["servers"])+" servers" for r in rows])
+    ax.xaxis.tick_top()
+    ax.tick_params(length=0, pad=8, colors="#182e38", labelsize=10.5)
+    for j in range(len(ARMS)):
+        ax.axhline(j-.5, color="white", lw=2)
+        for i, value in enumerate(values[j]):
+            ax.text(i, j, f"{value:.2f}%", ha="center", va="center",
+                    color="white" if value >= 23 else "#182e38", fontsize=10.5)
+    for i in range(len(rows)):
+        ax.axvline(i-.5, color="white", lw=5 if i == 3 else 2)
+    for pos, title in ((.25, "400 Gb/s per GPU"), (.75, "800 Gb/s per GPU *")):
+        ax.text(pos, 1.095, title, ha="center", transform=ax.transAxes, weight="bold", color="#006c5e")
+    ax.spines[:].set_visible(False)
+    fig.text(.025, .904, "AllReduce throughput gain", fontsize=16, color="#182e38", weight="bold")
+    fig.text(.025, .844, "Exact schedule compared with each row", fontsize=11, color="#516873")
+    fig.text(.025, .052, "Packet model   ·   8 GPUs per server   ·   Darker means larger gain   ·   0.00% means tied to two decimals   ·   * hypothetical for H100",
+             fontsize=10, color="#314450")
+    (folder/"figures").mkdir(exist_ok=True)
+    fig.savefig(folder/"figures/comparison.png", dpi=145)
+    plt.close(fig)

@@ -1,0 +1,166 @@
+{
+  "model": {
+    "m": 8,
+    "n": 8,
+    "B": "420",
+    "b": "46",
+    "cost": "measured"
+  },
+  "collective": "allreduce",
+  "root": 0,
+  "rotate": true,
+  "rate": "1472/7",
+  "prices": [
+    "0",
+    "0",
+    "1/14"
+  ],
+  "streams": [
+    {
+      "phase": "broadcast",
+      "rate": "1472/7",
+      "steps": [
+        [
+          "nic",
+          0,
+          8
+        ],
+        [
+          "nic",
+          0,
+          16
+        ],
+        [
+          "nic",
+          0,
+          24
+        ],
+        [
+          "nic",
+          0,
+          32
+        ],
+        [
+          "nic",
+          0,
+          40
+        ],
+        [
+          "nic",
+          0,
+          48
+        ],
+        [
+          "nic",
+          0,
+          56
+        ],
+        [
+          "multicast",
+          0
+        ],
+        [
+          "multicast",
+          8
+        ],
+        [
+          "multicast",
+          16
+        ],
+        [
+          "multicast",
+          24
+        ],
+        [
+          "multicast",
+          32
+        ],
+        [
+          "multicast",
+          40
+        ],
+        [
+          "multicast",
+          48
+        ],
+        [
+          "multicast",
+          56
+        ]
+      ]
+    },
+    {
+      "phase": "reduction",
+      "rate": "1472/7",
+      "steps": [
+        [
+          "load_reduce",
+          56
+        ],
+        [
+          "load_reduce",
+          48
+        ],
+        [
+          "load_reduce",
+          40
+        ],
+        [
+          "load_reduce",
+          32
+        ],
+        [
+          "load_reduce",
+          24
+        ],
+        [
+          "load_reduce",
+          16
+        ],
+        [
+          "load_reduce",
+          8
+        ],
+        [
+          "load_reduce",
+          0
+        ],
+        [
+          "nic",
+          56,
+          0
+        ],
+        [
+          "nic",
+          48,
+          0
+        ],
+        [
+          "nic",
+          40,
+          0
+        ],
+        [
+          "nic",
+          32,
+          0
+        ],
+        [
+          "nic",
+          24,
+          0
+        ],
+        [
+          "nic",
+          16,
+          0
+        ],
+        [
+          "nic",
+          8,
+          0
+        ]
+      ]
+    }
+  ]
+}

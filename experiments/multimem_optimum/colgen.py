@@ -4,7 +4,9 @@ for vertex-transitive topologies (k identical domains, non-blocking fabric).
 Why: the hyperarc linear program (hyperarc_lp.py) is an upper bound, because
 max-flow conditions are not sufficient for packing trees that use multicast
 hyperarcs. Column generation optimizes directly over trees, so its value is
-the true optimum over tree packings, and its trees are a schedule.
+the true optimum over tree packings if pricing and convergence are exact.
+Use --certificate-output to verify routes with rational arithmetic. A
+pricing timeout or a floating-point stopping test is not a certificate.
 
 Symmetry: the translations (d, i) -> (d + a mod k, i + c mod n) are
 automorphisms acting regularly on the GPUs, so a schedule is given by the
@@ -229,6 +231,9 @@ def solveMaster(broadcastColumns, reductionColumns, capacities):
 
 
 def columnGeneration(topology, maxIterations=200, tolerance=1e-7):
+    # A certificate must refer to exactly this call's trees and search history.
+    TREES_OUT.clear()
+    PRICING_STATUS.clear()
     capacities = {"nvl_out": topology.nvlinkPerDirection, "nvl_in": topology.nvlinkPerDirection,
                   "nic_out": topology.nicPerDirection if topology.nicPerDirection > 0 else 1e-9,
                   "nic_in": topology.nicPerDirection if topology.nicPerDirection > 0 else 1e-9}
@@ -273,7 +278,7 @@ def columnGeneration(topology, maxIterations=200, tolerance=1e-7):
             isBroadcast = column < len(broadcastColumns)
             tree = broadcastTrees[column] if isBroadcast else reductionTrees[column - len(broadcastColumns)]
             usage = broadcastColumns[column] if isBroadcast else reductionColumns[column - len(broadcastColumns)]
-            usedTrees.append({"kind": "broadcast" if isBroadcast else "reduction", "shareOfRootRate": weight / rate,
+            usedTrees.append({"kind": "broadcast" if isBroadcast else "reduction", "shareOfRootRate": float(weight / rate),
                               "portUses": {p: round(v, 3) for p, v in usage.items() if v}, "tree": tree})
     TREES_OUT.extend(usedTrees)
     return {"rootRate": rate, "timePerByte": 1.0 / (gpuCount * rate), "iterations": len(history),
@@ -289,7 +294,11 @@ def main():
     parser.add_argument("--b", type=float, default=50.0)
     parser.add_argument("--cost", default="ideal")
     parser.add_argument("--no-multimem", action="store_true", help="plain transfers only (ForestColl's model)")
+    parser.add_argument("--certificate-output", metavar="FILE",
+                        help="also save an exact schedule and audit of the returned routes")
     arguments = parser.parse_args()
+    if arguments.certificate_output and (arguments.no_multimem or arguments.cost not in ("ideal", "measured")):
+        parser.error("certification requires multimem with ideal or measured costs")
     global NO_MULTIMEM
     NO_MULTIMEM = arguments.no_multimem
     hyperarc_lp.COST_MODEL = arguments.cost
@@ -301,6 +310,12 @@ def main():
                    "lpBoundTimePerByte": bound, "colgenOverBound": result["timePerByte"] / bound,
                    "seconds": round(time.time() - startTime, 1)})
     result["trees"] = TREES_OUT
+    if arguments.certificate_output:
+        from multimem_optimal import audit
+        certificate = audit(result)
+        with open(arguments.certificate_output, "x") as output:
+            print(json.dumps(certificate, indent=2), file=output)
+        result["routeAudit"] = certificate["audit"]
     print(json.dumps(result))
 
 
